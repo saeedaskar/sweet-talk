@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5b1fc7">
+<title>Mom's English Progress</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday — a son checking on his mom's daily practice
+   IDEA a fridge report card: streak, minutes, a 14-day bar strip, and a note box
+   PICTURE the 14-day minutes strip with today's bar in pink
+   COLOUR Sweet Talk purple field, white cards, pink accent
+   TYPE Baloo 2
+   LAYOUT code bar; then hero stats + 14-day strip; then journey + message box */
+:root{color-scheme:light dark;--bg:light-dark(#f4efff,#140a26);--card:light-dark(#fff,#22143d);--ink:light-dark(#22103f,#f3ecff);--mut:light-dark(#6b5b86,#b9a8d6);--line:light-dark(#e2d6fa,#3a2763);--pur:#5b1fc7;--pink:#ff3d8b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
+.top{background:var(--pur);color:#fff;padding:24px max(5vw,16px) 28px}
+.wrap{max-width:980px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 4px}
+.top p{margin:0;color:#e9ddff}
+.codebar{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.codebar input{font:inherit;font-size:20px;letter-spacing:3px;text-transform:uppercase;padding:10px 14px;border-radius:14px;border:0;width:200px}
+.btn{border:0;border-radius:14px;padding:10px 18px;font:inherit;font-weight:800;cursor:pointer;background:var(--pink);color:#fff}
+.btn.ghost{background:rgba(255,255,255,.18)}
+main{padding:20px max(5vw,16px) 40px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.big{font-size:36px;font-weight:800;line-height:1}
+.lab{color:var(--mut);font-size:14px}
+.row2{display:grid;grid-template-columns:3fr 2fr;gap:12px;margin-top:12px}
+h2{font-size:22px;margin:0 0 10px;line-height:1.1}
+.strip{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;align-items:end;height:160px;margin-top:8px}
+.bar{background:#c9b3f0;border-radius:8px 8px 3px 3px;position:relative;min-height:4px}
+.bar.today{background:var(--pink)}
+.bar span{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--mut);white-space:nowrap}
+.days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;font-size:11px;color:var(--mut);text-align:center;margin-top:4px}
+.prog{height:14px;background:light-dark(#eee6fb,#2e1d52);border-radius:9px;overflow:hidden;margin:6px 0 12px}
+.prog i{display:block;height:100%;background:var(--pur)}
+textarea{width:100%;font:inherit;font-size:17px;border-radius:14px;border:1px solid var(--line);padding:10px;background:var(--bg);color:var(--ink);min-height:90px}
+.msg{border-top:1px solid var(--line);padding:8px 0;display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
+.msg p{margin:0;white-space:pre-wrap}
+.msg small{color:var(--mut);white-space:nowrap}
+.msg button{border:0;background:none;color:var(--mut);cursor:pointer;font-size:14px}
+.note{color:var(--mut);font-size:14px}
+.hide{display:none}
+.hw{border-top:1px solid var(--line);padding:9px 0}
+.hw b{display:block;font-size:17px;line-height:1.3;padding-right:90px}
+.hwa{color:var(--mut);font-size:15px;margin-top:2px}
+.hwm{float:right;font-size:12px;font-weight:700;color:#fff;background:var(--pink);border-radius:99px;padding:2px 9px;margin-top:2px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <h1>Mom's English progress</h1>
+ <p id="sub">Enter the family code from the Me tab in her Sweet Talk app.</p>
+ <form class="codebar" id="cf"><input id="code" maxlength="9" placeholder="ABCD-1234" autocomplete="off" aria-label="Family code"><button class="btn" type="submit">Show progress</button><button class="btn ghost hide" type="button" id="refresh">↻ Refresh</button></form>
+</div></header>
+<main><div class="wrap">
+ <p class="note" id="status"></p>
+ <section id="dash" class="hide">
+  <div class="grid">
+   <div class="card"><div class="big" id="streak">0</div><div class="lab">🔥 day streak</div></div>
+   <div class="card"><div class="big" id="todayMin">0</div><div class="lab" id="goalLab">⏱ minutes today</div></div>
+   <div class="card"><div class="big" id="levels">0</div><div class="lab">🗺️ levels finished of 60</div></div>
+   <div class="card"><div class="big" id="words">0</div><div class="lab">📖 words learned</div></div>
+  </div>
+  <div class="row2">
+   <div class="card"><h2>Minutes practiced, last 14 days</h2><div class="strip" id="strip"></div><div class="days" id="days"></div><p class="note" id="week"></p></div>
+   <div class="card"><h2>Her journey</h2><div id="journey"></div></div>
+  </div>
+  <div class="card" style="margin-top:12px"><h2>Words she finds hardest</h2><p class="note">The app brings these back more often until she knows them. You can practice them together too.</p><div id="hard"></div></div>
+  <div class="row2">
+   <div class="card"><h2>💌 Send her a message</h2><p class="note">It pops up in her app the next time she opens it. Write in English, Arabic, or both.</p>
+    <textarea id="mtext" maxlength="500" placeholder="Mama, I'm so proud of you!"></textarea>
+    <p><button class="btn" id="send">Send to Mom</button> <span class="note" id="sendMsg"></span></p></div>
+   <div class="card"><h2>Messages you sent</h2><div id="mlist"><p class="note">No messages yet.</p></div></div>
+  </div>
+ </section>
+</div></main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const API=/netlify\.app$/.test(location.hostname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?"":"https://sweet-talk-inas.netlify.app";
+let code="";try{code=localStorage.getItem("st-parent-code")||"";}catch(e){}
+const clean=v=>v.toUpperCase().replace(/[^A-Z0-9]/g,"");
+const dkey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function streak(days){const act=k=>{const x=days[k];return x&&(x.sec>=60||x.l>0);};let n=0;const d=new Date();if(!act(dkey(d)))d.setDate(d.getDate()-1);while(act(dkey(d))){n++;d.setDate(d.getDate()-1);}return n;}
+function ago(t){const m=Math.round((Date.now()-t)/60000);if(m<2)return"just now";if(m<60)return m+" minutes ago";const h=Math.round(m/60);if(h<36)return h+" hours ago";return Math.round(h/24)+" days ago";}
+async function load(){
+  if(clean(code).length!==8){$("#status").textContent="The family code has 8 letters and numbers.";return;}
+  $("#status").textContent="Loading…";
+  try{
+    const r=await fetch(API+"/api/sync?code="+clean(code));
+    if(r.status===404){$("#status").textContent="No progress saved for this code yet. Ask Mom to open the app once while online.";$("#dash").classList.add("hide");return;}
+    const d=await r.json();const S=d.state||{};const days=S.days||{};
+    try{localStorage.setItem("st-parent-code",clean(code));}catch(e){}
+    $("#dash").classList.remove("hide");$("#refresh").classList.remove("hide");
+    $("#status").textContent="Last update from her phone: "+ago(d.at)+".";
+    const t=days[dkey(new Date())]||{sec:0};
+    $("#streak").textContent=streak(days);
+    $("#todayMin").textContent=Math.floor((t.sec||0)/60);
+    $("#goalLab").textContent="⏱ minutes today (goal "+(S.goal||20)+")";
+    $("#levels").textContent=Object.keys(S.stars||{}).length;
+    $("#words").textContent=Object.keys(S.words||{}).length+Object.keys(S.rwords||{}).length;
+    const ds=[];for(let i=13;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);ds.push(x);}
+    const mins=ds.map(x=>Math.round(((days[dkey(x)]||{}).sec||0)/60));const max=Math.max(S.goal||20,...mins);
+    $("#strip").innerHTML=mins.map((m,i)=>`<div class="bar ${i===13?"today":""}" style="height:${Math.max(3,m/max*100)}%"><span>${m||""}</span></div>`).join("");
+    $("#days").innerHTML=ds.map(x=>`<div>${"SMTWTFS"[x.getDay()]}</div>`).join("");
+    const wk=mins.slice(7).reduce((a,b)=>a+b,0),act=mins.slice(7).filter(m=>m>0).length;
+    $("#week").textContent=`This week: ${wk} minutes on ${act} of 7 days.`;
+    const stars=Object.values(S.stars||{}).reduce((a,b)=>a+b,0),lv=Object.keys(S.stars||{}).length;
+    const reels=Object.keys(S.seen||{}).length,stick=Object.keys(S.stickers||{}).length;
+    $("#journey").innerHTML=`<div class="lab">Levels</div><div class="prog"><i style="width:${lv/60*100}%"></i></div>
+      <p>⭐ ${stars} stars · 🍬 ${S.candies||0} candies</p><p>🎞️ ${reels} reels and videos watched</p><p>🎁 ${stick} of 36 stickers collected</p>
+      <p>🍬 ${Object.keys(S.bonus||{}).length} bonus games won</p>
+      <p>🧩 Sentence Kitchen: ${Object.keys(S.ck||{}).length} of 5 rounds</p>`;
+    const hard=Object.values(S.srs||{}).filter(e=>e.m>0).sort((a,b)=>b.m-a.m).slice(0,8);
+    const hb=$("#hard");hb.innerHTML="";
+    if(!hard.length){hb.innerHTML='<p class="note">No tricky words yet. Words she gets wrong will show here.</p>';}
+    hard.forEach(e=>{const en=e.x.w?e.x.w[0]:e.x.s.en, ar=e.x.w?e.x.w[1]:e.x.s.ar;const row=document.createElement("div");row.className="hw";
+      const l=document.createElement("b");l.textContent=en;const a=document.createElement("div");a.dir="rtl";a.className="hwa";a.textContent=ar;const m=document.createElement("span");m.className="hwm";m.textContent="missed "+e.m+(e.m>1?" times":" time");row.append(m,l,a);hb.appendChild(row);});
+    loadMsgs();
+  }catch(e){$("#status").textContent="Couldn't load. Check your internet and try again.";}
+}
+async function loadMsgs(){try{const r=await fetch(API+"/api/msg?code="+clean(code));const d=await r.json();const ms=(d.messages||[]).slice().reverse();
+  const box=$("#mlist");if(!ms.length){box.innerHTML='<p class="note">No messages yet.</p>';return;}
+  box.innerHTML="";ms.forEach(m=>{const row=document.createElement("div");row.className="msg";const p=document.createElement("p");p.dir="auto";p.textContent=m.text;const right=document.createElement("div");right.innerHTML=`<small>${new Date(m.at).toLocaleDateString()}</small><br>`;const del=document.createElement("button");del.textContent="Delete";del.onclick=async()=>{await fetch(`/api/msg?code=${clean(code)}&id=${encodeURIComponent(m.id)}`,{method:"DELETE"});loadMsgs();};right.appendChild(del);row.append(p,right);box.appendChild(row);});}catch(e){}}
+$("#cf").onsubmit=e=>{e.preventDefault();code=$("#code").value;load();};
+$("#refresh").onclick=load;
+$("#send").onclick=async()=>{const text=$("#mtext").value.trim();if(!text)return;$("#sendMsg").textContent="Sending…";
+  try{const r=await fetch(API+"/api/msg",{method:"POST",headers:{"content-type":"text/plain"},body:JSON.stringify({code:clean(code),text})});if(!r.ok)throw 0;$("#mtext").value="";$("#sendMsg").textContent="Sent ✓ She'll see it next time she opens the app.";loadMsgs();}catch(e){$("#sendMsg").textContent="Couldn't send. Try again.";}};
+if(code){$("#code").value=code.slice(0,4)+"-"+code.slice(4);load();}
+}
+</script>
+</body>
+</html>
