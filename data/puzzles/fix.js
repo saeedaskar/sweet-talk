@@ -1,0 +1,122 @@
+(window.PUZZLE_LEVELS=window.PUZZLE_LEVELS||{}).fix=[
+  { title:"📝 The Fridge Note", ar:"ورقة الثلاجة",
+    intro:"Your son left a note on the fridge before school. He wrote it fast, so every line has one wrong word. Be the editor and fix it!",
+    introAr:"ابنچ ترك ورقة على الثلاجة قبل المدرسة. كتبها بسرعة، فكل سطر بيه كلمة غلط. صيري المصحّحة وصلّحيها!",
+    outro:"The note is perfect now. You bought the milk, and you cheered at his game on Sunday!",
+    outroAr:"الورقة صارت مضبوطة. اشتريتي الحليب، وشجّعتيه بالمباراة يوم الأحد!",
+    rounds:[
+      { cue:"I am to soccer practice after school.", bad:"to", good:"at", wrong:["on","from"], ar:"أني بتمرين كرة القدم بعد المدرسة." },
+      { cue:"Please go at the store for milk.", bad:"at", good:"to", wrong:["on","from"], ar:"رجاءً روحي للمحل حتى تجيبين حليب." },
+      { cue:"Sami and I meet to the park every Saturday.", bad:"to", good:"at", wrong:["on","into"], ar:"أني وسامي نتلاگى بالحديقة كل سبت." },
+      { cue:"Can you come at my game on Sunday?", bad:"at", good:"to", wrong:["in","on"], ar:"تگدرين تجين لمباراتي يوم الأحد؟" },
+      { cue:"See you to home tonight. Love you!", bad:"to", good:"at", wrong:["in","from"], ar:"أشوفچ بالبيت الليلة. أحبچ!" }
+    ]},
+  { title:"📱 Chai Time Text", ar:"رسالة عزيمة چاي",
+    intro:"You want to invite your neighbor Rosa for chai and kleicha. Check your text before you press Send. Each line has one wrong time word!",
+    introAr:"تريدين تعزمين جارتچ روزا على چاي وكليچة. راجعي رسالتچ قبل ما تدزّينها. كل سطر بيه كلمة وقت غلط!",
+    outro:"Rosa said yes! On Saturday at 4 o'clock, you drank chai with cardamom together.",
+    outroAr:"روزا وافقت! يوم السبت الساعة أربعة شربتوا چاي بالهيل سوية.",
+    rounds:[
+      { cue:"Hi Rosa! Are you free in Saturday?", bad:"in", good:"on", wrong:["at","to"], ar:"هلو روزا! إنتِ فاضية يوم السبت؟" },
+      { cue:"Come for chai on 4 o'clock.", bad:"on", good:"at", wrong:["in","to"], ar:"تعالي للچاي الساعة أربعة." },
+      { cue:"I will bake fresh kleicha on the morning.", bad:"on", good:"in", wrong:["at","to"], ar:"راح أخبز كليچة طازة الصبح." },
+      { cue:"My son comes home in night, but he says hello!", bad:"in", good:"at", wrong:["on","during"], ar:"ابني يرجع للبيت بالليل، بس يسلّم عليچ!" },
+      { cue:"Also, my son's birthday party is on June!", bad:"on", good:"in", wrong:["at","to"], ar:"وبعد، حفلة عيد ميلاد ابني بشهر حزيران!" }
+    ]},
+  { title:"🏖️ Postcard from the Beach", ar:"بطاقة من البحر",
+    intro:"Your family is on a weekend trip to San Diego! Write a postcard to your best friend Huda in Baghdad. Check every line before you mail it.",
+    introAr:"عائلتچ بسفرة ويكند لسان دييغو! اكتبي بطاقة بريدية لصديقتچ الغالية هدى ببغداد. راجعي كل سطر قبل ما تدزّينها.",
+    outro:"The postcard is ready! Two weeks later, Huda called to say it is on her fridge.",
+    outroAr:"البطاقة جاهزة! بعد أسبوعين خابرتچ هدى وگالت إنها حطّتها على ثلاجتها.",
+    rounds:[
+      { cue:"Dear Huda, we is in San Diego!", bad:"is", good:"are", wrong:["am","be"], ar:"عزيزتي هدى، إحنا بسان دييغو!" },
+      { cue:"The beach are so beautiful.", bad:"are", good:"is", wrong:["am","be"], ar:"البحر كلش حلو." },
+      { cue:"I are very happy here.", bad:"are", good:"am", wrong:["is","be"], ar:"أني كلش فرحانة هنا." },
+      { cue:"My feet is in the warm sand.", bad:"is", good:"are", wrong:["am","be"], ar:"رجليّ بالرمل الدافي." },
+      { cue:"The people here am very friendly.", bad:"am", good:"are", wrong:["is","be"], ar:"الناس هنا كلش طيبين." }
+    ]},
+  { title:"✉️ Email to Ms. Kim", ar:"إيميل للست كيم",
+    intro:"Your son's teacher, Ms. Kim, wrote to all the parents. Now you are writing back to tell her about your son. Check your email before you send it!",
+    introAr:"معلّمة ابنچ، الست كيم، كتبت لكل الأهالي. هسه إنتِ تردّين عليها وتحچين عن ابنچ. راجعي الإيميل قبل ما تدزّينه!",
+    outro:"Ms. Kim wrote back: Thank you, your English is very good! Your son smiled all day.",
+    outroAr:"الست كيم ردّت: شكراً، إنگليزيتچ كلش زينة! وابنچ ظل يبتسم طول اليوم.",
+    rounds:[
+      { cue:"Dear Ms. Kim, my son study hard for your class.", bad:"study", good:"studies", wrong:["studys","studying"], ar:"عزيزتي الست كيم، ابني يدرس بجد لصفّچ." },
+      { cue:"He watch science videos every night.", bad:"watch", good:"watches", wrong:["watchs","watching"], ar:"يتفرّج على فيديوهات علوم كل ليلة." },
+      { cue:"He go to school with a big smile every morning.", bad:"go", good:"goes", wrong:["gos","going"], ar:"يروح للمدرسة بابتسامة كبيرة كل صبح." },
+      { cue:"I tries to help him, but math is hard for me!", bad:"tries", good:"try", wrong:["trys","trying"], ar:"أحاول أساعده، بس الرياضيات صعبة عليّ!" },
+      { cue:"My son say you are his favorite teacher.", bad:"say", good:"says", wrong:["sayes","saying"], ar:"ابني يگول إنتِ معلّمته المفضّلة." }
+    ]},
+  { title:"🧁 The Job Application", ar:"طلب الشغل",
+    intro:"Sunny Bakery needs a new baker! Write a short message for your job application. Your future is in these lines, so check each one carefully.",
+    introAr:"مخبز صني يحتاج خبّازة جديدة! اكتبي رسالة قصيرة ويّا طلب الشغل. مستقبلچ بهالأسطر، فراجعي كل واحد زين.",
+    outro:"You pressed Send. The next morning, Sunny Bakery called you: Can you come for an interview?",
+    outroAr:"دزّيتي الطلب. ثاني يوم الصبح خابرچ المخبز: تگدرين تجين لمقابلة؟",
+    rounds:[
+      { cue:"My name is Inas, and I has many years of experience in the kitchen.", bad:"has", good:"have", wrong:["haves","having"], ar:"اسمي إيناس، وعندي خبرة سنين هواية بالمطبخ." },
+      { cue:"My mother have a famous kleicha recipe, and now I make it too.", bad:"have", good:"has", wrong:["haves","having"], ar:"أمي عندها وصفة كليچة مشهورة، وهسه أني هم أسوّيها." },
+      { cue:"Your bakery have the best bread in town.", bad:"have", good:"has", wrong:["is","having"], ar:"مخبزكم عنده أطيب خبز بالمدينة." },
+      { cue:"My son have school all day, so I am free from 8 to 3.", bad:"have", good:"has", wrong:["is","haves"], ar:"ابني عنده مدرسة طول اليوم، فأني فاضية من ثمانية لثلاثة." },
+      { cue:"Does your bakery has a morning shift?", bad:"has", good:"have", wrong:["haves","having"], ar:"مخبزكم عنده شفت صباحي؟" }
+    ]},
+  { title:"🎉 I Got the Job!", ar:"صار عندي شغل!",
+    intro:"Big news! You had your interview at Sunny Bakery. Now you are texting Huda the whole story. Fix the past tense before you send it!",
+    introAr:"خبر حلو! سوّيتي المقابلة بمخبز صني. هسه دتكتبين لهدى القصة كلها. صلّحي الماضي قبل ما تدزّين!",
+    outro:"Huda sent you ten hearts and a happy voice message. You start work on Monday!",
+    outroAr:"هدى دزّتلچ عشر قلوب ورسالة صوتية كلها هلاهل. تبدين الشغل يوم الاثنين!",
+    rounds:[
+      { cue:"Yesterday I go to my job interview at Sunny Bakery.", bad:"go", good:"went", wrong:["goes","gone"], ar:"البارحة رحت لمقابلة الشغل بمخبز صني." },
+      { cue:"Last week, I buy a new blue dress at the mall.", bad:"buy", good:"bought", wrong:["buyed","brought"], ar:"الأسبوع الماضي اشتريت فستان أزرق جديد من المول." },
+      { cue:"The manager, Mr. Lopez, were very kind to me.", bad:"were", good:"was", wrong:["been","are"], ar:"المدير، أستاذ لوبيز، چان كلش لطيف ويّاي." },
+      { cue:"At the end, he tell me I got the job!", bad:"tell", good:"told", wrong:["telled","telling"], ar:"بالأخير، گالّي إني أخذت الشغل!" },
+      { cue:"My son and I was so happy that we danced in the kitchen!", bad:"was", good:"were", wrong:["is","been"], ar:"أني وابني چنّا فرحانين لدرجة رگصنا بالمطبخ!" }
+    ]},
+  { title:"💪 Gym Sign-Up Day", ar:"يوم التسجيل بالنادي",
+    intro:"With your first paycheck, you joined a gym! Coach Lily wants a few lines about you. Watch out for a, an and the!",
+    introAr:"بأول راتب إلچ، سجّلتي بنادي رياضي! المدرّبة ليلي تريد كم سطر عنچ. انتبهي على a و an و the!",
+    outro:"Coach Lily read your form and smiled. Your first yoga class is on Tuesday!",
+    outroAr:"المدرّبة ليلي قرت الاستمارة وابتسمت. أول صف يوگا إلچ يوم الثلاثاء!",
+    rounds:[
+      { cue:"This gym is a best place in our neighborhood.", bad:"a", good:"the", wrong:["an","one"], ar:"هذا النادي أحسن مكان بمنطقتنا." },
+      { cue:"I can come to the gym three times an week.", bad:"an", good:"a", wrong:["the","one"], ar:"أگدر أجي للنادي ثلاث مرات بالأسبوع." },
+      { cue:"Is there an yoga class for women?", bad:"an", good:"a", wrong:["the","many"], ar:"أكو صف يوگا للنساء؟" },
+      { cue:"Is the pool open at 6 in a morning?", bad:"a", good:"the", wrong:["an","one"], ar:"المسبح مفتوح الساعة ستة الصبح؟" },
+      { cue:"I walked here today, and it took me a hour!", bad:"a", good:"an", wrong:["the","some"], ar:"اليوم مشيت لهنا، والطريق أخذ مني ساعة كاملة!" }
+    ]},
+  { title:"👩‍🍳 My Bakery Family", ar:"عائلتي بالمخبز",
+    intro:"Your first week at Sunny Bakery is over! You are writing to Huda about your new coworkers. Watch every he, she, him, his and her!",
+    introAr:"خلص أول أسبوع إلچ بمخبز صني! دتكتبين لهدى عن زملائچ الجدد. انتبهي على he و she و him و his و her!",
+    outro:"Huda wrote back: Your new friends sound wonderful. I am so proud of you!",
+    outroAr:"هدى ردّت: أصدقاءچ الجدد يبيّنون كلش حلوين. أني كلش فخورة بيچ!",
+    rounds:[
+      { cue:"Mr. Lopez is our manager, and she is a very patient man.", bad:"she", good:"he", wrong:["him","his"], ar:"أستاذ لوبيز مديرنا، وهو رجّال كلش صبور." },
+      { cue:"Maria is the head baker, and he is like a big sister to me.", bad:"he", good:"she", wrong:["her","hers"], ar:"ماريا رئيسة الخبّازين، وهي مثل أختي الچبيرة." },
+      { cue:"Maria taught me a lot, so I baked kleicha for he.", bad:"he", good:"her", wrong:["she","his"], ar:"ماريا علّمتني هواية، فخبزتلها كليچة." },
+      { cue:"Ben is only nineteen, and her dream is to be a chef.", bad:"her", good:"his", wrong:["he","him"], ar:"بن عمره بس تسعطعش سنة، وحلمه يصير شيف." },
+      { cue:"My son visited the bakery, and Ben showed he the big oven.", bad:"he", good:"him", wrong:["his","she"], ar:"ابني زار المخبز، وبن ورّاه الفرن الچبير." }
+    ]},
+  { title:"🍪 The Bakery Order", ar:"طلبية المخبز",
+    intro:"Mr. Lopez trusts you now! He asked you to write the order note for this week. Count carefully: this or these, much or many?",
+    introAr:"أستاذ لوبيز صار يثق بيچ! طلب منچ تكتبين ورقة الطلبية لهالأسبوع. احسبيها زين: this لو these، much لو many؟",
+    outro:"The order came on time, and the shelves were full of cookies again. Mr. Lopez said: Great job, Inas!",
+    outroAr:"الطلبية وصلت بوقتها، والرفوف رجعت مليانة كوكيز. أستاذ لوبيز گال: عاشت إيدچ يا إيناس!",
+    rounds:[
+      { cue:"We don't have many flour left, so please order two big bags.", bad:"many", good:"much", wrong:["few","these"], ar:"ما باقي عدنا طحين هواية، فرجاءً اطلبوا كيسين چبار." },
+      { cue:"How much eggs do we need for the birthday cakes this week?", bad:"much", good:"many", wrong:["little","these"], ar:"كم بيضة نحتاج لكيكات أعياد الميلاد هالأسبوع؟" },
+      { cue:"This boxes in the back are for the kleicha.", bad:"This", good:"These", wrong:["That","Each"], ar:"هذني الصناديق اللي ورا للكليچة." },
+      { cue:"These cake with pink roses is for a little girl's party.", bad:"These", good:"This", wrong:["Those","Many"], ar:"هاي الكيكة اللي بيها ورد وردي لحفلة بنيّة صغيرة." },
+      { cue:"We sold so much cookies today that the shelf is empty!", bad:"much", good:"many", wrong:["little","these"], ar:"بعنا هواية كوكيز اليوم لدرجة الرف صار فارغ!" }
+    ]},
+  { title:"🎤 Inas's Big Speech", ar:"خطاب إيناس الكبير",
+    intro:"One month at Sunny Bakery! At the staff party, Mr. Lopez asks you to say a few words. Your son, Rosa and Huda (on a video call) are listening. Final challenge: the mistake can be any kind!",
+    introAr:"صار إلچ شهر بمخبز صني! بحفلة الموظفين، أستاذ لوبيز طلب منچ تحچين كم كلمة. ابنچ وروزا وهدى (بمكالمة فيديو) يسمعونچ. التحدي الأخير: الغلط ممكن يكون من أي نوع!",
+    outro:"Everyone clapped, and your son hugged you. You did it, Inas: a job, new friends, and English you can be proud of!",
+    outroAr:"الكل صفّگ، وابنچ حضنچ. سوّيتيها يا إيناس: شغل، وأصدقاء جدد، وإنگليزي تفتخرين بيه!",
+    rounds:[
+      { cue:"A year ago, I am too shy to speak English.", bad:"am", good:"was", wrong:["were","be"], ar:"قبل سنة، چنت أستحي أحچي إنگليزي." },
+      { cue:"My son teach me new words every day with this app.", bad:"teach", good:"teaches", wrong:["teachs","teaching"], ar:"ابني يعلّمني كلمات جديدة كل يوم بهالتطبيق." },
+      { cue:"Rosa, thank you for driving me at my interview.", bad:"at", good:"to", wrong:["in","on"], ar:"روزا، شكراً لأنچ وصّلتيني لمقابلتي." },
+      { cue:"Maria, Ben and Mr. Lopez, you is my new family.", bad:"is", good:"are", wrong:["am","be"], ar:"ماريا وبن وأستاذ لوبيز، إنتو عائلتي الجديدة." },
+      { cue:"This is a happiest day of my life. Thank you!", bad:"a", good:"the", wrong:["an","one"], ar:"هذا أسعد يوم بحياتي. شكراً إلكم!" }
+    ]}
+];

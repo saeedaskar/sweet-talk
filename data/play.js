@@ -13,6 +13,8 @@ function renderPuzzle(st,b,f){
     const el=document.createElement("div");el.className=cls;b.append(el);return el;
   };
   b.innerHTML=`<div class="gameHead">${icon} ${bi(title,titleAr)}</div>`;
+  if(st.lvl)panel("lvTitle").innerHTML=bi((game==="detective"?"Case ":"Level ")+st.lvl+": "+st.lvTitle,(game==="detective"?"القضية ":"المرحلة ")+st.lvl+": "+st.lvAr);
+  if(st.intro){const story=panel("story");story.textContent=st.intro;if(st.introAr){const h=document.createElement("div");h.innerHTML=hintBtn(st.introAr);story.append(h);bindHint(h);}}
   function question(en,arabic){
     panel("q").innerHTML=bi(en,arabic);
   }
@@ -29,7 +31,7 @@ function renderPuzzle(st,b,f){
       panel("stamp").textContent="✓ "+st.city;
     }
     if(game==="rescue"&&st.stage===2)srsMark(st,ok);
-    if(game!=="basket")say(game==="finishLine"?cue+" "+answer:answer);
+    if(!st.items)say(st.sayLine||(game==="finishLine"?cue+" "+answer:answer));
     feedback(ok,st,answer,meaning);
     f.querySelector("#nextBtn").focus({preventScroll:true});
   }
@@ -40,10 +42,10 @@ function renderPuzzle(st,b,f){
   function listenButton(line){
     button("🔊 Listen · استمعي",()=>say(line),b,"btn sm");
   }
-  if(game==="basket"){
+  if(st.items){
     question(cue,ar);
     const total=panel("bill"),shelf=panel("marketGrid"),cart=new Set();
-    const check=button("Pay · ادفعي",()=>done(st.solution.length===cart.size&&st.solution.every(i=>cart.has(i))),f,"btn big");
+    const check=button("Pay · ادفعي",()=>done((st.solutions||[st.solution]).some(sol=>sol.length===cart.size&&sol.every(i=>cart.has(i)))),f,"btn big");
     function update(){
       const sum=[...cart].reduce((amount,i)=>amount+st.items[i][1],0);
       total.textContent="🛒  $"+sum+" / $"+st.budget+(sum>st.budget?" · Over budget! فوق الميزانية":"");
@@ -58,25 +60,38 @@ function renderPuzzle(st,b,f){
     });
     update();return;
   }
-  if(game==="drive"){
+  if(st.path){
+    const cols=st.cols||4,cells=cols*(st.rows||3),places=st.places||{},blocked=new Set(st.blocked||[]);
     question("Tap each block along the route.","اضغطي على كل مربع في الطريق.");
-    listenButton(cue);hint(cue+" · "+ar);say(cue);
+    if(st.intro)say(st.intro+" "+cue);
+    panel("challenge drive").textContent=cue;
+    if(!st.intro)say(cue);
     panel("compass").textContent="← West   ·   ↑ North   ·   East →";
-    const map=panel("roadGrid"),route=[st.start];
+    const map=panel("roadGrid"),route=[st.start];map.style.gridTemplateColumns="repeat("+cols+",1fr)";
     const check=button("Check my route · تحققي",()=>done(st.path.every((p,i)=>route[i+1]===p)),f,"btn big");
+    const icon=i=>places[i]?[...places[i].split(" ")[0]].join(""):"";
     function draw(){
       map.replaceChildren();check.disabled=route.length!==st.path.length+1;
-      for(let i=0;i<12;i++){
-        const cur=route.at(-1),dist=Math.abs(i%4-cur%4)+Math.abs(Math.floor(i/4)-Math.floor(cur/4));
-        const cell=button(i===cur?"🚗":route.includes(i)?"●":"·",()=>{route.push(i);draw();},map);
-        cell.disabled=dist!==1||route.length>st.path.length;
-        cell.setAttribute("aria-label","Row "+(1+Math.floor(i/4))+", column "+(i%4+1));
+      for(let i=0;i<cells;i++){
+        const cur=route.at(-1),dist=Math.abs(i%cols-cur%cols)+Math.abs(Math.floor(i/cols)-Math.floor(cur/cols));
+        const cell=button(i===cur?"🚗":blocked.has(i)?"🚧":route.includes(i)?(icon(i)||"●"):icon(i)||"·",()=>{route.push(i);draw();},map);
+        cell.disabled=blocked.has(i)||dist!==1||route.length>st.path.length;
+        if(places[i])cell.classList.add("place");if(route.includes(i)&&i!==cur)cell.classList.add("been");
+        cell.setAttribute("aria-label",(places[i]||"Road")+", row "+(1+Math.floor(i/cols))+", column "+(i%cols+1));
       }
     }
-    draw();button("↶ Undo · تراجع",()=>{if(route.length>1)route.pop();draw();},b,"btn sm");return;
+    draw();
+    const keys=Object.keys(places);
+    if(keys.length){const legend=panel("legend");legend.textContent=keys.map(k=>places[k]).join("  ·  ");}
+    const tools=panel("driveTools");
+    button("↶ Undo · تراجع",()=>{if(route.length>1)route.pop();draw();},tools,"btn sm");
+    button("🔊 Listen · استمعي",()=>say(cue),tools,"btn sm");
+    hint(ar);
+    return;
   }
-  if(game==="recipe"){
-    question(cue+" · What comes first?","رتّبي خطوات إعداد "+ar);
+  if(st.order){
+    question((st.lvl?"Put the steps in order":cue+" · What comes first?"),st.lvl?"رتّبي الخطوات":"رتّبي خطوات إعداد "+ar);
+    if(st.lvl){panel().textContent=cue;hint(ar);}
     const plate=panel("orderList"),pool=panel("gameChoices"),picked=[];
     const check=button("Serve · قدّمي الطبق",()=>done(st.order.every((v,i)=>picked[i]===v)),f,"btn big");
     function draw(){
@@ -89,14 +104,14 @@ function renderPuzzle(st,b,f){
     mix.forEach(v=>button(v,()=>{picked.push(v);say(v);draw();},pool));
     draw();return;
   }
-  if(game==="fix"){
+  if(st.bad){
     question("Which word is wrong?","اختاري الكلمة الغلط، ثم صحّحيها.");
     const line=panel("mistakeLine");hint(ar);
     const tokens=cue.replace(/[.,!]/g,"").split(" ");
     tokens.forEach(t=>button(t,btn=>{
       if(t!==st.bad){done(false,btn);return;}
       [...line.children].forEach(x=>x.disabled=true);btn.classList.add("no");
-      choices([st.good,st.bad,st.good==="with"?"at":"with"],(v,c)=>done(v===st.good,c));
+      choices(st.options||[st.good,st.bad,st.good==="with"?"at":"with"],(v,c)=>done(v===st.good,c));
     },line));return;
   }
   if(game==="finishLine"){
@@ -120,8 +135,13 @@ function renderPuzzle(st,b,f){
     button("Show choices · أظهري الاختيارات",btn=>{
       btn.hidden=true;
       const others=sentenceEndings.filter(x=>x[1]!==answer).map(x=>x[1]);
-      choices([answer,...shuffle(others).slice(0,2)],(v,c)=>done(v===answer,c));
+      choices(st.options||[answer,...shuffle(others).slice(0,2)],(v,c)=>done(v===answer,c));
     },b,"btn sm");return;
+  }
+  if(game==="rescue"&&st.stage===3){
+    question("Which word fits?","يا كلمة تناسب الجملة؟");
+    panel().textContent=st.gap.replace("___","_____");hint(ar);
+    choices(st.options,(v,c)=>done(v===answer,c));return;
   }
   if(game==="rescue"){
     question(["Match the picture","Remember the English word","Build it from memory"][st.stage],["طابقي الصورة","تذكّري الكلمة الإنجليزية","ركّبي الكلمة من الذاكرة"][st.stage]);
@@ -144,16 +164,25 @@ function renderPuzzle(st,b,f){
     return;
   }
   if(game==="passport"){
-    panel("stamp").textContent=st.city+" · "+st.cityAr;
+    panel("stamp").textContent=st.city+" · "+st.cityAr+(st.place?"  ·  "+st.place:"");
   }else if(game==="call"){
-    panel("caller").textContent="📞  Salon · الصالون";
+    panel("caller").textContent=st.caller||"📞  Salon · الصالون";
   }else if(game==="chat"){
-    panel("chatTitle").textContent="💬  Family · العائلة";
+    panel("chatTitle").textContent=st.chatName||"💬  Family · العائلة";
     for(const prev of L.steps.filter(x=>x.game==="chat"&&x.n<st.n&&Number.isInteger(x.k))){
       panel("bubble").textContent=prev.cue;panel("bubble sent").textContent=prev.answer;
     }
-  }else panel("stamp").textContent=["🔑 1 / 3","🔐 2 / 3","🧣 3 / 3"][st.n];
+  }else if(game==="detective"&&st.lvl){
+    const notes=L.steps.filter(x=>x.game===game&&x.n<st.n&&Number.isInteger(x.k)&&x.note);
+    if(notes.length){
+      const book=panel("notebook");book.innerHTML=`<b>📒 ${bi("My notebook","دفتري")}</b>`;
+      notes.forEach(x=>{const li=document.createElement("div");li.textContent="✓ "+x.note;book.append(li);});
+    }
+    if(st.clue){const c=panel("clue");c.textContent="🔎 "+st.clue;}
+  }else if(game==="detective")panel("stamp").textContent=["🔑 1 / 3","🔐 2 / 3","🧣 3 / 3"][st.n];
+  else if(st.icon)panel("stamp").textContent=st.icon;
   panel(game==="chat"?"bubble":"challenge").textContent=cue;
-  listenButton(cue);hint(ar);if(game!=="chat")say(cue);
+  listenButton(st.clue?st.clue+" "+cue:cue);hint(ar);
+  if(game!=="chat")say(st.intro&&game!=="detective"?st.intro+" "+cue:st.clue?st.clue+" "+cue:cue);
   choices(st.options,(v,c)=>done(v===answer,c));
 }

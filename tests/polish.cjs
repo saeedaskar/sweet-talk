@@ -48,7 +48,7 @@ assert($('#dailyWords'),'review offered');$('#dailyWords').click();assert(e('L.k
 const clips=JSON.parse(e('JSON.stringify([...dialogueClips])'));
 for(const [,f] of clips)assert(fs.existsSync(f),'missing '+f);
 w.played.length=0;e(`say(${JSON.stringify(clips[3][0])})`);assert(w.played.some(s=>s.endsWith(clips[3][1])),'acted clip used');
-const src=fs.readdirSync('data').map(f=>fs.readFileSync('data/'+f,'utf8')).join('')+fs.readFileSync('index.html','utf8');
+const src=fs.readdirSync('data').filter(f=>f.endsWith('.js')).map(f=>fs.readFileSync('data/'+f,'utf8')).join('')+fs.readFileSync('index.html','utf8');
 const unused=clips.filter(([t])=>!src.includes(t)&&!src.includes(JSON.stringify(t).slice(1,-1)));
 console.log('clips',clips.length,'not literally in source:',unused.length,JSON.stringify(unused.slice(0,6).map(x=>x[0])));
 const w2=load({welcomed:true,stars:Object.fromEntries(e('LEVELS.map(l=>l.id)').map(id=>[id,3]))});

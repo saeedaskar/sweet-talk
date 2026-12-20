@@ -151,10 +151,11 @@ function load(file,state,mic=false){
  }
  assert.equal(read('S.stars["market-4"]'),2);
  for(const [id] of read("puzzleBook")){
-   click('#puzzles');click('[data-game="'+id+'"]');complete();
+   click('#puzzles');click('[data-game="'+id+'"]');click('[data-lv="0"]');complete();
    assert.equal(read('S.practice.games.'+id),3);click("#nextBtn");
  }
  assert.equal(read('Object.keys(S.practice.stamps).length'),3);
+ read('PUZZLE_LEVELS.detective&&playPuzzle("detective",1)');if(read('!!PUZZLE_LEVELS.detective')){complete();assert.equal(read('S.practice.puzzles.detective[1]'),3);click('#nextBtn');}
  read('playPuzzle("detective")');
  const wrong=read('L.steps[0].options[1]');
  click('.gameChoices button',wrong);assert(find('.fb.bad'));click('#nextBtn');
@@ -179,7 +180,8 @@ function load(file,state,mic=false){
  assert.equal(dashboard.document.querySelector('#levels').textContent,'80');
  assert.equal(dashboard.document.querySelector('#totalLevels').textContent,'80');
  assert(dashboard.document.querySelector('#gameReport').textContent.includes('10 / 10'));
- assert(dashboard.document.querySelector('#gameReport').textContent.includes('3 / 3'));
+ assert(/Travel stamps3 \/ 13/.test(dashboard.document.querySelector('#gameReport').textContent));
+ assert(/English Detective⭐⭐⭐ · level 1 \/ 10/.test(dashboard.document.querySelector('#gameReport').textContent));
  game.close();reload.close();dashboard.close();
  console.log("Passed all 20 new levels, 10 puzzle modes, replay, reload and dashboard.");
 

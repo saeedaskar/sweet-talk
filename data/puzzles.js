@@ -19,17 +19,82 @@ const puzzleBook=[
  ["rescue","🛟","Memory Rescue","أنقذي الكلمات","Recall your own words","راجعي كلماتچ"],
  ["passport","✈️","Travel Adventure","مغامرة السفر","Earn three stamps","اجمعي ثلاثة أختام"]
 ];
+const PUZZLE_LEVELS=window.PUZZLE_LEVELS||{};
+// Best stars per puzzle level: S.practice.puzzles[id][n]. Level 0 is the original warm-up round.
+function puzzleStars(id){return ((practiceLog().puzzles ||= {})[id] ||= {});}
+function puzzleLevelCount(id){return (PUZZLE_LEVELS[id]||[]).length;}
+function puzzleUnlocked(id,n){return n<=1||!!puzzleStars(id)[n-1];}
+function puzzleDone(id){return Object.keys(puzzleStars(id)).filter(n=>+n>0).length;}
 function puzzleMenu(){
   const wins=S.practice?.games||{};
   modal(`<h2>${bi("Puzzle room","غرفة الألغاز")}</h2>
-    <div class="playShelf">${puzzleBook.map(([id,icon,en,ar,task,help])=>
-      `<button data-game="${id}"><span>${icon}</span><b>${en}</b><small dir="rtl">${ar}</small><em>${task}</em><small dir="rtl">${help}</small>${wins[id]?`<strong>★ ${wins[id]}</strong>`:""}</button>`).join("")}</div>
+    <div class="playShelf">${puzzleBook.map(([id,icon,en,ar,task,help])=>{
+      const total=puzzleLevelCount(id),done=puzzleDone(id);
+      return `<button data-game="${id}"><span>${icon}</span><b>${en}</b><small dir="rtl">${ar}</small><em>${task}</em><small dir="rtl">${help}</small>${total?`<i class="lvCount">${done} / ${total}</i>`:""}${wins[id]?`<strong>★ ${wins[id]}</strong>`:""}</button>`;}).join("")}</div>
     <button class="btn big white" id="pClose">${bi("Back","رجوع")}</button>`,()=>{
       $("#pClose").onclick=closeModal;
-      document.querySelectorAll("[data-game]").forEach(b=>b.onclick=()=>{closeModal();playPuzzle(b.dataset.game);});
+      document.querySelectorAll("[data-game]").forEach(b=>b.onclick=()=>puzzleLevelMenu(b.dataset.game));
     });
 }
-function puzzleRounds(id){
+function puzzleLevelMenu(id){
+  const [,icon,en,ar]=puzzleBook.find(row=>row[0]===id);
+  const levels=PUZZLE_LEVELS[id]||[],stars=puzzleStars(id);
+  if(!levels.length){closeModal();playPuzzle(id,0);return;}
+  const next=levels.findIndex((_,i)=>!stars[i+1]&&puzzleUnlocked(id,i+1))+1;
+  const tile=(n,title,titleAr)=>{
+    const open=puzzleUnlocked(id,n),got=stars[n]||0;
+    return `<button class="lvTile${n===next?" now":""}" data-lv="${n}" ${open?"":"disabled"}><span class="lvNum">${n?n:"★"}</span><b>${open?title:"🔒 "+title}</b><small dir="rtl">${titleAr}</small><em>${got?"⭐".repeat(got):open?(n===next?"▶ Play · العبي":""):"Finish level "+(n-1)}</em></button>`;
+  };
+  modal(`<h2>${icon} ${bi(en,ar)}</h2><div class="lvShelf">${tile(0,"Warm-up","تحمية")}${levels.map((l,i)=>tile(i+1,l.title,l.ar)).join("")}</div>
+    <div class="btns"><button class="btn big white" id="pBack">${bi("All puzzles","كل الألغاز")}</button></div>`,()=>{
+      $("#pBack").onclick=puzzleMenu;
+      document.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>{closeModal();playPuzzle(id,+b.dataset.lv);});
+      const now=document.querySelector(".lvTile.now");if(now)now.scrollIntoView?.({block:"center"});
+    });
+}
+// Moves like "N2 E1" on a grid of `cols` columns, from cell `start`.
+function drivePath(start,moves,cols){
+  const step={N:-cols,S:cols,E:1,W:-1},path=[];let pos=start;
+  for(const m of moves.trim().split(/\s+/)){
+    const dir=m[0].toUpperCase(),count=+m.slice(1)||1;
+    for(let i=0;i<count;i++){pos+=step[dir];path.push(pos);}
+  }
+  return path;
+}
+function levelRounds(id,lv,n){
+  const base={lvl:n,lvTitle:lv.title,lvAr:lv.ar};
+  if(id==="rescue"){
+    const words=lv.words.map(x=>({...x,word:ALLWORDS[x.w]?.w||[x.w,x.ar||"",x.emoji||"✨"]}));
+    const names=words.map(x=>x.word[0]);
+    const pick=x=>({...base,w:x.word,answer:x.word[0],meaning:x.word[1],ar:x.word[1],cue:x.word[0]});
+    const hard=[...words].sort((a,b)=>(S.srs?.["w:"+b.w]?.m||0)-(S.srs?.["w:"+a.w]?.m||0)||b.w.length-a.w.length).slice(0,2);
+    return [
+      ...shuffle(words).map(x=>({...pick(x),stage:0,options:names})),
+      ...shuffle(words).map(x=>({...pick(x),stage:3,gap:x.gap,ar:x.gapAr,meaning:x.gapAr,sayLine:x.gap.replace("___",x.word[0]),options:names})),
+      ...hard.map(x=>({...pick(x),stage:2}))
+    ];
+  }
+  let pos=null;
+  return lv.rounds.map(r=>{
+    const o={...base,...r,meaning:r.meaning||r.ar};
+    if(r.items){
+      const sols=Array.isArray(r.solution[0])?r.solution:[r.solution];
+      Object.assign(o,{solutions:sols,solution:sols[0],answer:sols[0].map(i=>r.items[i][0]).join(" + ")});
+    }else if(r.moves){
+      const cols=lv.cols||4,start=r.start??pos;
+      Object.assign(o,{cols,rows:lv.rows||3,places:lv.places||{},blocked:lv.blocked||[],start,path:drivePath(start,r.moves,cols),answer:r.cue});
+      pos=o.path.at(-1);
+    }else if(r.order){o.answer=r.order.join(" ");}
+    else if(r.bad){o.answer=r.cue.split(" ").map(t=>t.replace(/[.,!?]/g,"")===r.bad?t.replace(r.bad,r.good):t).join(" ");o.options=[r.good,...r.wrong];}
+    else if(r.wrong){o.options=[r.answer,...r.wrong];}
+    if(id==="call"){o.caller=lv.caller;}
+    if(id==="chat"){o.chatName=lv.chat;}
+    if(id==="passport"){o.city=lv.city;o.cityAr=lv.cityAr;}
+    return o;
+  });
+}
+function puzzleRounds(id,n=0){
+  if(n>0)return levelRounds(id,PUZZLE_LEVELS[id][n-1],n);
   const question=(cue,ar,answer,meaning,...wrong)=>({cue,ar,answer,meaning,options:[answer,...wrong]});
   const q=question;
   switch(id){
@@ -87,20 +152,29 @@ function puzzleRounds(id){
     ].map(([city,cityAr,...args])=>({...q(...args),city,cityAr}));
   }
 }
-function playPuzzle(id){
+function playPuzzle(id,n=0){
   const [,icon,en,ar]=puzzleBook.find(row=>row[0]===id);
+  const lv=n>0?PUZZLE_LEVELS[id]?.[n-1]:null;
   const steps=[];
-  puzzleRounds(id).forEach((item,n)=>{
-    steps.push({...item,type:"puzzle",game:id,n,k:steps.length});
-    if(["call","passport"].includes(id))steps.push({type:"speak",s:{en:item.answer,ar:item.meaning},k:steps.length});
+  puzzleRounds(id,n).forEach((item,i)=>{
+    steps.push({...item,type:"puzzle",game:id,n:i,k:steps.length,intro:i===0?lv?.intro:undefined,introAr:i===0?lv?.introAr:undefined});
+    if(["call","passport"].includes(id)&&item.options)steps.push({type:"speak",s:{en:item.answer,ar:item.meaning},k:steps.length});
   });
-  startPractice("puzzle",en,ar,icon,steps);
+  startPractice("puzzle",lv?en+" · "+n:en,lv?ar+" · "+n:ar,icon,steps);
+  L.pz={id,n};
 }
+function passportTotal(){return 3+(PUZZLE_LEVELS.passport||[]).length;}
 function puzzleResult(){
-  const game=L.steps[0].game;
+  const game=L.steps[0].game,n=L.pz?.n||0;
   const best=practiceLog().games ||= {};
   const stars=L.mistakes===0?3:L.mistakes<=2?2:1;
   best[game]=Math.max(best[game]||0,stars);
+  const mine=puzzleStars(game);mine[n]=Math.max(mine[n]||0,stars);
+  const lv=n>0?PUZZLE_LEVELS[game]?.[n-1]:null;
   const stamps=Object.keys(S.practice.stamps||{}).length;
-  return `<div class="endstars">${"⭐".repeat(stars)}</div>${game==="passport"?bi(stamps+" / 3 passport stamps","أختام جواز السفر"):""}`;
+  return `<div class="endstars">${"⭐".repeat(stars)}</div>${lv?`<div class="lvDone">${bi("Level "+n+": "+lv.title,"المرحلة "+n+": "+lv.ar)}</div>`:""}${lv?.outro?`<div class="story outro">${lv.outro}${lv.outroAr?arDiv(lv.outroAr):""}</div>`:""}${game==="passport"?bi(stamps+" / "+passportTotal()+" passport stamps","أختام جواز السفر"):""}`;
+}
+function puzzleNextButtons(){
+  const {id,n}=L.pz||{};const total=puzzleLevelCount(id);
+  return n<total?`<button class="btn big" id="nextPuzzle">${bi("▶ Level "+(n+1),"المرحلة "+(n+1))}</button>`:`<button class="btn big" id="morePuzzles">${bi("Play another puzzle","لغز ثاني")}</button>`;
 }

@@ -30,10 +30,11 @@ function reportDetails(state,asOf=new Date()){
   const games=el("gameReport");games.replaceChildren();
   bar(games,"Puzzles completed",Object.keys(log.games||{}).length,Object.keys(gameLabels).length);
   for(const [key,title] of Object.entries(gameLabels)){
-    if(log.games?.[key])line(games,title,"⭐".repeat(Math.min(3,Number(log.games[key]))));
+    const lv=Object.keys(log.puzzles?.[key]||{}).filter(n=>+n>0).length;
+    if(log.games?.[key])line(games,title,"⭐".repeat(Math.min(3,Number(log.games[key])))+(lv?" · level "+lv+" / 10":""));
   }
   const stamps=Object.keys(log.stamps||{});
-  line(games,"Travel stamps",stamps.length+" / 3");
+  line(games,"Travel stamps",stamps.length+" / 13");
   if(stamps.length)add(games,"p",stamps.join(" · "));
 
   const lv=el("levelList");lv.replaceChildren();

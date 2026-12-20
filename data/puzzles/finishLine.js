@@ -1,0 +1,122 @@
+(window.PUZZLE_LEVELS=window.PUZZLE_LEVELS||{}).finishLine=[
+  { title:"👋 Hello, Neighbor!", ar:"هلو يا جارتي!",
+    intro:"A new neighbor, Linda, just moved in next door. She waves at you. Say hello and introduce yourself!",
+    introAr:"جارة جديدة اسمها ليندا سكنت بالبيت اللي يمّچ. تأشرلچ بإيدها. سلّمي عليها وعرّفيها بنفسچ!",
+    outro:"Linda smiles: \"Welcome, neighbor! Come for tea anytime.\" You made a new friend in English.",
+    outroAr:"ليندا تبتسم: \"أهلاً جارتي! تعالي للچاي بأي وقت.\" سوّيتي صديقة جديدة بالإنجليزي.",
+    rounds:[
+      { cue:"Hi, my name is Inas. I am", ar:"هلو، اسمي إيناس. آني من العراق.", answer:"from Iraq", wrong:["to Iraq","in Iraq"] },
+      { cue:"Now I live", ar:"هسه أسكن بكاليفورنيا.", answer:"in California", wrong:["at California","from California"] },
+      { cue:"My house is", ar:"بيتي يم بيتچ.", answer:"next to yours", wrong:["next from yours","next at yours"] },
+      { cue:"I live here", ar:"أسكن هنا ويا عائلتي.", answer:"with my family", wrong:["with my families","at my family"] },
+      { cue:"It is nice", ar:"تشرّفت بمعرفتچ.", answer:"to meet you", wrong:["to meet your","for meet you"] }
+    ] },
+  { title:"☀️ My Busy Morning", ar:"صباحي المشغول",
+    intro:"Linda asks, \"What do you do all day?\" Tell her about your day, step by step.",
+    introAr:"ليندا تسألچ: \"شنو تسوين طول اليوم؟\" احچيلها عن يومچ خطوة خطوة.",
+    outro:"Linda laughs: \"You are so busy!\" Now you can tell anyone about your day.",
+    outroAr:"ليندا تضحك: \"إنتي كلش مشغولة!\" هسه تگدرين تحچين عن يومچ لأي واحد.",
+    rounds:[
+      { cue:"First, I make", ar:"أول شي، أسوّي چاي بالهيل.", answer:"tea with cardamom", wrong:["tea from cardamom","tea at cardamom"] },
+      { cue:"Then I drive my son", ar:"بعدين أوصّل ابني للمدرسة.", answer:"to school", wrong:["at school","in school"] },
+      { cue:"After that, I", ar:"بعد هذا، أنظّف البيت.", answer:"clean the house", wrong:["cleans the house","cleaning the house"] },
+      { cue:"In the afternoon, I cook", ar:"بالعصر، أطبخ لعائلتي.", answer:"for my family", wrong:["to my family","at my family"] },
+      { cue:"At night, we", ar:"بالليل، نتفرج على التلفزيون سوية.", answer:"watch TV together", wrong:["watches TV together","watching TV together"] }
+    ] },
+  { title:"☕ Chai or Coffee?", ar:"چاي لو قهوة؟",
+    intro:"Linda invites you to the coffee shop on the corner. It is your turn to order for both of you.",
+    introAr:"ليندا عزمتچ على المقهى اللي بالزاوية. هسه دورچ تطلبين إلچ وإلها.",
+    outro:"The barista says, \"Great order!\" You ordered everything in English, and the cake was delicious.",
+    outroAr:"الموظف يگول: \"طلب حلو!\" طلبتي كلشي بالإنجليزي، والكيك چان طيب.",
+    rounds:[
+      { cue:"Hi, can I have", ar:"هلو، ممكن چاي كبير؟", answer:"a large tea", wrong:["an large tea","a large teas"] },
+      { cue:"I would like it", ar:"أريده بالحليب.", answer:"with milk", wrong:["from milk","of milk"] },
+      { cue:"My friend", ar:"صديقتي تريد قهوة.", answer:"wants a coffee", wrong:["want a coffee","wanting a coffee"] },
+      { cue:"Can we sit", ar:"ممكن نگعد يم الشباك؟", answer:"by the window", wrong:["on the window","in the window"] },
+      { cue:"The cake here", ar:"الكيك هنا كلش طيب.", answer:"is very good", wrong:["are very good","be very good"] }
+    ] },
+  { title:"🚶‍♀️ Walking with Linda", ar:"المشي ويا ليندا",
+    intro:"You want to get fit and lose weight. Linda walks in the park every morning, and today you join her. Tell her about your goal.",
+    introAr:"تريدين تصيرين رشيقة وتنزلين وزن. ليندا تمشي بالحديقة كل صبح، واليوم رحتي وياها. احچيلها عن هدفچ.",
+    outro:"You walked two miles and talked the whole way. Linda says, \"See you tomorrow, partner!\"",
+    outroAr:"مشيتي ميلين وحچيتي طول الطريق. ليندا تگول: \"أشوفچ باچر يا شريكتي!\"",
+    rounds:[
+      { cue:"Every day, I want to walk", ar:"كل يوم، أريد أمشي ساعة وحدة.", answer:"for one hour", wrong:["from one hour","at one hour"] },
+      { cue:"Yesterday, I", ar:"البارحة، مشيت للحديقة.", answer:"walked to the park", wrong:["walk to the park","walking to the park"] },
+      { cue:"Walking with a friend", ar:"المشي ويا صديقة أكثر متعة.", answer:"is more fun", wrong:["are more fun","is more funny"] },
+      { cue:"I want to lose", ar:"أريد أنزّل خمس باوندات قبل الصيف.", answer:"five pounds by summer", wrong:["five pounds until summer","five pound by summer"] },
+      { cue:"Let's meet again tomorrow", ar:"خلّينا نتلاقى باچر بنفس الوقت.", answer:"at the same time", wrong:["in the same time","on the same time"] }
+    ] },
+  { title:"🩺 Visiting Dr. Lee", ar:"زيارة دكتورة لي",
+    intro:"Your back has been hurting, so you visit Dr. Lee. She asks what is wrong. Explain it clearly.",
+    introAr:"ظهرچ صار يوجعچ، فرحتي لدكتورة لي. تسألچ شبيچ. اشرحيلها بوضوح.",
+    outro:"Dr. Lee says, \"Rest, stretch, and keep walking.\" You understood every word, and you feel better already.",
+    outroAr:"دكتورة لي تگول: \"ارتاحي، سوّي تمارين تمدد، وظلّي تمشين.\" فهمتي كل كلمة، وصرتي تحسين نفسچ أحسن.",
+    rounds:[
+      { cue:"Hello, doctor. I have pain", ar:"هلو دكتورة. عندي وجع بظهري.", answer:"in my back", wrong:["on my back","at my back"] },
+      { cue:"It started", ar:"بدا قبل ثلاث أيام.", answer:"three days ago", wrong:["before three days","since three days"] },
+      { cue:"It hurts more", ar:"يوجعني أكثر بالصبح.", answer:"in the morning", wrong:["on the morning","at the morning"] },
+      { cue:"I am not allergic", ar:"ما عندي حساسية من أي دوا.", answer:"to any medicine", wrong:["from any medicine","of any medicine"] },
+      { cue:"Should I take the pills", ar:"لازم آخذ الحبوب بعد ما آكل؟", answer:"after I eat", wrong:["after I ate","after I eating"] }
+    ] },
+  { title:"👨‍👩‍👦 My Lovely Family", ar:"عائلتي الحلوة",
+    intro:"Linda comes for tea and sees a family photo on your wall. Tell her about the people in it.",
+    introAr:"ليندا إجت للچاي وشافت صورة العائلة على الحايط. احچيلها عن الناس اللي بالصورة.",
+    outro:"Linda says, \"What a lovely family!\" You talked about everyone you love, all in English.",
+    outroAr:"ليندا تگول: \"شگد عائلتچ حلوة!\" حچيتي عن كل اللي تحبينهم، وكله بالإنجليزي.",
+    rounds:[
+      { cue:"This is my son. He is", ar:"هذا ابني. هو شاطر بالكمبيوتر.", answer:"good at computers", wrong:["good in computers","good on computers"] },
+      { cue:"He made", ar:"سوّالي تطبيق.", answer:"an app for me", wrong:["a app for me","an app to me"] },
+      { cue:"And he", ar:"وهو يحب طبخي.", answer:"loves my cooking", wrong:["love my cooking","loving my cooking"] },
+      { cue:"My parents live", ar:"أهلي ساكنين بعيد عنّا.", answer:"far away from us", wrong:["far away of us","far away to us"] },
+      { cue:"We call them", ar:"نتصل بيهم بمسايات الجمعة.", answer:"on Friday evenings", wrong:["in Friday evenings","at Friday evenings"] }
+    ] },
+  { title:"🚗 DMV Test Day", ar:"يوم امتحان السياقة",
+    intro:"Today is your driving test at the DMV! Before you drive, the officer asks you some questions.",
+    introAr:"اليوم امتحان السياقة بالـDMV! قبل ما تسوقين، الموظف يسألچ كم سؤال.",
+    outro:"The officer says, \"Congratulations, you passed!\" You drive home with your new license and a big smile.",
+    outroAr:"الموظف يگول: \"مبروك، نجحتي!\" رجعتي للبيت سايقة، وياچ إجازة السوق الجديدة وابتسامة كبيرة.",
+    rounds:[
+      { cue:"Good morning. I am here", ar:"صباح الخير. آني هنا لامتحان السياقة مالي.", answer:"for my driving test", wrong:["to my driving test","on my driving test"] },
+      { cue:"Last month, I", ar:"الشهر الفات، نجحت بالامتحان التحريري.", answer:"passed the written test", wrong:["pass the written test","passing the written test"] },
+      { cue:"At a red light, you must", ar:"بالإشارة الحمرة، لازم توقفين وتنتظرين.", answer:"stop and wait", wrong:["stopped and waited","stops and waits"] },
+      { cue:"When a school bus has flashing red lights, I", ar:"من يكون باص المدرسة شاعل أضواء حمرة، أوقف ورا الباص.", answer:"stop behind the bus", wrong:["drive past the bus","stop on the bus"] },
+      { cue:"I passed! I can't wait", ar:"نجحت! ما أگدر أنتظر حتى أسوق بعائلتي.", answer:"to drive my family", wrong:["for drive my family","to driving my family"] }
+    ] },
+  { title:"🛒 Checkout at Sunny Market", ar:"عند الكاشير",
+    intro:"You drove to Sunny Market by yourself for the first time! Now you are at the checkout with a full cart.",
+    introAr:"سقتي لسوق صني لوحدچ لأول مرة! هسه إنتي عند الكاشير وعربانتچ مليانة.",
+    outro:"The cashier fixes the price and says, \"Thanks for checking!\" You saved money because you spoke up in English.",
+    outroAr:"الكاشير صلّح السعر وگال: \"شكراً لأنچ دققتي!\" وفّرتي فلوس لأنچ حچيتي بالإنجليزي.",
+    rounds:[
+      { cue:"Excuse me, these apples", ar:"عفواً، هذا التفاح عليه تخفيض، صح؟", answer:"are on sale, right", wrong:["is on sale, right","are in sale, right"] },
+      { cue:"I think you charged me", ar:"أظن حسبتيلي الحليب مرتين.", answer:"two times for the milk", wrong:["two times of the milk","two time for the milk"] },
+      { cue:"Can I pay for this", ar:"ممكن أدفع بكارت البنك مالي؟", answer:"with my debit card", wrong:["from my debit card","in my debit card"] },
+      { cue:"I don't need a bag. I brought", ar:"ما أحتاج كيس. جبت أكياسي من البيت.", answer:"my own bags from home", wrong:["my own bags at home","my own bags to home"] },
+      { cue:"Thank you so much. I will come back", ar:"شكراً هواية. راح أرجع مرة ثانية الأسبوع الجاي.", answer:"again next week", wrong:["again in next week","again at next week"] }
+    ] },
+  { title:"💼 The Job Interview", ar:"مقابلة الشغل",
+    intro:"Sunny Bakery needs a new helper, and you have an interview with the manager, Mr. Brown. Talk about yourself and your skills.",
+    introAr:"مخبز صني يحتاج مساعدة جديدة، وعندچ مقابلة ويا المدير، مستر براون. احچي عن نفسچ وعن مهاراتچ.",
+    outro:"Mr. Brown shakes your hand: \"You start on Monday!\" You got the job, and you did it in English.",
+    outroAr:"مستر براون يصافحچ: \"تبدين يوم الاثنين!\" حصّلتي الشغل، وكله بالإنجليزي.",
+    rounds:[
+      { cue:"Hello, Mr. Brown. Thank you for", ar:"هلو مستر براون. شكراً لأنك عزمتني اليوم.", answer:"inviting me today", wrong:["invite me today","invited me today"] },
+      { cue:"In Iraq, I", ar:"بالعراق، چنت أخبز خبز لعائلتي.", answer:"baked bread for my family", wrong:["bake bread for my family","baking bread for my family"] },
+      { cue:"I am very good", ar:"آني كلش شاطرة بالتعامل ويا الناس.", answer:"at working with people", wrong:["in working with people","on working with people"] },
+      { cue:"I study English", ar:"أدرس إنجليزي كل يوم على تلفوني.", answer:"every day on my phone", wrong:["every day in my phone","every day at my phone"] },
+      { cue:"I want this job because I", ar:"أريد هالشغل لأنّي أحب أفرّح الناس.", answer:"love making people happy", wrong:["loves making people happy","loving making people happy"] }
+    ] },
+  { title:"🎉 A Toast to Me!", ar:"كلمة بالعزيمة!",
+    intro:"The whole family is at dinner, with dolma and kleicha on the table. Your son asks you to say a few words. Stand up and tell them your story.",
+    introAr:"كل العائلة مجتمعة على العشا، والدولمة والكليچة على السفرة. ابنچ يطلب منچ تحچين كم كلمة. وگفي واحچيلهم قصتچ.",
+    outro:"Everyone claps, and your son hugs you tight. You did it, Mom: you spoke English from your heart.",
+    outroAr:"الكل يصفّگون، وابنچ يحضنچ بقوة. سوّيتيها يا ماما: حچيتي إنجليزي من گلبچ.",
+    rounds:[
+      { cue:"A year ago, I", ar:"قبل سنة، چنت أخاف أحچي إنجليزي.", answer:"was afraid to speak English", wrong:["am afraid to speak English","was afraid of speak English"] },
+      { cue:"My son made this app", ar:"ابني سوّى هالتطبيق حتى يساعدني أتعلم.", answer:"to help me learn", wrong:["for help me learn","to helping me learn"] },
+      { cue:"This year, I passed my driving test and", ar:"هالسنة، نجحت بامتحان السياقة ولگيت شغل زين.", answer:"found a good job", wrong:["find a good job","finding a good job"] },
+      { cue:"Now I can talk", ar:"هسه أگدر أحچي ويا جيراني وصديقاتي.", answer:"to my neighbors and friends", wrong:["for my neighbors and friends","on my neighbors and friends"] },
+      { cue:"Thank you all for", ar:"شكراً إلكم كلكم لأنكم وثقتوا بيّه.", answer:"believing in me", wrong:["believe in me","believing on me"] }
+    ] }
+];

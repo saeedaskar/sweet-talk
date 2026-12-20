@@ -438,6 +438,16 @@ body.reelmode .top{display:none}
 <script src="data/practice.js"></script>
 <script src="data/comfort.js"></script>
 <script src="audio/dialogue.js"></script>
+<script src="data/puzzles/detective.js"></script>
+<script src="data/puzzles/basket.js"></script>
+<script src="data/puzzles/drive.js"></script>
+<script src="data/puzzles/call.js"></script>
+<script src="data/puzzles/finishLine.js"></script>
+<script src="data/puzzles/recipe.js"></script>
+<script src="data/puzzles/chat.js"></script>
+<script src="data/puzzles/fix.js"></script>
+<script src="data/puzzles/rescue.js"></script>
+<script src="data/puzzles/passport.js"></script>
 <script src="data/puzzles.js"></script>
 <script src="data/play.js"></script>
 <script src="reels/lines.js"></script>
@@ -576,6 +586,7 @@ function say(text,slow){
   sayTTS(text,slow);
 }
 function sayTTS(text,slow){
+  text=String(text).replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,"").replace(/\s+/g," ").trim();
   stopPrompt();const rate=slow?.64:assistSpeed(text)?.72:S.slow?.78:.94;
   const useT=!voice&&ttsNS;
   if(window.speechSynthesis&&!useT){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-US";if(voice)u.voice=voice;u.rate=rate;u.pitch=/[?]$/.test(text)?1.05:1;speechSynthesis.speak(u);return;}catch(e){}}
@@ -992,7 +1003,7 @@ function finish(){
     if(L.kind==="kitchen"){const st=L.mistakes===0?3:L.mistakes<=2?2:1;S.ck=S.ck||{};S.ck[L.round]=Math.max(S.ck[L.round]||0,st);extra=`<div class="endstars">${[1,2,3].map(i=>`<span class="${i<=st?"":"off"}">⭐</span>`).join("")}</div>`;}
     save();celebrate(L.mistakes===0?3:L.recovered?2:1);
     const ttl={puzzle:["Puzzle complete!","أكملتي اللغز!"],film:["You played the scene!","عاشت إيدچ!"],dialogue:["Conversation complete!","كملتي المحادثة!"],places:["You found your way!","عرفتي الطريق!"],speak:["You spoke English! 🗣️","تكلّمتِ الإنجليزية!"],kitchen:["Round complete! 🧩","اكتملت الجولة!"],smart:["Review done! 🧠","انتهت المراجعة!"]}[L.kind]||["Practice done!","أحسنتِ!"];
-    $("#lesson").innerHTML=`<div class="lbody" style="justify-content:center;text-align:center"><div style="font-size:90px">${L.lv.w.emoji||"🍭"}</div>${extra}<div class="prompt">${ttl[0]}</div>${arDiv(ttl[1],"arbig")}<div class="rewardNote">${rewardDetail()}</div><p style="font-size:22px">🍬 +${L.correct+5} candies</p></div><div class="lfoot">${L.kind==="puzzle"?`<button class="btn big" id="morePuzzles">${bi("Play another puzzle","لغز ثاني")}</button>`:""}${nextBtn("Back to my journey 🗺️","mint")}</div>`;if($("#morePuzzles"))$("#morePuzzles").onclick=()=>{closeLesson();puzzleMenu();};$("#nextBtn").onclick=closeLesson;return;}
+    $("#lesson").innerHTML=`<div class="lbody" style="justify-content:center;text-align:center"><div style="font-size:90px">${L.lv.w.emoji||"🍭"}</div>${extra}<div class="prompt">${ttl[0]}</div>${arDiv(ttl[1],"arbig")}<div class="rewardNote">${rewardDetail()}</div><p style="font-size:22px">🍬 +${L.correct+5} candies</p></div><div class="lfoot">${L.kind==="puzzle"?puzzleNextButtons():""}${nextBtn("Back to my journey 🗺️","mint")}</div>`;if($("#morePuzzles"))$("#morePuzzles").onclick=()=>{closeLesson();puzzleMenu();};if($("#nextPuzzle")){const {id,n}=L.pz;$("#nextPuzzle").onclick=()=>{closeLesson();playPuzzle(id,n+1);};}$("#nextBtn").onclick=closeLesson;return;}
   const lv=L.lv;const stars=L.mistakes===0?3:L.mistakes<=2?2:1;const prev=S.stars[lv.id]||0;
   let bonus=5;if(stars===3&&prev<3)bonus+=5;S.stars[lv.id]=Math.max(prev,stars);S.candies+=bonus;
   const added=(lv.words||[]).filter(w=>!S.words[w[0]]&&!S.rwords[w[0]]);

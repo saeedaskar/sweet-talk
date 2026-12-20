@@ -30,3 +30,25 @@
 .lbody:has(.gameHead)>.btn{margin-top:8px}
 .lbody:has(.gameHead){justify-content:flex-start}
 @media(max-height:700px){.challenge,.gameHead,.stamp,.bill{font-size:17px;margin:3px 0;padding:7px}.gameChoices .opt{font-size:17px;padding:8px}}
+.lvCount{font-style:normal;font-size:13px;font-weight:800;color:#0b6b57;margin-top:4px}
+.lvShelf{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0;max-height:62vh;overflow:auto;padding:2px}
+.lvTile{border:2px solid #e1d4fa;border-radius:16px;background:#f8f4ff;color:#351659;font:inherit;display:grid;justify-items:start;text-align:left;gap:2px;padding:10px;cursor:pointer;line-height:1.2;position:relative}
+.lvTile b{font-size:16px}.lvTile small{font-size:13px;width:100%;text-align:right}.lvTile em{font-style:normal;font-size:13px;color:#7a4a00;min-height:16px}
+.lvTile .lvNum{font-size:13px;font-weight:900;background:#8a3ffc;color:white;border-radius:99px;padding:1px 9px}
+.lvTile.now{border-color:#30ba8e;background:#e3fbf1;box-shadow:0 0 0 3px #30ba8e33}
+.lvTile:disabled{opacity:.55;cursor:default}
+.lvTitle{text-align:center;font-weight:800;color:#5b2a8c;margin:0 0 4px;font-size:16px}
+.story{background:#fff8e6;border:1px solid #f3d58d;border-radius:16px;padding:11px 14px;font-size:17px;line-height:1.35;margin:4px 0}
+.story .hint{margin-top:6px}
+.story.outro{margin:10px auto;max-width:520px;text-align:left}
+.notebook{background:#fffdf3;border:1px dashed #c9a84a;border-radius:14px;padding:8px 12px;font-size:15px;line-height:1.35;margin:4px 0;text-align:left;color:#4b3a10}
+.notebook b{display:block;margin-bottom:3px}.notebook .bi{flex-direction:row;gap:8px;align-items:baseline}
+.clue{background:#eef6ff;border-left:5px solid #3a7bd5;border-radius:12px;padding:9px 12px;font-size:17px;line-height:1.35;margin:4px 0;text-align:left}
+.challenge.drive{font-size:19px}
+.roadGrid .opt.place{background:#e9ddff}
+.roadGrid .opt.been{background:#d1fbe6}
+.legend{text-align:center;font-size:14px;color:#4b3a6b;line-height:1.5;margin:2px 0 6px}
+.lvDone{font-weight:800;color:#5b2a8c;margin:4px 0}
+.challenge.drive{font-size:17px;line-height:1.3;padding:10px 12px}
+.driveTools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.driveTools .btn{flex:1;min-width:120px}
