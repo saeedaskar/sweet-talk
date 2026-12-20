@@ -144,4 +144,8 @@ for(const id of ids){
   const steps=levels.map((_,i)=>JSON.parse(e('JSON.stringify(puzzleRounds('+JSON.stringify(id)+','+(i+1)+').length)')));
   console.log('✓',id,'10 levels valid and playable · rounds per level:',steps.join(','));
 }
+// Opening a level picker must not rebind the journey map's level nodes.
+e('closeModal();render();puzzleLevelMenu("detective");closeModal()');
+const node=$('.node[data-lv="0"]');if(node){node.click();assert(e('!L||L.kind!=="puzzle"'),'map node started a puzzle');e('if(L)closeLesson()');}
+console.log('✓ map nodes unaffected by the puzzle picker');
 process.exit(process.exitCode||0);

@@ -151,7 +151,7 @@ function load(file,state,mic=false){
  }
  assert.equal(read('S.stars["market-4"]'),2);
  for(const [id] of read("puzzleBook")){
-   click('#puzzles');click('[data-game="'+id+'"]');click('[data-lv="0"]');complete();
+   click('#puzzles');click('[data-game="'+id+'"]');click('[data-plv="0"]');complete();
    assert.equal(read('S.practice.games.'+id),3);click("#nextBtn");
  }
  assert.equal(read('Object.keys(S.practice.stamps).length'),3);

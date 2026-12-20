@@ -43,12 +43,12 @@ function puzzleLevelMenu(id){
   const next=levels.findIndex((_,i)=>!stars[i+1]&&puzzleUnlocked(id,i+1))+1;
   const tile=(n,title,titleAr)=>{
     const open=puzzleUnlocked(id,n),got=stars[n]||0;
-    return `<button class="lvTile${n===next?" now":""}" data-lv="${n}" ${open?"":"disabled"}><span class="lvNum">${n?n:"★"}</span><b>${open?title:"🔒 "+title}</b><small dir="rtl">${titleAr}</small><em>${got?"⭐".repeat(got):open?(n===next?"▶ Play · العبي":""):"Finish level "+(n-1)}</em></button>`;
+    return `<button class="lvTile${n===next?" now":""}" data-plv="${n}" ${open?"":"disabled"}><span class="lvNum">${n?n:"★"}</span><b>${open?title:"🔒 "+title}</b><small dir="rtl">${titleAr}</small><em>${got?"⭐".repeat(got):open?(n===next?"▶ Play · العبي":""):"Finish level "+(n-1)}</em></button>`;
   };
   modal(`<h2>${icon} ${bi(en,ar)}</h2><div class="lvShelf">${tile(0,"Warm-up","تحمية")}${levels.map((l,i)=>tile(i+1,l.title,l.ar)).join("")}</div>
     <div class="btns"><button class="btn big white" id="pBack">${bi("All puzzles","كل الألغاز")}</button></div>`,()=>{
       $("#pBack").onclick=puzzleMenu;
-      document.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>{closeModal();playPuzzle(id,+b.dataset.lv);});
+      document.querySelectorAll("#modal [data-plv]").forEach(b=>b.onclick=()=>{closeModal();playPuzzle(id,+b.dataset.plv);});
       const now=document.querySelector(".lvTile.now");if(now)now.scrollIntoView?.({block:"center"});
     });
 }
