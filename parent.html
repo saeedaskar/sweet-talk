@@ -164,11 +164,11 @@ function display(d,offline){
     const t=days[dkey(date)]||{sec:0};
     $("#streak").textContent=streak(days,date);
     $("#todayMin").textContent=Math.floor((t.sec||0)/60);
-    $("#goalLab").textContent="⏱ minutes today (goal "+(S.goal||20)+")";
+    $("#goalLab").textContent="⏱ minutes today (goal 60)";
     $("#levels").textContent=Object.keys(S.stars||{}).length;
     $("#words").textContent=Object.keys(S.words||{}).length+Object.keys(S.rwords||{}).length;
     const ds=[];for(let i=13;i>=0;i--){const x=new Date(date);x.setDate(x.getDate()-i);ds.push(x);}
-    const mins=ds.map(x=>Math.floor(((days[dkey(x)]||{}).sec||0)/60));const max=Math.max(S.goal||20,...mins);
+    const mins=ds.map(x=>Math.floor(((days[dkey(x)]||{}).sec||0)/60));const max=Math.max(60,...mins);
     $("#strip").innerHTML=mins.map((m,i)=>`<div class="bar ${i===13?"today":""}" style="height:${Math.max(3,m/max*100)}%"><span>${m||""}</span></div>`).join("");
     $("#days").innerHTML=ds.map(x=>`<div>${"SMTWTFS"[x.getDay()]}</div>`).join("");
     const weekDays=ds.slice(7).map(d=>days[dkey(d)]||{});const wk=Math.round(weekDays.reduce((a,b)=>a+(b.sec||0),0)/60),act=weekDays.filter(d=>d.sec>=60||d.l>0).length;

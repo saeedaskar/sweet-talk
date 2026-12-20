@@ -2,7 +2,7 @@
 function reportDetails(state,asOf=new Date()){
   const el=id=>document.getElementById(id);
   const log=state.practice||{}, days=state.days||{}, scores=state.stars||{}, entries=state.srs||{};
-  const goal=Number(state.goal)||20;
+  const goal=60; // the app's fixed one-hour daily goal
   const wordSet=new Set([...Object.keys(state.words||{}),...Object.keys(state.rwords||{})]);
   const now=Math.floor((asOf.getTime()-asOf.getTimezoneOffset()*60000)/86400000);
   const dayKey=d=>Number.isFinite(d)&&Math.abs(d)<100000000?new Date(d*86400000).toISOString().slice(0,10):"unscheduled";
