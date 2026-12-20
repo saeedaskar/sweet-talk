@@ -64,8 +64,8 @@ function reviewQueue(){
     (!e.x.w||seen["w:"+e.x.w[0]]?.[0]!==n)).sort((a,b)=>b.m-a.m);
   if(queue.length<4&&!S.practice?.days?.[dkey()]?.review)queue.push(...extra.slice(0,2));
   const used=new Set(queue.filter(e=>e.x.w).map(e=>e.x.w[0]));
-  const fresh=available.filter(w=>!used.has(w[0])&&seen["w:"+w[0]]?.[0]!==n);
-  fresh.sort((a,b)=>(seen["w:"+a[0]]?.[0]||0)-(seen["w:"+b[0]]?.[0]||0));
+  const fresh=shuffle(available).filter(w=>!used.has(w[0])&&seen["w:"+w[0]]?.[0]!==n);
+  fresh.sort((a,b)=>(S.srs?.["w:"+a[0]]?.b||0)-(S.srs?.["w:"+b[0]]?.b||0)||(seen["w:"+a[0]]?.[0]||0)-(seen["w:"+b[0]]?.[0]||0));
   const items=queue.slice(0,5);
   for(const w of fresh){if(items.length===6)break;items.push({x:{w}});}
   for(const e of queue.slice(5)){if(items.length===6)break;items.push(e);}
@@ -76,11 +76,11 @@ function reviewQueue(){
   return items;
 }
 function practicePanel(){
-  const done=S.practice?.days?.[dkey()]?.review, size=reviewQueue().length;
+
   return `<div class="practicePanel"><button id="talkNow">${bi("💬 Real conversations","محادثات يومية")}</button>
    <button id="placeGame">${bi("📍 To or at?","بالطريق لو وصلنا؟")}</button>
    <button id="cinema">${bi("🎬 Ruby & Max","قصص تفاعلية")}</button></div>
-   ${size<3?"":`<button id="dailyWords">${bi(done?"✓ Reviewed today · Extra practice":"Today's review · "+size+" items",done?"خلصتي مراجعة اليوم · تمرين إضافي":"راجعي كلماتچ وجملچ")}</button>`}`;
+`;
 }
 function chooseRole(){
   modal(`<h2>${bi("Your turn to talk","هسّه دورچ تحچين")}</h2>

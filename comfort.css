@@ -1,0 +1,79 @@
+/* Keep the next activity visible even when the journey gets long. */
+#app{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+button,summary{touch-action:manipulation;transition:transform .12s ease,background-color .16s ease}
+button:focus-visible,summary:focus-visible{outline:3px solid #469fff;outline-offset:3px}
+button:active:not(:disabled){transform:translateY(2px) scale(.98)}
+.tab{min-width:0;flex:1;padding-inline:1px;color:#e2d4fa}
+.tab.on{background:#60369d}
+.hello{padding:12px 15px;margin-bottom:0;gap:8px}
+.nudge{text-align:center;padding:10px 13px 12px;font-size:17px;color:#fff}
+.nudge .bi,.nowCard .bi,.rewardNote .bi,.fb .bi{line-height:1.2;gap:3px}
+.nudge small,.nowCard small,.rewardNote small,.fb small{font-size:15px;opacity:1}
+.nowCard{margin:0 14px;padding:16px;border-radius:24px;background:linear-gradient(125deg,#fff,#f1e7ff);color:#351554;box-shadow:0 5px 0 #b89bdb,0 12px 24px #160a3940}
+.nextMeta{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#64379b;font-size:15px;font-weight:700}
+.nextMeta span:last-child{white-space:nowrap}
+.nowCard h2{font-size:clamp(23px,6.8vw,30px);line-height:1.15;margin:11px 0 0}
+.nowCard .ar{text-align:left;color:#592988;font-size:19px}
+.mapMeter{height:9px;border-radius:20px;background:#dfcef4;margin:10px 0 5px;overflow:hidden}
+.mapMeter i{background:linear-gradient(90deg,#954ce3,#6624ad);display:block;height:100%;border-radius:inherit}
+.homeActions{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.homeActions .big{padding:10px}
+.btn.subtle{background:#e3d4fa;color:#502282;box-shadow:none;padding:8px}
+.gym{padding:0;background:none;box-shadow:none;margin:18px 14px 8px}
+#puzzles{margin:0;padding:10px 14px;background:#fbe8ff}
+.extras,.mapPart{border:1px solid #ffffff38;border-radius:18px;background:#2b104f99;margin-top:10px}
+.extras summary,.mapPart summary{cursor:pointer;padding:12px 14px;font-weight:700;font-size:18px;line-height:1.3}
+.extras summary span,.mapPart summary span{float:right;font-size:16px;color:#f4e5ff}
+.extras[open]{padding:0 10px 10px}
+.extras[open] summary{padding-inline:4px}
+.worldList{margin:14px}
+.worldList h2{margin:0}
+.worldList small{color:#eadcff}
+.mapPart .world{margin:0}
+.mapPart .wbanner{margin:0 8px}
+.mapPart .nmeta{white-space:normal;width:44%}
+.nmeta .nt{display:inline-block;line-height:1.15}
+.mini{scroll-margin-inline:14px;overflow-wrap:anywhere}
+.mini .ar,.fbar{color:#61447c}
+.lbody{min-height:0;overscroll-behavior:contain}
+.lbody[style*="justify-content:center"]{justify-content:safe center!important}
+.lbody>*{flex-shrink:0}
+.lhead{padding-block:8px}
+.stepCount{font-size:15px;color:#593587;font-weight:700}
+.lfoot{max-height:52vh;max-height:52dvh;overflow-y:auto;flex-shrink:0;padding-top:5px}
+.lx,.hint,.btn,.iconbtn{min-height:44px}
+.lx,.iconbtn{min-width:44px}
+.fb{padding:12px}
+.fbt{font-size:20px}
+.fb.bad .fbt{color:#99243f}
+.fb.good .fbt{color:#00634a}
+.coachTip{font-size:18px;line-height:1.45;color:#5a2441}
+.answerActions{display:flex;align-items:stretch;gap:8px;margin:10px 0 4px}
+.answerActions .btn{flex:1;min-width:0;padding:10px 4px;font-size:17px}
+.answerActions #modelSlow{flex:0 0 46px;font-size:24px}
+.answerActions .mint,.btn.mint{color:#102f29}
+.rewardNote{margin:10px 0;color:#612e99;font-size:19px;font-weight:700}
+@keyframes easeIn{from{opacity:.45;transform:translateY(6px)}}
+@keyframes liftPrize{50%{transform:translateY(-3px) scale(1.14) rotate(-4deg)}}
+#view>.hello,.lbody,.mapPart[open] .world,.extras[open] .gtiles{animation:easeIn .2s ease-out}
+.popCandy,.rewardNote{animation:liftPrize .32s ease-out}
+@media(max-width:365px){
+ .top{padding:8px}.logo{font-size:19px}.chip{padding-inline:6px}
+ .tab{font-size:11px}.nowCard{padding:12px}.nextMeta{font-size:14px}
+ .hello .hi{font-size:20px}.mapPart summary{font-size:16px}
+ .lfoot{padding-inline:8px}.lbody{padding-inline:12px}
+ .answerActions .btn{font-size:16px}.answerActions small{font-size:13px}
+}
+@media(max-height:650px){
+ .bigemoji{font-size:76px}.lhead{padding-block:4px}.fb{padding:8px}
+ .coachTip{font-size:16px}.fbt,.fba{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ button:active:not(:disabled){transform:none}
+}
+@media(max-height:620px){
+ .hello{padding-block:8px}.nudge{padding:6px 12px 8px;font-size:16px}
+ .nowCard{padding:12px 14px}.nowCard h2{margin-top:6px}.nowCard .nextMeta:last-of-type{display:none}
+ .homeActions{margin-top:10px}
+}
