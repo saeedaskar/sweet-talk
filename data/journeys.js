@@ -1,0 +1,98 @@
+// Each bracket marks the exact token to practice in the gap exercise.
+(function(){
+  function level(title,ar,words,...rows){
+    const sentences=rows.map(([line,ar,a,b])=>{
+      const gap=line.match(/\[(.+?)\]/)[1];
+      return {en:line.replace(/[\[\]]/g,""),ar,gap,opts:[gap,a,b]};
+    });
+    return {title,ar,words,sentences};
+  }
+  function world(id,emoji,title,ar,place,c1,c2,...levels){
+    WORLDS.push({id,emoji,title,ar,place,c1,c2,levels,deco:levels.map(l=>l.words[0][2])});
+  }
+  world("neighbors","🏘️","Around the Block","حول الحي","California","#38bfc0","#075584",
+    level("A new neighbor","جارة جديدة",[["neighbor","جارة","👩"],["upstairs","في الطابق العلوي","⬆️"],["downstairs","في الطابق السفلي","⬇️"],["hallway","ممر","🚪"]],
+      ["My neighbor lives [upstairs].","جارتي تسكن في الطابق العلوي.","across from","next to"],
+      ["We met [in] the hallway.","التقينا في الممر.","to","from"],
+      ["Come downstairs [with] me.","انزلي معي.","at","of"]),
+    level("Borrow a tool","استعارة أداة",[["ladder","سلّم","🪜"],["hammer","مطرقة","🔨"],["borrow","أستعير","🤲"],["toolbox","صندوق الأدوات","🧰"]],
+      ["Can I [borrow] your ladder?","ممكن أستعير سلّمك؟","borrows","borrowed"],
+      ["The hammer is [in] the toolbox.","المطرقة في صندوق الأدوات.","to","of"],
+      ["I will bring it back [after] lunch.","سأعيده بعد الغداء.","between","into"]),
+    level("A missing box","صندوق مفقود",[["parcel","طرد","📦"],["porch","شرفة المدخل","🏡"],["delivery","توصيل","🚚"],["label","ملصق","🏷️"]],
+      ["My parcel is [on] your porch.","طردي على شرفة مدخلك.","to","of"],
+      ["The delivery was [for] me.","الطرد كان لي.","into","at"],
+      ["Please check the name [on] the label.","تحقّقي من الاسم على الملصق.","to","with"]),
+    level("Tea at mine","شاي عندي",[["invite","أدعو","💌"],["teapot","إبريق شاي","🫖"],["mint","نعناع","🌿"],["honey","عسل","🍯"]],
+      ["Can I invite you [over] for tea?","ممكن أدعوك لشرب الشاي عندي؟","between","into"],
+      ["I put mint [in] the teapot.","وضعت النعناع في الإبريق.","at","of"],
+      ["Would you like honey [with] your tea?","هل تريدين عسلاً مع الشاي؟","into","of"]));
+  world("party","🎉","A Surprise Party","حفلة مفاجئة","Family weekend","#fb849d","#9d296d",
+    level("Keep it quiet","سرّ بيننا",[["secret","سرّ","🤫"],["surprise","مفاجأة","🎁"],["guest","ضيف","🧑"],["plan","خطة","📝"]],
+      ["Keep this [between] us.","خلّي هذا السر بيننا.","into","at"],
+      ["We have a surprise [for] Mom.","عندنا مفاجأة لماما.","into","of"],
+      ["Each guest [knows] the plan.","كل ضيف يعرف الخطة.","know","knowing"]),
+    level("The guest list","قائمة الضيوف",[["nephew","ابن الأخ أو الأخت","👦"],["niece","بنت الأخ أو الأخت","👩"],["fiancé","خطيب","👨"],["invitation","دعوة","✉️"]],
+      ["Send the invitation [to] my niece.","أرسلي الدعوة لبنت أختي.","into","at"],
+      ["My nephew is coming [with] his sister.","ابن أختي سيأتي مع أخته.","of","into"],
+      ["Is her fiancé [on] the list?","هل خطيبها ضمن القائمة؟","into","of"]),
+    level("Order a cake","طلب كعكة",[["layers","طبقات","🍰"],["filling","حشوة","🍓"],["candles","شموع","🕯️"],["bakery","مخبز","🥐"]],
+      ["I need a cake [with] two layers.","أحتاج كعكة بطبقتين.","at","into"],
+      ["Can you [add] strawberry filling?","ممكن تضيفين حشوة فراولة؟","adds","adding"],
+      ["Get the candles [from] the bakery.","أحضري الشموع من المخبز.","of","into"]),
+    level("Just in time","في الوقت المناسب",[["balloons","بالونات","🎈"],["string","خيط","🎀"],["hide","أختبئ","🙈"],["curtain","ستارة","🪟"]],
+      ["Tie the balloons [with] string.","اربطي البالونات بخيط.","at","of"],
+      ["Hide [behind] the curtain.","اختبئي خلف الستارة.","to","with"],
+      ["Wait [until] she opens the door.","انتظري حتى تفتح الباب.","at","between"]));
+  world("swiss","🏔️","Swiss Escape","رحلة سويسرا","Lucerne & the Alps","#70c7eb","#3857b4",
+    level("On the platform","على الرصيف",[["platform","رصيف القطار","🚉"],["timetable","جدول المواعيد","🗓️"],["single ticket","تذكرة ذهاب","🎫"],["departure","مغادرة","🚆"]],
+      ["A single ticket [to] Lucerne, please.","تذكرة ذهاب إلى لوسيرن، من فضلك.","at","into"],
+      ["Check the departure time [on] the timetable.","راجعي وقت المغادرة في الجدول.","into","to"],
+      ["Meet me [at] platform three.","قابليني عند الرصيف الثالث.","with","of"]),
+    level("A lake view","إطلالة على البحيرة",[["balcony","شرفة","🏨"],["lake","بحيرة","🌊"],["view","إطلالة","🌅"],["quiet","هادئ","🤫"]],
+      ["Is there a room [with] a balcony?","هل توجد غرفة بشرفة؟","at","of"],
+      ["We have a view [of] the lake.","عندنا إطلالة على البحيرة.","into","at"],
+      ["Could we [have] a quiet room?","ممكن نحصل على غرفة هادئة؟","has","having"]),
+    level("Up the mountain","صعود الجبل",[["cable car","تلفريك","🚠"],["peak","قمّة","⛰️"],["mittens","قفازات بلا أصابع منفصلة","🧤"],["fog","ضباب","🌫️"]],
+      ["Take the cable car [to] the peak.","خذي التلفريك إلى القمّة.","with","at"],
+      ["Put [on] your mittens.","ارتدي قفازاتكِ.","of","at"],
+      ["We cannot see [through] the fog.","لا نستطيع الرؤية عبر الضباب.","to","of"]),
+    level("A new route","طريق جديد",[["detour","طريق بديل","↪️"],["footbridge","جسر للمشاة","🌉"],["trail","مسار","🥾"],["waterfall","شلّال","💦"]],
+      ["The trail leads [to] a waterfall.","المسار يؤدي إلى شلّال.","at","of"],
+      ["Walk [across] the footbridge.","اعبري جسر المشاة.","of","with"],
+      ["We took a detour [because] it was closed.","سلكنا طريقاً بديلاً لأنه كان مغلقاً.","of","between"]));
+  world("coast","🌊","Coastal Road Trip","رحلة على الساحل","Monterey & Big Sur","#25c9b3","#135b75",
+    level("Rent a car","استئجار سيارة",[["rental","إيجار","🚙"],["deposit","عربون","💳"],["trunk","صندوق السيارة","🧳"],["automatic","أوتوماتيك","⚙️"]],
+      ["How much [is] the deposit?","كم قيمة العربون؟","are","do"],
+      ["Is the rental car [automatic]?","هل سيارة الإيجار أوتوماتيك؟","automatically","automate"],
+      ["Put the bags [in] the trunk.","ضعي الحقائب في صندوق السيارة.","at","of"]),
+    level("Read the signs","قراءة اللافتات",[["exit","مخرج","↗️"],["intersection","تقاطع","🚦"],["roundabout","دوّار","🔄"],["left lane","المسار الأيسر","🛣️"]],
+      ["Turn right [at] the intersection.","انعطفي يميناً عند التقاطع.","with","of"],
+      ["Stay [in] the left lane.","ابقي في المسار الأيسر.","to","of"],
+      ["Take the second exit [at] the roundabout.","خذي المخرج الثاني عند الدوّار.","into","of"]),
+    level("By the ocean","عند المحيط",[["seals","فقمات","🦭"],["binoculars","منظار","🔭"],["cliff","جرف","🪨"],["waves","أمواج","🌊"]],
+      ["I can see seals [through] my binoculars.","أرى الفقمات من خلال منظاري.","of","at"],
+      ["The waves crash [against] the cliff.","ترتطم الأمواج بالجرف.","of","between"],
+      ["Look [at] those seals!","انظري إلى تلك الفقمات!","of","into"]),
+    level("Car trouble","عطل في السيارة",[["flat tire","إطار مثقوب","🛞"],["tow truck","سيارة سحب","🛻"],["mechanic","ميكانيكي","🧑‍🔧"],["repair","تصليح","🔧"]],
+      ["We have [a] flat tire.","عندنا إطار مثقوب.","an","many"],
+      ["The mechanic called [for] a tow truck.","طلب الميكانيكي سيارة سحب.","of","into"],
+      ["How long [will] the repair take?","كم يستغرق التصليح؟","has","is"]));
+  world("club","🤝","Making Connections","تكوين صداقات","Community center","#b678ed","#58328f",
+    level("Sign me up","تسجيل في دورة",[["workshop","ورشة","🎨"],["registration","تسجيل","📋"],["fee","رسوم","💵"],["brochure","كتيّب","🗓️"]],
+      ["Can I sign up [for] the workshop?","ممكن أسجّل بالورشة؟","of","into"],
+      ["Is there [a] registration fee?","هل توجد رسوم تسجيل؟","an","many"],
+      ["Please send [me] the brochure.","أرسلي لي الكتيّب من فضلك.","my","I"]),
+    level("Make a suggestion","تقديم اقتراح",[["potluck","وجبة يشارك الجميع بإعدادها","🥘"],["dish","طبق","🍲"],["homemade","بيتي","🏠"],["recipe","وصفة","📖"]],
+      ["How [about] a potluck next week?","ما رأيك بوجبة مشتركة الأسبوع القادم؟","at","of"],
+      ["I can [bring] a homemade dish.","أقدر أجيب طبقاً بيتياً.","brings","brought"],
+      ["Would you share your recipe [with] us?","ممكن تشاركين وصفتك ويانا؟","to","of"]),
+    level("Change of plans","تغيير الخطط",[["reschedule","أغيّر الموعد","📆"],["available","متاح","✅"],["instead","بدلاً من ذلك","🔁"],["apologize","أعتذر","🙏"]],
+      ["I apologize [for] the delay.","أعتذر عن التأخير.","of","into"],
+      ["Could we reschedule [for] Friday?","ممكن نغيّر الموعد للجمعة؟","of","with"],
+      ["Are you available [on] Sunday instead?","هل أنتِ متفرغة يوم الأحد بدلاً من ذلك؟","at","into"]),
+    level("Stay in touch","نبقى على تواصل",[["friendship","صداقة","💕"],["memories","ذكريات","📸"],["contact","تواصل","📱"],["reunion","لقاء بعد غياب","🫂"]],
+      ["Thank you [for] your friendship.","شكراً على صداقتكِ.","at","into"],
+      ["Let's stay [in] contact.","خلّينا نبقى على تواصل.","of","to"],
+      ["We shared memories [at] the reunion.","تشاركنا الذكريات في اللقاء.","into","of"]));
+})();

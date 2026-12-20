@@ -85,7 +85,7 @@ summary{cursor:pointer;font-weight:bold}
   <div class="grid">
    <div class="card"><div class="big" id="streak">0</div><div class="lab">🔥 day streak</div></div>
    <div class="card"><div class="big" id="todayMin">0</div><div class="lab" id="goalLab">⏱ minutes today</div></div>
-   <div class="card"><div class="big" id="levels">0</div><div class="lab">🗺️ levels finished of 60</div></div>
+   <div class="card"><div class="big" id="levels">0</div><div class="lab">🗺️ levels finished of <span id="totalLevels"></span></div></div>
    <div class="card"><div class="big" id="words">0</div><div class="lab">📖 words collected</div></div>
   </div>
   <div class="row2">
@@ -101,12 +101,12 @@ summary{cursor:pointer;font-weight:bold}
     <div class="card"><h2>Recall & speaking</h2><div id="recommend"></div><p class="note">Recall uses the first word review on a later day. Speech shows how many target words the device heard. It cannot grade pronunciation.</p></div>
    </div>
    <div class="row2">
-    <div class="card"><h2>Practice diary</h2><div class="scrollDetail" id="timeline"></div></div>
+    <div class="card"><h2>Puzzle room</h2><div id="gameReport"></div><h2>Practice diary</h2><div class="scrollDetail" id="timeline"></div></div>
     <div class="card"><h2>Review together</h2><div class="note">Recent missed targets, including speech recognition mismatches.</div><div class="scrollDetail" id="recent"></div></div>
    </div>
   </section>
   <div class="row2">
-   <div class="card"><h2>All 60 levels</h2><p class="note">Open a world to see her best stars for each level.</p><div id="levelList"></div></div>
+   <div class="card"><h2>All <span id="mapCount"></span> levels</h2><p class="note">Open a world to see her best stars for each level.</p><div id="levelList"></div></div>
    <div class="card"><h2>Vocabulary notebook</h2><p class="note" id="wordSummary"></p><input type="search" id="findWord" placeholder="Search in English or Arabic" aria-label="Search collected words"><div id="allWords" class="scrollDetail"></div></div>
   </div>
   <div class="card" style="margin-top:12px"><h2>Most missed words & sentences · all time</h2><p class="note">The app brings these back more often until she knows them. You can practice them together too.</p><div id="hard"></div></div>
@@ -120,6 +120,7 @@ summary{cursor:pointer;font-weight:bold}
 </div></main>
 <script src="data/more.js"></script>
 <script src="data/worlds.js"></script>
+<script src="data/journeys.js"></script>
 <script src="data/report.js"></script>
 <script>
 {
@@ -153,6 +154,8 @@ async function load(){
 function display(d,offline){
     if(!d.state||!d.at)throw Error();
     const S=d.state, days=S.days||{};
+    const total=WORLDS.reduce((n,w)=>n+w.levels.length,0);
+    $("#totalLevels").textContent=$("#mapCount").textContent=total;
     const date=offline?new Date(d.at):new Date();
     $("#messages").classList.toggle("hide",offline);
     if(!offline){try{localStorage.setItem("st-parent-code",clean(code));}catch(e){}}
@@ -172,7 +175,7 @@ function display(d,offline){
     $("#week").textContent=`Last 7 days · ${wk} minutes on ${act} of 7 days.`;
     const stars=Object.values(S.stars||{}).reduce((a,b)=>a+Number(b),0),lv=Object.keys(S.stars||{}).length;
     const reels=Object.keys(S.seen||{}).length,stick=Object.keys(S.stickers||{}).length;
-    $("#journey").innerHTML=`<div class="lab">Levels</div><div class="prog"><i style="width:${lv/60*100}%"></i></div>
+    $("#journey").innerHTML=`<div class="lab">Levels</div><div class="prog"><i style="width:${lv/total*100}%"></i></div>
       <p>⭐ ${stars} stars · 🍬 ${Number(S.candies)||0} candies</p><p>🎞️ ${reels} reels and videos watched</p><p>🎁 ${stick} of 36 stickers collected</p>
       <p>🍬 ${Object.keys(S.bonus||{}).length} bonus games won</p>
       <p>🧩 Sentence Kitchen: ${Object.keys(S.ck||{}).length} of 5 rounds</p>`;

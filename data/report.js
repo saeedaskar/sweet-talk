@@ -8,8 +8,9 @@ function reportDetails(state,asOf=new Date()){
   const dayKey=d=>Number.isFinite(d)&&Math.abs(d)<100000000?new Date(d*86400000).toISOString().slice(0,10):"unscheduled";
   const words=[...wordSet].sort();
   const due=Object.values(entries).filter(e=>e.d<=now);
-  const labels={place:"To or at?",pick:"Vocabulary",listen:"Listening",gap:"Missing words",build:"Sentence order",reply:"Conversation choices",quiz:"Reel quizzes",speak:"Speech attempts",delayed:"Later-day recall"};
-  const modes={places:"Location puzzle",level:"Level",dialogue:"Conversation",film:"Film",speak:"Speaking",smart:"Review",kitchen:"Sentence Kitchen",practice:"Word practice"};
+  const gameLabels={detective:"English Detective",basket:"Supermarket Challenge",drive:"Driving Adventure",call:"Phone Call",finishLine:"Finish My Sentence",recipe:"Cooking Challenge",chat:"WhatsApp Practice",fix:"Spot the Mistake",rescue:"Memory Rescue",passport:"Travel Adventure"};
+  const labels={...gameLabels,place:"To or at?",pick:"Vocabulary",listen:"Listening",gap:"Missing words",build:"Sentence order",reply:"Conversation choices",quiz:"Reel quizzes",speak:"Speech attempts",delayed:"Later-day recall"};
+  const modes={puzzle:"Puzzle",places:"Location puzzle",level:"Level",dialogue:"Conversation",film:"Film",speak:"Speaking",smart:"Review",kitchen:"Sentence Kitchen",practice:"Word practice"};
   function add(parent,tag,text,cls){
     const node=document.createElement(tag);
     if(cls)node.className=cls;
@@ -26,6 +27,15 @@ function reportDetails(state,asOf=new Date()){
     add(meter,"i","").style.width=pct+"%";
   }
   el("words").textContent=words.length;
+  const games=el("gameReport");games.replaceChildren();
+  bar(games,"Puzzles completed",Object.keys(log.games||{}).length,Object.keys(gameLabels).length);
+  for(const [key,title] of Object.entries(gameLabels)){
+    if(log.games?.[key])line(games,title,"⭐".repeat(Math.min(3,Number(log.games[key]))));
+  }
+  const stamps=Object.keys(log.stamps||{});
+  line(games,"Travel stamps",stamps.length+" / 3");
+  if(stamps.length)add(games,"p",stamps.join(" · "));
+
   const lv=el("levelList");lv.replaceChildren();
   let n=0;
   for(const world of WORLDS){

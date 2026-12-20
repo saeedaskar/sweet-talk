@@ -395,6 +395,7 @@ body.reelmode .top{display:none}
 .toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#fff;color:var(--ink);font-weight:800;padding:10px 18px;border-radius:999px;z-index:95;box-shadow:0 6px 20px rgba(0,0,0,.25);animation:up .25s;font-size:17px;white-space:nowrap}
 </style>
 <link rel="stylesheet" href="practice.css">
+<link rel="stylesheet" href="puzzles.css">
 </head>
 <body>
 <div id="app">
@@ -430,9 +431,12 @@ body.reelmode .top{display:none}
 <script src="audio/manifest.js"></script>
 <script src="data/more.js"></script>
 <script src="data/worlds.js"></script>
+<script src="data/journeys.js"></script>
 <script src="data/movies2.js"></script>
 <script src="data/connect.js"></script>
 <script src="data/practice.js"></script>
+<script src="data/puzzles.js"></script>
+<script src="data/play.js"></script>
 <script src="reels/lines.js"></script>
 <script src="reels/films.js"></script>
 <script>
@@ -452,7 +456,7 @@ const SON_MESSAGES = [
 ];
 
 /* =========================================================
-   📚 LESSONS — 7 worlds × 4 levels
+   📚 LESSONS — loaded from the shared curriculum files
    words: [english, arabic, emoji]
    sentences: {en, ar, gap (the missing word), opts (choices)}
    ========================================================= */
@@ -617,7 +621,7 @@ function listen(onLive,onDone,onFail){
 }
 const NUMS={"1":"one","2":"two","3":"three","4":"four","5":"five","6":"six","7":"seven","8":"eight","9":"nine","10":"ten"};
 function norm(s){
-  s=(s||"").toLowerCase().replace(/[’‘`]/g,"'");
+  s=(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[’‘`]/g,"'");
   s=s.replace(/\bcan't\b/g,"can not").replace(/\bwon't\b/g,"will not").replace(/n't\b/g," not").replace(/\bi'm\b/g,"i am").replace(/\blet's\b/g,"let us").replace(/'re\b/g," are").replace(/'ll\b/g," will").replace(/\b(it|what|that|he|she|there)'s\b/g,"$1 is").replace(/o'clock/g,"oclock");
   s=s.replace(/[^a-z0-9 ]/g," ").replace(/\b(\d+)\b/g,m=>NUMS[m]||m).replace(/\bcannot\b/g,"can not");
   return s.split(/\s+/).filter(Boolean);
@@ -636,7 +640,7 @@ const $=s=>document.querySelector(s);
 const enc=s=>encodeURIComponent(s);
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function praise(){return PRAISE[Math.floor(Math.random()*PRAISE.length)];}
-function toks(en){return en.split(" ").map(t=>t.replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g,"")).filter(Boolean);}
+function toks(en){return en.split(" ").map(t=>t.replace(/^[^A-Za-zÀ-ÖØ-öø-ÿ0-9']+|[^A-Za-zÀ-ÖØ-öø-ÿ0-9']+$/g,"")).filter(Boolean);}
 function arDiv(t,cls){return `<div class="ar ${cls||""}" dir="rtl" lang="ar">${t}</div>`;}
 function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1800);}
 function confetti(n){const fx=$("#fx");for(let i=0;i<(n||36);i++){const s=document.createElement("span");s.className="conf";s.textContent=CONFETTI[i%CONFETTI.length];s.style.left=Math.random()*100+"vw";s.style.animationDuration=(1.8+Math.random()*1.6)+"s";s.style.animationDelay=Math.random()*.5+"s";s.style.fontSize=(22+Math.random()*18)+"px";fx.appendChild(s);setTimeout(()=>s.remove(),4200);}}
@@ -712,6 +716,7 @@ function worldHTML(w){
    <div class="path" style="height:${H}px;overflow:hidden">${decos}${snow}<svg viewBox="0 0 300 ${H}" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 14" vector-effect="non-scaling-stroke"/></svg>${nodes}</div></section>`;
 }
 function bindHome(){
+  $("#puzzles").onclick=puzzleMenu;
   $("#talkNow").onclick=chooseRole;
   $("#placeGame").onclick=placePuzzle;
   if($("#dailyWords"))$("#dailyWords").onclick=startSmart;
@@ -862,7 +867,7 @@ function startKitchen(i){const r=window.CONNECT_ROUNDS[i];const ss=shuffle(r.s);
   ss.slice(0,5).forEach(s=>steps.push({type:"gap",s,k:k++}));ss.slice(5).forEach(s=>steps.push({type:"build",s,k:k++}));
   L={idx:-1,lv:{title:r.e+" "+r.t,ar:r.ar,tip:r.tip,words:[],sentences:[],w:{emoji:r.e}},steps,i:0,mistakes:0,correct:0,lastTs:Date.now(),review:true,kind:"kitchen",round:r.id};openLesson();}
 function gymHTML(){const R=window.CONNECT_ROUNDS||[];const nextR=R.findIndex(r=>!(S.ck||{})[r.id]);
-  return `<section class="gym"><h3>💪 Daily practice</h3><div class="gsub">تمرين يومي · speak, build sentences, and review</div><div class="gtiles">
+  return `<section class="gym"><h3>💪 Daily practice</h3><div class="gsub">تمرين يومي · speak, build sentences, and review</div><button id="puzzles"><span>🧩</span>${bi("Puzzle room","غرفة الألغاز")}<strong>${Object.keys(S.practice?.games||{}).length} / ${puzzleBook.length} ›</strong></button><div class="gtiles">
    <button class="gtile t1" id="gSpeak"><b>🗣️</b>Speak<small>تكلّمي</small></button>
    <button class="gtile t2" id="gKitchen"><b>🧩</b>Sentences<small>${nextR<0?"كل الجولات ⭐":"الجولة "+(nextR+1)+" من "+R.length}</small></button>
    <button class="gtile t3" id="gWords"><b>📖</b>My words<small>كلماتي · ${learnedList().length}</small></button></div>${practicePanel()}</section>`;}
@@ -883,7 +888,7 @@ function bi(en,ar){return `<span class="bi"><span>${en}</span><small dir="rtl" l
 function next(){sfx.tap();tick();L.i++;if(L.i>=L.steps.length)finish();else renderStep();}
 function feedback(ok,st,ans,ar){
   logAnswer(st,ok);
-  if(st.type!=="speak"&&st.type!=="reply"&&!(L.kind==="smart"&&String(st.k).endsWith("r")))srsMark(st,ok);
+  if(st.type!=="puzzle"&&st.type!=="speak"&&st.type!=="reply"&&!(L.kind==="smart"&&String(st.k).endsWith("r")))srsMark(st,ok);
   if(ok){sfx.ok();buzz(25);L.correct++;S.candies++;today().c++;}
   else{sfx.bad();buzz([50,40,50]);L.mistakes++;if(!String(st.k).endsWith("r"))L.steps.push(Object.assign({},st,{k:st.k+"r"}));}
   save();header();const c=$("#lcandy");if(c)c.textContent="🍬 "+L.correct;
@@ -893,11 +898,12 @@ function hintBtn(ar){return `<button class="hint" data-hint>💡 Arabic · عر�
 function bindHint(body){const h=body.querySelector("[data-hint]");if(h)h.onclick=()=>{sfx.tap();h.classList.add("hidden");body.querySelector(".hintar").classList.remove("hidden");};}
 function sentenceHTML(s,mode){ // mode: 'hl' highlight gap, 'blank'
   const parts=s.en.split(" ");let done=false;
-  return parts.map(p=>{const core=p.replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g,"");const pre=p.slice(0,p.indexOf(core));const post=p.slice(p.indexOf(core)+core.length);
+  return parts.map(p=>{const core=p.replace(/^[^A-Za-zÀ-ÖØ-öø-ÿ0-9']+|[^A-Za-zÀ-ÖØ-öø-ÿ0-9']+$/g,"");const pre=p.slice(0,p.indexOf(core));const post=p.slice(p.indexOf(core)+core.length);
     if(!done&&s.gap&&core===s.gap){done=true;if(mode==="blank")return pre+`<span class="blank">&nbsp;?&nbsp;</span>`+post;return pre+`<span class="w hl" data-say="${enc(core)}">${core}</span>`+post;}
     return pre+`<span class="w" data-say="${enc(core)}">${core}</span>`+post;}).join(" ");}
 
 const R={
+ puzzle:renderPuzzle,
  reply:renderReply,
  place:renderPlace,
  tip(st,b,f){b.innerHTML=`<div class="newtag">${bi("💡 QUICK TIP","نصيحة سريعة")}</div><div class="prompt" style="text-align:center">${L.lv.title}</div>${arDiv(L.lv.ar,"arbig")}<div style="margin-top:16px">${L.lv.tip.map(t=>`<div class="tiprow"><b data-say="${enc(t[0].replace(/…/g,""))}" style="cursor:pointer">🔊 ${t[0]}</b><span class="ar" dir="rtl">${t[1]}</span></div>`).join("")}</div>`;
@@ -958,11 +964,11 @@ const R={
 
 function finish(){
   finishSession();
-  if(L.review){S.candies+=5;const t=today();t.l++;let extra="";
+  if(L.review){S.candies+=5;const t=today();t.l++;let extra=L.kind==="puzzle"?puzzleResult():"";
     if(L.kind==="kitchen"){const st=L.mistakes===0?3:L.mistakes<=2?2:1;S.ck=S.ck||{};S.ck[L.round]=Math.max(S.ck[L.round]||0,st);extra=`<div class="endstars">${[1,2,3].map(i=>`<span class="${i<=st?"":"off"}">⭐</span>`).join("")}</div>`;}
     save();sfx.win();confetti();
-    const ttl={film:["You played the scene!","عاشت إيدچ!"],dialogue:["Conversation complete!","كملتي المحادثة!"],places:["You found your way!","عرفتي الطريق!"],speak:["You spoke English! 🗣️","تكلّمتِ الإنجليزية!"],kitchen:["Round complete! 🧩","اكتملت الجولة!"],smart:["Review done! 🧠","انتهت المراجعة!"]}[L.kind]||["Practice done!","أحسنتِ!"];
-    $("#lesson").innerHTML=`<div class="lbody" style="justify-content:center;text-align:center"><div style="font-size:90px">${L.lv.w.emoji||"🍭"}</div>${extra}<div class="prompt">${ttl[0]}</div>${arDiv(ttl[1],"arbig")}<p style="font-size:22px">🍬 +${L.correct+5} candies</p></div><div class="lfoot">${nextBtn("Back to my journey 🗺️","mint")}</div>`;$("#nextBtn").onclick=closeLesson;return;}
+    const ttl={puzzle:["Puzzle complete!","أكملتي اللغز!"],film:["You played the scene!","عاشت إيدچ!"],dialogue:["Conversation complete!","كملتي المحادثة!"],places:["You found your way!","عرفتي الطريق!"],speak:["You spoke English! 🗣️","تكلّمتِ الإنجليزية!"],kitchen:["Round complete! 🧩","اكتملت الجولة!"],smart:["Review done! 🧠","انتهت المراجعة!"]}[L.kind]||["Practice done!","أحسنتِ!"];
+    $("#lesson").innerHTML=`<div class="lbody" style="justify-content:center;text-align:center"><div style="font-size:90px">${L.lv.w.emoji||"🍭"}</div>${extra}<div class="prompt">${ttl[0]}</div>${arDiv(ttl[1],"arbig")}<p style="font-size:22px">🍬 +${L.correct+5} candies</p></div><div class="lfoot">${L.kind==="puzzle"?`<button class="btn big" id="morePuzzles">${bi("Play another puzzle","لغز ثاني")}</button>`:""}${nextBtn("Back to my journey 🗺️","mint")}</div>`;if($("#morePuzzles"))$("#morePuzzles").onclick=()=>{closeLesson();puzzleMenu();};$("#nextBtn").onclick=closeLesson;return;}
   const lv=L.lv;const stars=L.mistakes===0?3:L.mistakes<=2?2:1;const prev=S.stars[lv.id]||0;
   let bonus=5;if(stars===3&&prev<3)bonus+=5;S.stars[lv.id]=Math.max(prev,stars);S.candies+=bonus;
   (lv.words||[]).forEach(w=>S.words[w[0]]=1);try{srsAddWords(lv.words||[]);}catch(e){}const t=today();t.l++;S.done++;save();

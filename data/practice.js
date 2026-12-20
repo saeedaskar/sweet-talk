@@ -38,6 +38,7 @@ function attempt(skill,ok,target,ar){
 }
 function logAnswer(st,ok){
   if(st.type==="speak"||String(st.k).endsWith("r"))return;
+  if(st.type==="puzzle"){attempt(st.game,ok,st.answer,st.meaning);return;}
   attempt(st.type,ok,st.w?.[0]||st.s?.en,st.w?.[1]||st.s?.ar);
   if(L.kind==="smart"&&st.w){
     const word=st.w[0], records=S.practice.recall, last=records["w:"+word];
