@@ -394,6 +394,7 @@ body.reelmode .top{display:none}
 .q .bi,.newtag .bi{align-items:flex-start}
 .toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#fff;color:var(--ink);font-weight:800;padding:10px 18px;border-radius:999px;z-index:95;box-shadow:0 6px 20px rgba(0,0,0,.25);animation:up .25s;font-size:17px;white-space:nowrap}
 </style>
+<link rel="stylesheet" href="practice.css">
 </head>
 <body>
 <div id="app">
@@ -428,8 +429,12 @@ body.reelmode .top{display:none}
 <script src="reels/art.js"></script>
 <script src="audio/manifest.js"></script>
 <script src="data/more.js"></script>
+<script src="data/worlds.js"></script>
 <script src="data/movies2.js"></script>
 <script src="data/connect.js"></script>
+<script src="data/practice.js"></script>
+<script src="reels/lines.js"></script>
+<script src="reels/films.js"></script>
 <script>
 /* =========================================================
    ✏️ PERSONAL SETTINGS — change these any time
@@ -451,229 +456,7 @@ const SON_MESSAGES = [
    words: [english, arabic, emoji]
    sentences: {en, ar, gap (the missing word), opts (choices)}
    ========================================================= */
-const WORLDS = [
-{id:"home", emoji:"🏡", title:"Home Sweet Home", ar:"البيت الحلو", place:"California", c1:"#ff7ab8", c2:"#c2185b", deco:["🌴","🍊","☀️","🏠"],
- levels:[
-  {title:"Hello!", ar:"مرحباً!",
-   words:[["hello","مرحباً","👋"],["good morning","صباح الخير","☀️"],["good night","تصبحين على خير","🌙"],["thank you","شكراً","🙏"],["please","من فضلك","💐"]],
-   sentences:[
-    {en:"Hello, my name is Inas.", ar:"مرحباً، اسمي إيناس.", gap:"is", opts:["is","am","are"]},
-    {en:"Nice to meet you.", ar:"تشرفت بمعرفتك.", gap:"to", opts:["to","at","with"]},
-    {en:"Thank you very much.", ar:"شكراً جزيلاً."},
-    {en:"Good morning, how are you?", ar:"صباح الخير، كيف حالك؟", gap:"are", opts:["are","is","am"]}]},
-  {title:"My Family", ar:"عائلتي",
-   tip:[["I am from…","أنا من…"],["I live in…","أعيش في…"],["my son","ابني"],["my family","عائلتي"]],
-   words:[["family","عائلة","👨‍👩‍👦"],["son","ابن","👦"],["mother","أم","👩"],["house","بيت","🏠"],["friend","صديق","🤝"]],
-   sentences:[
-    {en:"I love my family.", ar:"أحب عائلتي.", gap:"my", opts:["my","me","I"]},
-    {en:"This is my son.", ar:"هذا ابني.", gap:"is", opts:["is","are","am"]},
-    {en:"I am from Iraq.", ar:"أنا من العراق.", gap:"from", opts:["from","to","at"]},
-    {en:"I live in California.", ar:"أعيش في كاليفورنيا.", gap:"in", opts:["in","on","at"]}]},
-  {title:"In My Kitchen", ar:"في مطبخي",
-   words:[["tea","شاي","🍵"],["coffee","قهوة","☕"],["bread","خبز","🍞"],["rice","رز","🍚"],["water","ماء","💧"]],
-   sentences:[
-    {en:"I drink tea in the morning.", ar:"أشرب الشاي في الصباح.", gap:"in", opts:["in","on","at"]},
-    {en:"I want some water, please.", ar:"أريد بعض الماء من فضلك.", gap:"some", opts:["some","an","many"]},
-    {en:"The bread is hot.", ar:"الخبز ساخن.", gap:"is", opts:["is","are","am"]},
-    {en:"I cook rice with chicken.", ar:"أطبخ الرز مع الدجاج.", gap:"with", opts:["with","to","at"]}]},
-  {title:"I Like It!", ar:"أحبه!",
-   tip:[["I like tea.","أحب الشاي."],["I don't like fish.","لا أحب السمك."],["Do you like cake?","هل تحب الكعك؟"],["He likes / She likes","هو يحب / هي تحب (+s)"]],
-   words:[["chicken","دجاج","🍗"],["fish","سمك","🐟"],["cake","كعكة","🍰"],["soup","شوربة","🍲"]],
-   sentences:[
-    {en:"I like chicken.", ar:"أحب الدجاج."},
-    {en:"I don't like fish.", ar:"لا أحب السمك.", gap:"don't", opts:["don't","not","no"]},
-    {en:"Do you like cake?", ar:"هل تحب الكعك؟", gap:"Do", opts:["Do","Are","Is"]},
-    {en:"My son likes soup.", ar:"ابني يحب الشوربة.", gap:"likes", opts:["likes","like","liking"]}]}
- ]},
-{id:"grocery", emoji:"🛒", title:"The Grocery Store", ar:"السوبرماركت", place:"California", c1:"#3ee0b0", c2:"#0f8f6c", deco:["🥕","🍎","🥖","🧺"],
- levels:[
-  {title:"Fruits", ar:"الفواكه",
-   tip:[["a banana · a lemon","نستخدم a مع أغلب الكلمات"],["an apple · an orange","ونستخدم an قبل a e i o u"]],
-   words:[["apple","تفاحة","🍎"],["banana","موزة","🍌"],["orange","برتقالة","🍊"],["grapes","عنب","🍇"],["watermelon","بطيخ","🍉"]],
-   sentences:[
-    {en:"I want an apple.", ar:"أريد تفاحة.", gap:"an", opts:["an","a","two"]},
-    {en:"The bananas are yellow.", ar:"الموز أصفر.", gap:"are", opts:["are","is","am"]},
-    {en:"I love watermelon in summer.", ar:"أحب البطيخ في الصيف.", gap:"in", opts:["in","on","at"]},
-    {en:"Grapes are my favorite fruit.", ar:"العنب فاكهتي المفضلة.", gap:"my", opts:["my","me","I"]}]},
-  {title:"Vegetables", ar:"الخضروات",
-   words:[["tomato","طماطم","🍅"],["potato","بطاطا","🥔"],["onion","بصل","🧅"],["carrot","جزر","🥕"],["garlic","ثوم","🧄"]],
-   sentences:[
-    {en:"I need tomatoes and onions.", ar:"أحتاج طماطم وبصل.", gap:"and", opts:["and","at","to"]},
-    {en:"Where are the potatoes?", ar:"أين البطاطا؟", gap:"are", opts:["are","is","am"]},
-    {en:"I make soup with carrots.", ar:"أعمل الشوربة بالجزر.", gap:"with", opts:["with","to","at"]}]},
-  {title:"Shopping Talk", ar:"كلام التسوق",
-   tip:[["I want to buy…","أريد أن أشتري…"],["I need to go…","أحتاج أن أذهب…"],["want + to + verb","أريد + أن + فعل"]],
-   words:[["money","نقود","💵"],["card","بطاقة","💳"],["bag","كيس","🛍️"],["price","سعر","🏷️"]],
-   sentences:[
-    {en:"How much is this?", ar:"بكم هذا؟", gap:"much", opts:["much","many","very"]},
-    {en:"I want to buy milk.", ar:"أريد أن أشتري حليباً.", gap:"to", opts:["to","for","at"]},
-    {en:"Can I pay with a card?", ar:"هل يمكنني الدفع بالبطاقة؟", gap:"with", opts:["with","on","at"]},
-    {en:"I need a bag, please.", ar:"أحتاج كيساً من فضلك.", gap:"a", opts:["a","an","many"]}]},
-  {title:"At the Bakery", ar:"في المخبز",
-   words:[["cookies","بسكويت","🍪"],["milk","حليب","🥛"],["cheese","جبن","🧀"],["eggs","بيض","🥚"]],
-   sentences:[
-    {en:"Do you have fresh bread?", ar:"هل عندكم خبز طازج؟", gap:"have", opts:["have","has","is"]},
-    {en:"I would like six eggs.", ar:"أريد ست بيضات.", gap:"like", opts:["like","likes","liking"]},
-    {en:"The cheese is for my son.", ar:"الجبن لابني.", gap:"for", opts:["for","at","on"]},
-    {en:"Here you go.", ar:"تفضل."}]}
- ]},
-{id:"yosemite", emoji:"🏞️", title:"Road Trip: Yosemite", ar:"رحلة إلى يوسمايت", place:"California", c1:"#5cbcff", c2:"#1565c0", deco:["🌲","⛰️","🦌","🏕️"],
- levels:[
-  {title:"Nature", ar:"الطبيعة",
-   words:[["mountain","جبل","⛰️"],["tree","شجرة","🌲"],["river","نهر","🏞️"],["car","سيارة","🚗"],["bear","دب","🐻"]],
-   sentences:[
-    {en:"The mountain is very big.", ar:"الجبل كبير جداً.", gap:"very", opts:["very","many","much"]},
-    {en:"We go by car.", ar:"نذهب بالسيارة.", gap:"by", opts:["by","with","at"]},
-    {en:"Look, there is a bear!", ar:"انظر، هناك دب!", gap:"is", opts:["is","are","am"]}]},
-  {title:"In, On, At", ar:"in و on و at",
-   tip:[["IN = inside","في / داخل — in the box"],["ON = on top","على / فوق — on the table"],["AT = a place or a time","عند / في — at home, at 5 o'clock"]],
-   words:[["phone","هاتف","📱"],["box","صندوق","📦"],["bed","سرير","🛏️"],["door","باب","🚪"]],
-   sentences:[
-    {en:"The phone is on the table.", ar:"الهاتف على الطاولة.", gap:"on", opts:["on","in","to"]},
-    {en:"The cat is in the box.", ar:"القطة في الصندوق.", gap:"in", opts:["in","to","from"]},
-    {en:"I am at home.", ar:"أنا في البيت.", gap:"at", opts:["at","in","on"]},
-    {en:"See you at 5 o'clock.", ar:"أراك الساعة الخامسة.", gap:"at", opts:["at","in","on"]}]},
-  {title:"To, From, With", ar:"إلى، من، مع",
-   tip:[["TO → going to a place","إلى"],["FROM → where it starts","من"],["WITH → together","مع"]],
-   sentences:[
-    {en:"I go to the park with my son.", ar:"أذهب إلى الحديقة مع ابني.", gap:"to", opts:["to","at","on"]},
-    {en:"We drove from Los Angeles to Yosemite.", ar:"قدنا من لوس أنجلوس إلى يوسمايت.", gap:"from", opts:["from","with","at"]},
-    {en:"I want to go with you.", ar:"أريد أن أذهب معك.", gap:"with", opts:["with","at","of"]},
-    {en:"This gift is from my son.", ar:"هذه الهدية من ابني.", gap:"from", opts:["from","on","at"]}]},
-  {title:"Where Is It?", ar:"أين هو؟",
-   words:[["left","يسار","⬅️"],["right","يمين","➡️"],["near","قريب","📍"],["far","بعيد","🔭"],["bathroom","حمام","🚻"]],
-   sentences:[
-    {en:"Excuse me, where is the bathroom?", ar:"عفواً، أين الحمام؟", gap:"where", opts:["where","who","when"]},
-    {en:"Turn left at the corner.", ar:"انعطفي يساراً عند الزاوية.", gap:"at", opts:["at","to","of"]},
-    {en:"Is it far from here?", ar:"هل هو بعيد من هنا؟", gap:"from", opts:["from","to","with"]},
-    {en:"The hotel is near the lake.", ar:"الفندق قريب من البحيرة."}]}
- ]},
-{id:"istanbul", emoji:"🕌", title:"Istanbul, Here I Come!", ar:"إسطنبول، أنا قادمة!", place:"Türkiye", c1:"#ffab4a", c2:"#e65100", deco:["🧿","⛴️","🌷","🫖"],
- levels:[
-  {title:"At the Airport", ar:"في المطار",
-   words:[["passport","جواز السفر","🛂"],["ticket","تذكرة","🎫"],["plane","طائرة","✈️"],["suitcase","حقيبة سفر","🧳"],["airport","مطار","🛫"]],
-   sentences:[
-    {en:"Here is my passport.", ar:"تفضل، هذا جواز سفري.", gap:"my", opts:["my","me","I"]},
-    {en:"My flight is at 10 o'clock.", ar:"رحلتي الساعة العاشرة.", gap:"at", opts:["at","in","on"]},
-    {en:"I am going to Istanbul.", ar:"أنا ذاهبة إلى إسطنبول.", gap:"to", opts:["to","at","in"]},
-    {en:"This is my suitcase.", ar:"هذه حقيبتي."}]},
-  {title:"At the Hotel", ar:"في الفندق",
-   tip:[["on the 5th floor","في الطابق الخامس — نقول on وليس in"]],
-   words:[["hotel","فندق","🏨"],["room","غرفة","🛌"],["key","مفتاح","🔑"],["breakfast","فطور","🥐"],["elevator","مصعد","🛗"]],
-   sentences:[
-    {en:"I have a reservation.", ar:"عندي حجز.", gap:"a", opts:["a","an","is"]},
-    {en:"What time is breakfast?", ar:"متى موعد الفطور؟", gap:"time", opts:["time","clock","watch"]},
-    {en:"Can I have the key, please?", ar:"هل يمكنني أخذ المفتاح من فضلك؟", gap:"Can", opts:["Can","Am","Are"]},
-    {en:"My room is on the fifth floor.", ar:"غرفتي في الطابق الخامس.", gap:"on", opts:["on","in","at"]}]},
-  {title:"Exploring the City", ar:"نستكشف المدينة",
-   words:[["market","سوق","🏪"],["boat","قارب","⛴️"],["mosque","مسجد","🕌"],["picture","صورة","📸"],["sea","بحر","🌊"]],
-   sentences:[
-    {en:"Can you take a picture of me?", ar:"هل يمكنك أن تلتقط صورة لي؟", gap:"of", opts:["of","to","at"]},
-    {en:"How do I get to the market?", ar:"كيف أصل إلى السوق؟", gap:"to", opts:["to","at","in"]},
-    {en:"I want to see the sea.", ar:"أريد أن أرى البحر.", gap:"to", opts:["to","for","at"]},
-    {en:"This place is beautiful!", ar:"هذا المكان جميل!"}]},
-  {title:"Turkish Food", ar:"الأكل التركي",
-   words:[["kebab","كباب","🥙"],["ice cream","آيس كريم","🍦"],["dessert","حلويات","🍮"],["spicy","حار","🌶️"],["sweet","حلو","🍯"]],
-   sentences:[
-    {en:"Is it spicy?", ar:"هل هو حار؟", gap:"Is", opts:["Is","Are","Do"]},
-    {en:"I would like a kebab, please.", ar:"أريد كباباً من فضلك.", gap:"a", opts:["a","an","many"]},
-    {en:"This dessert is very sweet.", ar:"هذه الحلوى حلوة جداً.", gap:"very", opts:["very","many","much"]},
-    {en:"Turkish tea is delicious.", ar:"الشاي التركي لذيذ."}]}
- ]},
-{id:"italy", emoji:"🍕", title:"Italy: Pizza & Pasta", ar:"إيطاليا: بيتزا ومعكرونة", place:"Italy", c1:"#ff6b6b", c2:"#b71c1c", deco:["🍝","🛶","🍋","🧀"],
- fact:"🎤 Fun fact: Kadim Al Sahir filmed his song “Akrahouha” on the canals of Venice!",
- levels:[
-  {title:"Italian Food", ar:"الأكل الإيطالي",
-   words:[["pizza","بيتزا","🍕"],["pasta","معكرونة","🍝"],["salad","سلطة","🥗"],["olives","زيتون","🫒"],["juice","عصير","🧃"]],
-   sentences:[
-    {en:"Pizza is my favorite food.", ar:"البيتزا أكلتي المفضلة.", gap:"my", opts:["my","me","I"]},
-    {en:"I want pasta with cheese.", ar:"أريد معكرونة بالجبن.", gap:"with", opts:["with","to","at"]},
-    {en:"The salad is fresh.", ar:"السلطة طازجة.", gap:"is", opts:["is","are","am"]}]},
-  {title:"At the Restaurant", ar:"في المطعم",
-   words:[["waiter","نادل","🤵"],["menu","قائمة الطعام","📋"],["table","طاولة","🍽️"],["bill","الحساب","🧾"],["fork","شوكة","🍴"]],
-   sentences:[
-    {en:"A table for two, please.", ar:"طاولة لشخصين من فضلك.", gap:"for", opts:["for","to","with"]},
-    {en:"Can I see the menu, please?", ar:"هل يمكنني رؤية القائمة من فضلك؟", gap:"see", opts:["see","look","watch"]},
-    {en:"I would like the pasta.", ar:"أريد المعكرونة."},
-    {en:"Can I have the bill, please?", ar:"هل يمكنني الحصول على الحساب من فضلك؟", gap:"have", opts:["have","has","am"]}]},
-  {title:"Was It Good?", ar:"هل كان لذيذاً؟",
-   tip:[["is → was","كان (لشخص أو شيء واحد)"],["are → were","كانوا (للجمع)"],["cook → cooked","أطبخ → طبخت"]],
-   sentences:[
-    {en:"The food was delicious!", ar:"كان الطعام لذيذاً!", gap:"was", opts:["was","were","be"]},
-    {en:"We were very happy.", ar:"كنا سعداء جداً.", gap:"were", opts:["were","was","be"]},
-    {en:"Yesterday I cooked pasta.", ar:"أمس طبخت المعكرونة.", gap:"cooked", opts:["cooked","cook","cooking"]},
-    {en:"I ate too much!", ar:"أكلت كثيراً جداً!"}]},
-  {title:"Venice", ar:"البندقية",
-   words:[["gondola","جندول","🛶"],["bridge","جسر","🌉"],["city","مدينة","🏙️"],["beautiful","جميل","✨"],["love","حب","❤️"]],
-   sentences:[
-    {en:"I took a boat in Venice.", ar:"ركبت قارباً في البندقية.", gap:"in", opts:["in","on","of"]},
-    {en:"The city is so beautiful.", ar:"المدينة جميلة جداً."},
-    {en:"I fell in love with Italy.", ar:"وقعت في حب إيطاليا.", gap:"with", opts:["with","to","at"]},
-    {en:"I want to come back.", ar:"أريد أن أعود.", gap:"to", opts:["to","for","at"]}]}
- ]},
-{id:"coffee", emoji:"☕", title:"Coffee with Friends", ar:"قهوة مع الأصدقاء", place:"Everyday life", c1:"#c18cff", c2:"#6a1b9a", deco:["🧁","💬","🛋️","🫶"],
- levels:[
-  {title:"Small Talk", ar:"دردشة",
-   tip:[["How are you?","كيف حالك؟"],["I'm fine, thank you. And you?","أنا بخير، شكراً. وأنت؟"],["I'm = I am","أنا"]],
-   sentences:[
-    {en:"How are you today?", ar:"كيف حالك اليوم؟", gap:"are", opts:["are","is","am"]},
-    {en:"I'm fine, thank you. And you?", ar:"أنا بخير، شكراً. وأنت؟"},
-    {en:"What's your name?", ar:"ما اسمك؟", gap:"your", opts:["your","you","you're"]},
-    {en:"Where are you from?", ar:"من أين أنت؟", gap:"from", opts:["from","of","with"]},
-    {en:"I'm from Iraq, and I live here now.", ar:"أنا من العراق، وأعيش هنا الآن."}]},
-  {title:"How Do You Feel?", ar:"كيف تشعرين؟",
-   words:[["happy","سعيدة","😊"],["tired","متعبة","😴"],["hungry","جائعة","😋"],["cold","بردانة","🥶"],["sick","مريضة","🤒"]],
-   sentences:[
-    {en:"I am very tired today.", ar:"أنا متعبة جداً اليوم.", gap:"am", opts:["am","is","are"]},
-    {en:"Are you hungry?", ar:"هل أنت جائع؟", gap:"Are", opts:["Are","Is","Do"]},
-    {en:"I feel happy with my family.", ar:"أشعر بالسعادة مع عائلتي.", gap:"with", opts:["with","to","at"]}]},
-  {title:"At the Doctor", ar:"عند الطبيب",
-   words:[["doctor","طبيب","👩‍⚕️"],["medicine","دواء","💊"],["headache","صداع","🤕"],["pain","ألم","😣"],["appointment","موعد","📅"]],
-   sentences:[
-    {en:"I have a headache.", ar:"عندي صداع.", gap:"a", opts:["a","an","many"]},
-    {en:"I have an appointment at 3 o'clock.", ar:"عندي موعد الساعة الثالثة.", gap:"an", opts:["an","a","many"]},
-    {en:"My back hurts.", ar:"ظهري يؤلمني."},
-    {en:"I need to see a doctor.", ar:"أحتاج أن أرى طبيباً.", gap:"to", opts:["to","for","at"]}]},
-  {title:"On the Phone", ar:"على الهاتف",
-   tip:[["Can you speak slowly, please?","جملة سحرية! استعمليها كثيراً 🪄"],["Sorry, I don't understand.","آسفة، لا أفهم."]],
-   sentences:[
-    {en:"Can you speak slowly, please?", ar:"هل يمكنك التحدث ببطء من فضلك؟", gap:"Can", opts:["Can","Is","Are"]},
-    {en:"Can you repeat that, please?", ar:"هل يمكنك إعادة ذلك من فضلك؟"},
-    {en:"Sorry, I don't understand.", ar:"آسفة، لا أفهم.", gap:"don't", opts:["don't","not","no"]},
-    {en:"My English is not very good.", ar:"لغتي الإنجليزية ليست جيدة جداً.", gap:"is", opts:["is","am","are"]},
-    {en:"I am learning English!", ar:"أنا أتعلم الإنجليزية!", gap:"learning", opts:["learning","learn","learns"]}]}
- ]},
-{id:"xmas", emoji:"🎄", title:"Swiss Christmas Village", ar:"قرية عيد الميلاد في سويسرا", place:"Switzerland", c1:"#2ecc71", c2:"#c0392b", deco:["❄️","🎁","⛄","🔔"],
- levels:[
-  {title:"Winter Words", ar:"كلمات الشتاء",
-   words:[["snow","ثلج","❄️"],["snowman","رجل الثلج","⛄"],["scarf","وشاح","🧣"],["gloves","قفازات","🧤"],["fireplace","مدفأة","🔥"]],
-   sentences:[
-    {en:"It is very cold today.", ar:"الجو بارد جداً اليوم.", gap:"very", opts:["very","many","much"]},
-    {en:"Let's make a snowman.", ar:"هيا نصنع رجل ثلج.", gap:"a", opts:["a","an","many"]},
-    {en:"I wear my scarf in winter.", ar:"ألبس وشاحي في الشتاء.", gap:"in", opts:["in","on","at"]}]},
-  {title:"Christmas Time", ar:"وقت عيد الميلاد",
-   words:[["Christmas tree","شجرة عيد الميلاد","🎄"],["gift","هدية","🎁"],["star","نجمة","⭐"],["lights","أضواء","💡"],["Santa","بابا نويل","🎅"]],
-   sentences:[
-    {en:"Merry Christmas!", ar:"عيد ميلاد مجيد!"},
-    {en:"I bought a gift for my son.", ar:"اشتريت هدية لابني.", gap:"for", opts:["for","to","at"]},
-    {en:"The tree has many lights.", ar:"في الشجرة أضواء كثيرة.", gap:"many", opts:["many","much","very"]},
-    {en:"We put a star on the tree.", ar:"نضع نجمة على الشجرة.", gap:"on", opts:["on","of","to"]}]},
-  {title:"Christmas Kitchen", ar:"مطبخ عيد الميلاد",
-   words:[["gingerbread","كعك الزنجبيل","🍪"],["turkey","ديك رومي","🦃"],["pie","فطيرة","🥧"],["candy","حلوى","🍬"]],
-   sentences:[
-    {en:"We bake cookies at Christmas.", ar:"نخبز الكعك في عيد الميلاد.", gap:"at", opts:["at","to","of"]},
-    {en:"The turkey smells so good!", ar:"رائحة الديك الرومي طيبة جداً!"},
-    {en:"Would you like some pie?", ar:"هل تريد بعض الفطيرة؟", gap:"some", opts:["some","many","an"]},
-    {en:"Dinner is ready!", ar:"العشاء جاهز!", gap:"is", opts:["is","are","am"]}]},
-  {title:"Happy New Year", ar:"سنة سعيدة",
-   tip:[["I will…","سوف… / سـ"],["I will speak","سأتحدث"],["I will travel","سأسافر"]],
-   sentences:[
-    {en:"Happy New Year!", ar:"سنة جديدة سعيدة!"},
-    {en:"Next year, I will speak English.", ar:"في السنة القادمة، سأتحدث الإنجليزية.", gap:"will", opts:["will","am","was"]},
-    {en:"I will travel to Switzerland.", ar:"سأسافر إلى سويسرا.", gap:"to", opts:["to","at","of"]},
-    {en:"I am proud of myself.", ar:"أنا فخورة بنفسي.", gap:"of", opts:["of","with","at"]}]}
- ]}
-];
+
 
 /* =========================================================
    🎬 MOVIES & 🎵 SONGS
@@ -707,8 +490,6 @@ const SONGS = [
 const PRAISE = ["Yummy! 😋","Delicious! 🍰","Sweet! 🍬","Amazing! ✨","Perfect! 💜","Wonderful! 🌟","Sahtain! 🍽️","Bravo, Inas! 👏","So good! 🍭","Excellent! 🎉"];
 const CONFETTI = ["🍬","🍭","⭐","💜","🧁","🍫","✨","🍩"];
 /* merge extra content from data/*.js */
-(window.MORE_WORLDS||[]).forEach(w=>{if(!WORLDS.find(x=>x.id===w.id))WORLDS.push(w);});
-if(window.WORLD_ORDER){const by={};WORLDS.forEach(w=>by[w.id]=w);const ord=window.WORLD_ORDER.map(id=>by[id]).filter(Boolean);WORLDS.filter(w=>!ord.includes(w)).forEach(w=>ord.push(w));WORLDS.splice(0,WORLDS.length,...ord);}
 (window.MORE_MOVIES||[]).forEach(m=>{if(!MOVIES.find(x=>x.id===m.id))MOVIES.push(m);});
 const BONUS_ITEMS=window.BONUS_ITEMS||[], STICKERS=window.STICKERS||[], STICKER_SETS=window.STICKER_SETS||{}, EXTRA_LINES=window.EXTRA_LINES||[];
 
@@ -728,8 +509,8 @@ function newCode(){const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let c="";const r=n
 let syncT=null,syncOff=false;
 function syncSoon(){if(!ON_SITE||syncOff||!S.family)return;clearTimeout(syncT);syncT=setTimeout(syncNow,12000);}
 function syncNow(beacon){if(!ON_SITE||syncOff||!S.family)return;const body=JSON.stringify({code:S.family,state:S});
-  if(beacon&&navigator.sendBeacon){try{navigator.sendBeacon(API+"/api/sync",new Blob([body],{type:"text/plain"}));return;}catch(e){}}
-  fetch(API+"/api/sync",{method:"POST",headers:{"content-type":"text/plain"},body,keepalive:true}).then(r=>{if(r.status===404)syncOff=true;}).catch(()=>{});}
+  if(beacon&&navigator.sendBeacon){try{if(navigator.sendBeacon(API+"/api/sync",new Blob([body],{type:"text/plain"})))return;}catch(e){}}
+  fetch(API+"/api/sync",{method:"POST",headers:{"content-type":"text/plain"},body,keepalive:new Blob([body]).size<64000}).then(r=>{if(r.status===404)syncOff=true;}).catch(()=>{});}
 document.addEventListener("visibilitychange",()=>{if(document.hidden){clearTimeout(syncT);syncNow(true);}});
 function fetchMsgs(){if(!ON_SITE||!S.family)return;fetch(API+"/api/msg?code="+S.family).then(r=>r.ok?r.json():null).then(d=>{if(!d||!Array.isArray(d.messages))return;
   S.msgs=d.messages.slice(-10);MEM=S;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
@@ -777,6 +558,8 @@ function playClip(url,rate,h){
     const p=AU.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name==="AbortError")return;if(cur()&&h&&h.error)h.error();});return my;}catch(e){return false;}
 }
 function say(text,slow){
+  const film=films.findIndex((f,i)=>filmLines[i][f.line].en===text);
+  if(film>=0){playClip("reels/stories/"+film+".mp3",slow?.75:1,{error:()=>sayTTS(text,slow)});return;}
   const url=clip(text);
   if(url){let failed=false;playClip(url,slow?0.75:(S.slow?0.85:1),{error:()=>{if(failed)return;failed=true;sayTTS(text,slow);}});return;}
   sayTTS(text,slow);
@@ -929,14 +712,18 @@ function worldHTML(w){
    <div class="path" style="height:${H}px;overflow:hidden">${decos}${snow}<svg viewBox="0 0 300 ${H}" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 14" vector-effect="non-scaling-stroke"/></svg>${nodes}</div></section>`;
 }
 function bindHome(){
+  $("#talkNow").onclick=chooseRole;
+  $("#placeGame").onclick=placePuzzle;
+  if($("#dailyWords"))$("#dailyWords").onclick=startSmart;
+  $("#cinema").onclick=()=>{RF.filter="films";go("reels");};
   document.querySelectorAll(".bnode").forEach(n=>n.onclick=()=>{sfx.tap();const bn=+n.dataset.bn;if(!(S.stars[LEVELS[bn-1].id]>0)){toast("🔒 Finish level "+bn+" first! · أكملي المرحلة أولاً");return;}openBonus(bn);});
   const mb=$("#miniBox");if(mb)mb.onclick=()=>openBox();
-  const gs=$("#gSpeak");if(gs)gs.onclick=()=>{sfx.tap();startSpeak();};const gk=$("#gKitchen");if(gk)gk.onclick=openKitchen;const gm=$("#gSmart");if(gm)gm.onclick=()=>{sfx.tap();startSmart();};
+  const gs=$("#gSpeak");if(gs)gs.onclick=()=>{sfx.tap();startSpeak();};const gk=$("#gKitchen");if(gk)gk.onclick=openKitchen;$("#gWords").onclick=()=>go("words");
   document.querySelectorAll(".node").forEach(n=>n.onclick=()=>{const i=+n.dataset.lv;sfx.tap();if(!unlocked(i)){toast("🔒 Finish the level before this one first! · أكملي المرحلة السابقة أولاً");return;}openLevel(i);});
   const mm=$("#miniMovie");if(mm)mm.onclick=()=>go("movies");
   const sr=$("#sonReal");if(sr&&(S.msgs||[]).length)sr.textContent=S.msgs[S.msgs.length-1].text;
   const mr=$("#miniReels");if(mr)mr.onclick=()=>go("reels");
-  setTimeout(()=>{const c=document.querySelector(".node.current");if(c&&!window.__scrolled){window.__scrolled=true;const r=c.getBoundingClientRect();if(r.top>window.innerHeight-200)window.scrollTo({top:window.scrollY+r.top-window.innerHeight/2,behavior:"smooth"});}},250);
+  setTimeout(()=>{if(TAB!=="home"||L||!S.practice?.days?.[dkey()]?.review)return;const c=document.querySelector(".node.current");if(c&&!window.__scrolled){window.__scrolled=true;const r=c.getBoundingClientRect();if(r.top>window.innerHeight-200)window.scrollTo({top:window.scrollY+r.top-window.innerHeight/2,behavior:"smooth"});}},250);
 }
 function snowGlobal(){const fx=$("#fx");fx.querySelectorAll(".flake").forEach(f=>f.remove());if(!isDecember())return;for(let i=0;i<18;i++){const s=document.createElement("span");s.className="flake";s.textContent="❄";s.style.left=(i*5.7)%100+"vw";s.style.fontSize=(8+i%4*4)+"px";s.style.animationDuration=(9+i%6)+"s";s.style.animationDelay=(-i*0.9)+"s";s.style.opacity=".5";fx.appendChild(s);}}
 
@@ -988,7 +775,7 @@ function wordsHTML(){const L2=learnedList();
 function bindWords(){const r=$("#review");if(r)r.onclick=startReview;const ab=$("#albumBox");if(ab)ab.onclick=openBox;}
 
 /* ---- me ---- */
-function shareText(){const t=today();return `🍬 Sweet Talk — ${NAME}'s English\n🔥 ${streak()} day streak\n⏱️ ${Math.floor(t.sec/60)} minutes today\n📖 ${learnedList().length} words learned\n⭐ ${totalStars()} stars`;}
+function shareText(){const t=today();return `🍬 Sweet Talk — ${NAME}'s English\n🔥 ${streak()} day streak\n⏱️ ${Math.floor(t.sec/60)} minutes today\n📖 ${learnedList().length} words collected\n⭐ ${totalStars()} stars`;}
 function meHTML(){const lvDone=Object.keys(S.stars).length;
   return `<div class="page"><div class="ph"><h2>💜 ${NAME}</h2>${arDiv(NAME_AR+" — رحلتي في الإنجليزية")}</div>
   <div class="card"><div class="stats">
@@ -1001,6 +788,7 @@ function meHTML(){const lvDone=Object.keys(S.stars).length;
   <div class="card"><h3>📨 Send my progress to my son</h3>${arDiv("أرسلي تقدمكِ لابنكِ")}
    <textarea class="share" rows="5" readonly id="shareTxt">${shareText()}</textarea>
    <div class="row"><a class="btn mint sm" href="https://wa.me/?text=${enc(shareText())}" target="_blank" rel="noopener">${bi("💬 Send on WhatsApp","أرسلي على واتساب")}</a><button class="btn sm" id="copyBtn">${bi("📋 Copy","نسخ")}</button></div></div>
+  <button id="exportProgress" class="btn big">${bi("Save a progress report","حفظ تقرير التقدّم")}</button>
   ${ON_SITE?`<div class="card"><h3>☁️ Family code · <span class="ar" dir="rtl">رمز العائلة</span></h3><p>Your progress is saved online. Give this code to your son so he can see your progress and send you messages.</p>${arDiv("تقدمكِ محفوظ على الإنترنت. أعطي هذا الرمز لابنكِ ليرى تقدمكِ ويرسل لكِ رسائل.")}
    <div style="font-size:34px;font-weight:800;letter-spacing:4px;text-align:center;margin:10px 0;color:#8a3ffc">${S.family.slice(0,4)}-${S.family.slice(4)}</div>
    <div class="row"><a class="btn mint sm" href="https://wa.me/?text=${enc("💜 My Sweet Talk family code: "+S.family.slice(0,4)+"-"+S.family.slice(4)+"\nSee my progress: "+"https://sweet-talk-inas.netlify.app/parent.html")}" target="_blank" rel="noopener">${bi("💬 Send code to my son","أرسلي الرمز لابني")}</a><button class="btn white sm" id="restoreBtn">${bi("🔄 Restore my progress","استرجعي تقدمي")}</button></div></div>`:""}
@@ -1009,6 +797,7 @@ function meHTML(){const lvDone=Object.keys(S.stars).length;
   <div class="card"><h3>📱 Tip</h3><p>Open this page in <b>Chrome</b> and tap ⋮ → <b>Add to Home screen</b> so it opens like an app.</p>${arDiv("افتحي الصفحة في كروم واضغطي ⋮ ثم «إضافة إلى الشاشة الرئيسية».")}</div>
   <div style="text-align:center;margin:20px 0"><button class="btn ghost sm" id="resetBtn">${bi("Start over","البدء من جديد")}</button><p style="opacity:.7;font-size:14px">Made with 💜 by your son</p></div></div>`;}
 function bindMe(){
+  $("#exportProgress").onclick=exportProgress;
   const rb=$("#restoreBtn");if(rb)rb.onclick=()=>modal(`<div class="mbig">🔄</div><h2>${bi("Restore my progress","استرجعي تقدمي")}</h2><p>Type the family code from your old phone.</p>${arDiv("اكتبي رمز العائلة من هاتفكِ القديم.")}<input id="rcode" maxlength="9" autocomplete="off" style="font:inherit;font-size:26px;text-align:center;letter-spacing:3px;width:100%;padding:10px;border-radius:14px;border:2px solid #d6c3f5;margin-top:10px;text-transform:uppercase" placeholder="ABCD-1234"><div class="btns"><button class="btn mint big" id="rgo">${bi("Restore","استرجاع")}</button><button class="btn white" id="rno">${bi("Cancel","إلغاء")}</button></div><p id="rmsg"></p>`,()=>{
     $("#rno").onclick=closeModal;$("#rgo").onclick=()=>{const c=$("#rcode").value.toUpperCase().replace(/[^A-Z0-9]/g,"");if(c.length!==8){$("#rmsg").textContent="The code has 8 letters and numbers · الرمز ٨ أحرف وأرقام";return;}
       $("#rmsg").textContent="…";fetch(API+"/api/sync?code="+c).then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.state){$("#rmsg").textContent="Code not found · لم يتم العثور على الرمز";return;}S=Object.assign(defaults(),d.state);S.family=c;save();closeModal();toast("✅ Progress restored! · تم الاسترجاع");go("home");}).catch(()=>{$("#rmsg").textContent="No internet · لا يوجد إنترنت";});};});
@@ -1045,12 +834,12 @@ function startLevel(i){const lv=LEVELS[i];L={idx:i,lv,steps:buildSteps(lv),i:0,m
 const SRS_GAP=[0,1,2,4,7,15,30];
 function srsKey(st){return st.w?"w:"+st.w[0]:st.s?"s:"+st.s.en:null;}
 function srsMark(st,ok){if(!st||!(st.w||st.s))return;const k=srsKey(st);S.srs=S.srs||{};let e=S.srs[k];
-  if(!e){if(ok)return;e=S.srs[k]={b:0,d:dayNum(),m:0,x:st.w?{w:st.w}:{s:{en:st.s.en,ar:st.s.ar,gap:st.s.gap,opts:st.s.opts}}};}
+  if(!e){if(ok&&!(st.w&&L.kind==="smart"))return;e=S.srs[k]={b:0,d:dayNum(),m:0,x:st.w?{w:st.w}:{s:{en:st.s.en,ar:st.s.ar,gap:st.s.gap,opts:st.s.opts}}};}
+  if(ok&&L.kind==="smart"&&e.d>dayNum())return;
   if(ok){e.b=Math.min(SRS_GAP.length-1,(e.b||0)+1);e.d=dayNum()+SRS_GAP[e.b];}else{e.b=0;e.d=dayNum();e.m=(e.m||0)+1;}}
 function srsAddWords(ws){S.srs=S.srs||{};ws.forEach(w=>{const k="w:"+w[0];if(!S.srs[k])S.srs[k]={b:1,d:dayNum()+1,m:0,x:{w}};});}
 function srsDue(){const n=dayNum();return Object.entries(S.srs||{}).filter(([k,e])=>e.d<=n).sort((a,b)=>(b[1].m-a[1].m)||(a[1].b-b[1].b)).map(([k,e])=>e);}
-function startSmart(){let due=srsDue().slice(0,10);
-  if(due.length<4){const have=new Set(due.map(e=>e.x.w?e.x.w[0]:e.x.s.en));shuffle(learnedList().map(o=>o.w)).filter(w=>!have.has(w[0])).slice(0,6-due.length).forEach(w=>due.push({x:{w}}));}
+function startSmart(){const due=reviewQueue();
   if(due.length<3){toast("Learn 3 words first! · تعلّمي ٣ كلمات أولاً");return;}
   let k=0;const steps=[];let spoke=0;
   shuffle(due).forEach((e,i)=>{if(e.x.w)steps.push({type:i%2?"listen":"pick",w:e.x.w,k:k++});
@@ -1072,11 +861,11 @@ function openKitchen(){const R=window.CONNECT_ROUNDS||[];sfx.tap();
 function startKitchen(i){const r=window.CONNECT_ROUNDS[i];const ss=shuffle(r.s);let k=0;const steps=[{type:"tip",k:k++}];
   ss.slice(0,5).forEach(s=>steps.push({type:"gap",s,k:k++}));ss.slice(5).forEach(s=>steps.push({type:"build",s,k:k++}));
   L={idx:-1,lv:{title:r.e+" "+r.t,ar:r.ar,tip:r.tip,words:[],sentences:[],w:{emoji:r.e}},steps,i:0,mistakes:0,correct:0,lastTs:Date.now(),review:true,kind:"kitchen",round:r.id};openLesson();}
-function gymHTML(){const due=srsDue().length;const R=window.CONNECT_ROUNDS||[];const nextR=R.findIndex(r=>!(S.ck||{})[r.id]);
+function gymHTML(){const R=window.CONNECT_ROUNDS||[];const nextR=R.findIndex(r=>!(S.ck||{})[r.id]);
   return `<section class="gym"><h3>💪 Daily practice</h3><div class="gsub">تمرين يومي · speak, build sentences, and review</div><div class="gtiles">
    <button class="gtile t1" id="gSpeak"><b>🗣️</b>Speak<small>تكلّمي</small></button>
    <button class="gtile t2" id="gKitchen"><b>🧩</b>Sentences<small>${nextR<0?"كل الجولات ⭐":"الجولة "+(nextR+1)+" من "+R.length}</small></button>
-   <button class="gtile t3" id="gSmart">${due?`<span class="gbadge">${due}</span>`:""}<b>🧠</b>Review<small>${due?"كلمات تنتظركِ":"مراجعة ذكية"}</small></button></div></section>`;}
+   <button class="gtile t3" id="gWords"><b>📖</b>My words<small>كلماتي · ${learnedList().length}</small></button></div>${practicePanel()}</section>`;}
 function startReview(){const ws=shuffle(learnedList().map(o=>o.w)).slice(0,6);if(ws.length<3){toast("Learn 3 words first! · تعلّمي ٣ كلمات أولاً");return;}
   const lv={title:"Practice",ar:"تمرين",words:ws,sentences:[],w:{emoji:"🍭",title:"Practice"}};let k=0;const steps=[];
   shuffle(ws).forEach(w=>steps.push({type:"pick",w,k:k++}));shuffle(ws).slice(0,4).forEach(w=>steps.push({type:"listen",w,k:k++}));
@@ -1093,7 +882,8 @@ function nextBtn(label,cls){label=label||"Next ➜";return `<button class="btn $
 function bi(en,ar){return `<span class="bi"><span>${en}</span><small dir="rtl" lang="ar">${ar}</small></span>`;}
 function next(){sfx.tap();tick();L.i++;if(L.i>=L.steps.length)finish();else renderStep();}
 function feedback(ok,st,ans,ar){
-  try{srsMark(st,ok);}catch(e){}
+  logAnswer(st,ok);
+  if(st.type!=="speak"&&st.type!=="reply"&&!(L.kind==="smart"&&String(st.k).endsWith("r")))srsMark(st,ok);
   if(ok){sfx.ok();buzz(25);L.correct++;S.candies++;today().c++;}
   else{sfx.bad();buzz([50,40,50]);L.mistakes++;if(!String(st.k).endsWith("r"))L.steps.push(Object.assign({},st,{k:st.k+"r"}));}
   save();header();const c=$("#lcandy");if(c)c.textContent="🍬 "+L.correct;
@@ -1108,6 +898,8 @@ function sentenceHTML(s,mode){ // mode: 'hl' highlight gap, 'blank'
     return pre+`<span class="w" data-say="${enc(core)}">${core}</span>`+post;}).join(" ");}
 
 const R={
+ reply:renderReply,
+ place:renderPlace,
  tip(st,b,f){b.innerHTML=`<div class="newtag">${bi("💡 QUICK TIP","نصيحة سريعة")}</div><div class="prompt" style="text-align:center">${L.lv.title}</div>${arDiv(L.lv.ar,"arbig")}<div style="margin-top:16px">${L.lv.tip.map(t=>`<div class="tiprow"><b data-say="${enc(t[0].replace(/…/g,""))}" style="cursor:pointer">🔊 ${t[0]}</b><span class="ar" dir="rtl">${t[1]}</span></div>`).join("")}</div>`;
    f.innerHTML=nextBtn("Got it! 👍","mint");$("#nextBtn").onclick=next;},
  learn(st,b,f){const w=st.w;b.innerHTML=`<div class="newtag">${bi("✨ NEW WORD","كلمة جديدة")}</div><div class="bigemoji">${w[2]}</div><div class="wordbig">${w[0]}</div>${arDiv(w[1],"arbig")}<div class="audio"><button class="aud" data-say="${enc(w[0])}">🔊</button><button class="aud" data-say="${enc(w[0])}" data-slow="1">🐢</button></div><div style="text-align:center;color:#7a6a92;font-size:16px">Say it out loud with me! 🗣️<br><span class="ar" dir="rtl">قوليها معي بصوت عالٍ!</span></div>`;
@@ -1141,28 +933,35 @@ const R={
    draw();
    $("#checkBtn").onclick=()=>{if(b.dataset.done)return;b.dataset.done=1;const ok=placed.map(x=>x.t.toLowerCase()).join(" ")===target.map(x=>x.toLowerCase()).join(" ");say(s.en);feedback(ok,st,s.en,s.ar);};},
  speak(st,b,f){const s=st.s;let tries=0;
-   const top=`<div class="q">${bi("Say it out loud 🗣️","قوليها بصوت عالٍ")}</div><div class="sentence">${sentenceHTML(s,"hl")}</div>${arDiv(s.ar,"arbig")}<div class="audio" style="margin:8px 0"><button class="aud" data-say="${enc(s.en)}">🔊 ${bi("Listen","استمعي")}</button><button class="aud" data-say="${enc(s.en)}" data-slow="1">🐢</button></div>`;
+   const top=(s.cue?`<div class="newtag">${s.cue}</div>`:"")+`<div class="q">${bi("Say it out loud 🗣️","قوليها بصوت عالٍ")}</div><div class="sentence">${sentenceHTML(s,"hl")}</div>${arDiv(s.ar,"arbig")}<div class="audio" style="margin:8px 0"><button class="aud" data-say="${enc(s.en)}">🔊 ${bi("Listen","استمعي")}</button><button class="aud" data-say="${enc(s.en)}" data-slow="1">🐢</button></div>`;
    const selfMode=()=>{b.innerHTML=top+`<div style="text-align:center;margin-top:10px;font-size:19px;line-height:1.4">Listen 👂 then say it <b>3 times</b> out loud.<br><span style="font-size:40px">🗣️🗣️🗣️</span></div>${arDiv("استمعي ثم قوليها ٣ مرات بصوت عالٍ","hintar")}`;
-     f.innerHTML=`<button class="btn mint big" id="saidIt">${bi("✅ I said it!","قلتها!")}</button>`;$("#saidIt").onclick=()=>{if(b.dataset.done)return;b.dataset.done=1;feedback(true,st,null,null);};};
+     f.innerHTML=`<button class="btn mint big" id="saidIt">${bi("✅ I said it!","قلتها!")}</button>`;$("#saidIt").onclick=()=>{if(b.dataset.done)return;b.dataset.done=1;practiceDay().self=(practiceDay().self||0)+1;feedback(true,st,null,null);};};
    if(!canMic()){selfMode();return;}
    b.innerHTML=top+`<button class="mic" id="micBtn">🎤</button><div class="heard" id="heard">Tap the microphone and speak<br><span class="ar" dir="rtl">اضغطي على المايكروفون وتكلمي</span></div>`;
    f.innerHTML=`<button class="btn ghost big" id="skipSpeak" style="color:#7a6a92;background:#fff">${bi("I can't talk now — skip","لا أستطيع التكلم الآن — تخطّي")}</button>`;
-   $("#skipSpeak").onclick=()=>{micMode="self";selfMode();};
+   $("#skipSpeak").onclick=()=>{if(L.rec)L.rec.stop();next();};
    $("#micBtn").onclick=()=>{const mb=$("#micBtn");if(mb.classList.contains("on")){L.rec&&L.rec.stop();return;}
-     try{speechSynthesis.cancel();}catch(e){}mb.classList.add("on");$("#heard").textContent="Listening… 👂";
-     L.rec=listen(t=>{const h=$("#heard");if(h)h.textContent=t;},alts=>{mb.classList.remove("on");tries++;const r=scoreSpeech(s.en,alts);const h=$("#heard");if(!h)return;
+     try{AU.pause();speechSynthesis.cancel();}catch(e){}mb.classList.add("on");$("#heard").textContent="Listening… 👂";
+     L.rec=listen(t=>{const h=$("#heard");if(h)h.textContent=t;},alts=>{if(!mb.isConnected||b.dataset.done||!b.querySelector("#micBtn"))return;mb.classList.remove("on");tries++;const r=scoreSpeech(s.en,alts);const h=$("#heard");if(!h)return;
        if(!alts.join("").trim()){h.innerHTML="I didn't hear you. Try again 💜";if(tries>=2)offerSelf();return;}
-       h.innerHTML=r.heard.split(/\s+/).map(w=>{const n=norm(w)[0];return r.hit.has(n)?`<span class="m">${w}</span>`:w;}).join(" ");
-       if(r.r>=0.6){b.dataset.done=1;feedback(true,st,null,s.ar);}else{h.innerHTML+=`<br><b style="color:#e2337e">Almost! Try again 💪</b>`;if(tries>=2)offerSelf();}},
-     err=>{mb.classList.remove("on");micMode="self";selfMode();});};
-   const offerSelf=()=>{f.innerHTML=`<button class="btn mint big" id="saidIt">${bi("✅ I said it, continue","قلتها، استمري")}</button>`;$("#saidIt").onclick=()=>{if(b.dataset.done)return;b.dataset.done=1;feedback(true,st,null,null);};};}
+       const expected=norm(s.en),heard=norm(r.heard);
+       const meaning=["not","to","at","with","without","for","you"];
+       const matched=r.r>=0.6&&meaning.every(w=>expected.includes(w)===heard.includes(w));
+       attempt("speak",matched,s.en,s.ar);
+       const stats=practiceDay();stats.match=(stats.match||0)+Math.round(r.r*100);save();
+       h.replaceChildren();
+       r.heard.split(/\s+/).forEach(w=>{const word=document.createElement("span");word.textContent=w+" ";if(r.hit.has(norm(w)[0]))word.className="m";h.append(word);});
+       if(matched){b.dataset.done=1;feedback(true,st,null,s.ar);}else{h.innerHTML+=`<br><b style="color:#e2337e">Almost! Try again 💪</b>`;if(tries>=2)offerSelf();}},
+     err=>{if(!mb.isConnected)return;mb.classList.remove("on");micMode="self";selfMode();});};
+   const offerSelf=()=>{f.innerHTML=`<button class="btn mint big" id="saidIt">${bi("✅ I said it, continue","قلتها، استمري")}</button>`;$("#saidIt").onclick=()=>{if(b.dataset.done)return;b.dataset.done=1;practiceDay().self=(practiceDay().self||0)+1;feedback(true,st,null,null);};};}
 };
 
 function finish(){
+  finishSession();
   if(L.review){S.candies+=5;const t=today();t.l++;let extra="";
     if(L.kind==="kitchen"){const st=L.mistakes===0?3:L.mistakes<=2?2:1;S.ck=S.ck||{};S.ck[L.round]=Math.max(S.ck[L.round]||0,st);extra=`<div class="endstars">${[1,2,3].map(i=>`<span class="${i<=st?"":"off"}">⭐</span>`).join("")}</div>`;}
     save();sfx.win();confetti();
-    const ttl={speak:["You spoke English! 🗣️","تكلّمتِ الإنجليزية!"],kitchen:["Round complete! 🧩","اكتملت الجولة!"],smart:["Review done! 🧠","انتهت المراجعة!"]}[L.kind]||["Practice done!","أحسنتِ!"];
+    const ttl={film:["You played the scene!","عاشت إيدچ!"],dialogue:["Conversation complete!","كملتي المحادثة!"],places:["You found your way!","عرفتي الطريق!"],speak:["You spoke English! 🗣️","تكلّمتِ الإنجليزية!"],kitchen:["Round complete! 🧩","اكتملت الجولة!"],smart:["Review done! 🧠","انتهت المراجعة!"]}[L.kind]||["Practice done!","أحسنتِ!"];
     $("#lesson").innerHTML=`<div class="lbody" style="justify-content:center;text-align:center"><div style="font-size:90px">${L.lv.w.emoji||"🍭"}</div>${extra}<div class="prompt">${ttl[0]}</div>${arDiv(ttl[1],"arbig")}<p style="font-size:22px">🍬 +${L.correct+5} candies</p></div><div class="lfoot">${nextBtn("Back to my journey 🗺️","mint")}</div>`;$("#nextBtn").onclick=closeLesson;return;}
   const lv=L.lv;const stars=L.mistakes===0?3:L.mistakes<=2?2:1;const prev=S.stars[lv.id]||0;
   let bonus=5;if(stars===3&&prev<3)bonus+=5;S.stars[lv.id]=Math.max(prev,stars);S.candies+=bonus;
@@ -1209,6 +1008,7 @@ const RF={filter:"foryou",items:[],obs:null};
 const RP={tok:0,k:-1,scene:0,playing:false,ar:false,timers:[],wordIv:null,lastTs:Date.now(),cd:null};
 
 function buildFeed(){
+  if(RF.filter==="films")return [];
   let list;
   if(RF.filter==="saved")list=REELS.filter(r=>S.saved[r.id]);
   else if(RF.filter==="art")list=REELS.filter(r=>r.art).sort((a,b)=>(S.seen[a.id]?1:0)-(S.seen[b.id]?1:0));
@@ -1263,12 +1063,13 @@ function openReels(){
   const el=$("#reels");
   const tabs=document.querySelector(".tabs");document.documentElement.style.setProperty("--navh",tabs.offsetHeight+"px");
   RF.items=buildFeed();
-  const CAR={food:"أكل",comedy:"كوميديا",family:"عائلة",beauty:"جمال",oops:"أخطاء"};const chips=[["foryou","✨ For you · لكِ"],["art","🎨 New art · رسوم جديدة"],["real","▶️ Real videos · فيديوهات حقيقية"]].concat(Object.keys(RCATS).map(c=>[c,RCATS[c].e+" "+RCATS[c].n+" · "+CAR[c]])).concat([["saved","🔖 Saved · المحفوظ"]]);
+  const CAR={food:"أكل",comedy:"كوميديا",family:"عائلة",beauty:"جمال",oops:"أخطاء"};const chips=[["foryou","✨ For you · لكِ"],["films","🎬 Ruby & Max · قصص"],["art","🎨 New art · رسوم جديدة"],["real","▶️ Real videos · فيديوهات حقيقية"]].concat(Object.keys(RCATS).map(c=>[c,RCATS[c].e+" "+RCATS[c].n+" · "+CAR[c]])).concat([["saved","🔖 Saved · المحفوظ"]]);
   el.innerHTML=`<div class="rchips">${chips.map(c=>`<button data-f="${c[0]}" class="${RF.filter===c[0]?"on":""}">${c[1]}</button>`).join("")}</div>
    <div class="feed" id="feed">${RF.items.length?RF.items.map(reelItemHTML).join(""):`<section class="reel" style="--b1:#8a3ffc;--b2:#3b1066"><div class="rbg"></div><div class="stage" style="bottom:30%"><div class="sem">🔖</div><div style="font-size:22px;font-weight:800;text-align:center;padding:0 30px">No saved reels yet.<br>Tap 🔖 on a reel to save it!<br><span class="ar" dir="rtl" style="font-size:18px">لا توجد فيديوهات محفوظة. اضغطي 🔖 لحفظ فيديو!</span></div></div></section>`}</div>
    ${!S.reelHint&&RF.items.length?`<div class="rswipe" id="rswipe">⬆️ Swipe up for the next reel<br><span class="ar" dir="rtl" style="font-size:15px">اسحبي للأعلى للفيديو التالي</span></div>`:""}`;
   el.querySelectorAll("[data-f]").forEach(b=>b.onclick=e=>{e.stopPropagation();sfx.tap();RF.filter=b.dataset.f;stopReels();openReels();});
   const feed=$("#feed");
+  if(RF.filter==="films"){showFilm();return;}
   feed.addEventListener("click",reelClick);
   feed.addEventListener("scroll",()=>{if(!S.reelHint){const h=$("#rswipe");if(h&&feed.scrollTop>40){h.remove();S.reelHint=true;save();}}},{passive:true});
   if(RF.obs)RF.obs.disconnect();
@@ -1278,7 +1079,7 @@ function openReels(){
 }
 const MUS=[[261.6,329.6,392,523.3],[220,261.6,329.6,440],[174.6,220,261.6,349.2],[196,246.9,293.7,392]];let musI=0;
 function musicTick(){if(TAB!=="reels"||!RP.playing||S.music===false||document.hidden)return;const ch=MUS[Math.floor(musI/8)%4];const f=ch[[0,2,1,3,2,1,3,2][musI%8]];musI++;tone(f,0,.5,"sine",.022);if(musI%8===0)tone(ch[0]/2,0,1.4,"sine",.02);}
-function stopReels(){clearInterval(RP.mus);RP.mus=null;rClear();RP.k=-1;RP.playing=false;if(RF.obs){RF.obs.disconnect();RF.obs=null;}}
+function stopReels(){document.querySelector(".filmStage video")?.pause();clearInterval(RP.mus);RP.mus=null;rClear();RP.k=-1;RP.playing=false;if(RF.obs){RF.obs.disconnect();RF.obs=null;}}
 function rEl(k){return document.querySelector(`#feed .reel[data-k="${k}"]`);}
 function rClear(){RP.tok++;ytStop();try{AU.onended=AU.onerror=AU.onplaying=null;AU.pause();}catch(e){}cancelAnimationFrame(RP.raf);RP.timers.forEach(clearTimeout);RP.timers=[];clearInterval(RP.wordIv);clearInterval(RP.cd);try{window.speechSynthesis&&speechSynthesis.cancel();}catch(e){}try{ttsNS&&ttsNS.stop();}catch(e){}}
 function rAfter(ms,fn){const t=RP.tok;RP.timers.push(setTimeout(()=>{if(t===RP.tok)fn();},ms));}
@@ -1368,7 +1169,7 @@ function reelClick(e){
   const qo=e.target.closest("[data-qo]");
   if(qo){if(it.done)return;it.done=true;const pick=it.opts[+qo.dataset.qo];const right=it.r.q.o[0];const ok=pick===right;
     sec.querySelectorAll("[data-qo]").forEach(b=>{const v=it.opts[+b.dataset.qo];if(v===right)b.classList.add("ok");else if(b===qo)b.classList.add("no");else b.classList.add("dim");});
-    if(ok){sfx.ok();S.candies+=2;today().c+=2;}else sfx.bad();save();header();
+    attempt("quiz",ok,right);if(ok){sfx.ok();S.candies+=2;today().c+=2;}else sfx.bad();save();header();
     sec.querySelector(".qfb").innerHTML=ok?praise()+" +2 🍬":"The answer is · الجواب: "+right+" 💜";
     if(/[a-z]/i.test(right))say(right);
     if(k+1<RF.items.length)setTimeout(()=>{if(TAB==="reels"&&RP.k===k)rGo(k+1);},2600);

@@ -1,0 +1,161 @@
+// This file loads before the app. Resolve lesson globals only when a session starts.
+const scenes = [
+  ["☕","At the café","بالمقهى",[
+    ["You want milk in your tea. What do you ask for?","تريدين چاي بحليب، شتطلبين؟","Tea with milk, please.","چاي بحليب، من فضلك.","Tea without milk, please."],
+    ["You are leaving. For here or to go?","راح تطلعين. هنا لو سفري؟","To go, please.","سفري، من فضلك.","For here, please."],
+    ["Anything else?","شي ثاني؟","No, thank you.","لا، شكراً.","Good morning."]]],
+  ["🛍️","A return","إرجاع مشتريات",[
+    ["You need a refund. How can I help you?","تريدين تسترجعين فلوسچ. شلون أگدر أساعدچ؟","I'd like to return this.","أريد أرجّع هذا.","I'm just looking, thanks."],
+    ["What's wrong with it?","شنو المشكلة؟","It's too small.","كلش صغير.","It's half past five."],
+    ["Do you have the receipt?","عندچ الوصل؟","Yes, here it is.","إي، هذا هو.","Yes, this is my flight."]]],
+  ["🚕","To the airport","للمطار",[
+    ["Where are you going?","لوين رايحة؟","To the airport, please.","للمطار، من فضلك.","It's at seven."],
+    ["Who are you flying with?","ويا منو مسافرة؟","I'm flying with my son.","مسافرة ويا ابني.","At seven tonight."],
+    ["What time is your flight?","رحلتچ يا ساعة؟","It's at seven.","بالسبعة.","With my son."]]],
+  ["📞","An appointment","حجز موعد",[
+    ["How can I help?","شلون أساعدچ؟","I'd like to make an appointment.","أريد أحجز موعد.","I'd like the check, please."],
+    ["Is Monday okay?","الاثنين يناسبچ؟","Can we do Tuesday instead?","يصير الثلاثاء بداله؟","The blue one, please."],
+    ["Tuesday at ten?","الثلاثاء بالعشرة؟","That works for me.","يناسبني.","A size smaller, please."]]]
+];
+
+function practiceLog(){
+  const log=S.practice ||= {days:{},miss:[],roles:{},recall:{}};
+  const keys=Object.keys(log.days).sort();
+  while(keys.length>=28&&!log.days[dkey()])delete log.days[keys.shift()];
+  return log;
+}
+function practiceDay(){
+  return practiceLog().days[dkey()] ||= {skills:{},sessions:[]};
+}
+function attempt(skill,ok,target,ar){
+  const d=practiceDay(), pair=d.skills[skill] ||= [0,0];
+  pair[1]++; if(ok)pair[0]++;
+  if(!ok&&target){
+    const misses=S.practice.miss;
+    misses.unshift([dkey(),skill,target,ar||""]);
+    misses.length=Math.min(16,misses.length);
+  }
+}
+function logAnswer(st,ok){
+  if(st.type==="speak"||String(st.k).endsWith("r"))return;
+  attempt(st.type,ok,st.w?.[0]||st.s?.en,st.w?.[1]||st.s?.ar);
+  if(L.kind==="smart"&&st.w){
+    const word=st.w[0], records=S.practice.recall, last=records["w:"+word];
+    if(!last||last[0]!==dayNum()){
+      if(last&&last[0]<dayNum())attempt("delayed",ok);
+      records["w:"+word]=[dayNum(),ok?1:0];
+    }
+  }
+}
+function finishSession(){
+  const d=practiceDay(), kind=L.kind|| (L.review?"practice":"level");
+  d.sessions.unshift([kind,L.role||L.lv.title,L.correct,L.mistakes]);
+  d.sessions.length=Math.min(d.sessions.length,12);
+  if(kind==="smart")d.review=true;
+  if(kind==="dialogue")S.practice.roles[L.role]=dkey();
+}
+function reviewQueue(){
+  const n=dayNum(), seen=S.practice?.recall||{};
+  const available=learnedList().map(o=>o.w);
+  const queue=srsDue().filter(e=>!e.x.w||seen["w:"+e.x.w[0]]?.[0]!==n);
+  // Use spare slots to revisit past mistakes, including older saves with no due cards.
+  const extra=Object.values(S.srs||{}).filter(e=>e.m>0&&e.d>n&&
+    (!e.x.w||seen["w:"+e.x.w[0]]?.[0]!==n)).sort((a,b)=>b.m-a.m);
+  if(queue.length<4&&!S.practice?.days?.[dkey()]?.review)queue.push(...extra.slice(0,2));
+  const used=new Set(queue.filter(e=>e.x.w).map(e=>e.x.w[0]));
+  const fresh=available.filter(w=>!used.has(w[0])&&seen["w:"+w[0]]?.[0]!==n);
+  fresh.sort((a,b)=>(seen["w:"+a[0]]?.[0]||0)-(seen["w:"+b[0]]?.[0]||0));
+  const items=queue.slice(0,5);
+  for(const w of fresh){if(items.length===6)break;items.push({x:{w}});}
+  for(const e of queue.slice(5)){if(items.length===6)break;items.push(e);}
+  if(items.length<3){
+    const taken=new Set(items.map(e=>e.x.w?.[0]));
+    shuffle(available).filter(w=>!taken.has(w[0])).slice(0,6-items.length).forEach(w=>items.push({x:{w}}));
+  }
+  return items;
+}
+function practicePanel(){
+  const done=S.practice?.days?.[dkey()]?.review, size=reviewQueue().length;
+  return `<div class="practicePanel"><button id="talkNow">${bi("💬 Real conversations","محادثات يومية")}</button>
+   <button id="placeGame">${bi("📍 To or at?","بالطريق لو وصلنا؟")}</button>
+   <button id="cinema">${bi("🎬 Ruby & Max","قصص تفاعلية")}</button></div>
+   ${size<3?"":`<button id="dailyWords">${bi(done?"✓ Reviewed today · Extra practice":"Today's review · "+size+" items",done?"خلصتي مراجعة اليوم · تمرين إضافي":"راجعي كلماتچ وجملچ")}</button>`}`;
+}
+function chooseRole(){
+  modal(`<h2>${bi("Your turn to talk","هسّه دورچ تحچين")}</h2>
+  <p>Listen, choose a reply, then say it aloud.</p>${arDiv("اسمعي، اختاري الجواب، وبعدها گوليه بصوت عالي.")}
+  <div class="btns">${scenes.map(([icon,title,ar],i)=>`<button class="btn" data-roleplay="${i}">${bi(icon+" "+title+(S.practice?.roles?.[title]?" ✓":""),ar)}</button>`).join("")}
+  <button class="btn white" id="talkClose">${bi("Close","إغلاق")}</button></div>`,()=>{
+    $("#talkClose").onclick=closeModal;
+    document.querySelectorAll("[data-roleplay]").forEach(btn=>btn.onclick=()=>{
+      closeModal();
+      const [emoji,title,ar,turns]=scenes[+btn.dataset.roleplay];
+      const steps=turns.flatMap(([cue,help,en,ar,other],i)=>{
+        const s={en,ar,cue,help,other};
+        return [{type:"reply",s,k:i*2},{type:"speak",s,k:i*2+1}];
+      });
+      startPractice("dialogue",title,ar,emoji,steps);
+    });
+  });
+}
+function startPractice(kind,title,ar,emoji,steps){
+  L={idx:-1,kind,role:title,lv:{title,ar,w:{emoji}},steps,i:0,mistakes:0,correct:0,lastTs:Date.now(),review:true};
+  openLesson();
+}
+function renderReply(st,b){
+  const {cue,help,en,other,ar}=st.s;
+  const choices=shuffle([en,other]);
+  b.innerHTML=`<div class="q">${bi("What would you say?","شنو تگولين؟")}</div>
+    <div class="qcard"><div class="sentence">${cue}</div><button class="aud" data-say="${enc(cue)}">🔊</button></div>
+    ${hintBtn(help)}<div class="opts">${choices.map((v,i)=>`<button class="opt" data-choice="${i}">${v}</button>`).join("")}</div>`;
+  bindHint(b);
+  say(cue);
+  b.querySelectorAll("[data-choice]").forEach(btn=>btn.onclick=()=>{
+    if(b.dataset.done)return;
+    b.dataset.done="1";
+    const ok=choices[+btn.dataset.choice]===en;
+    btn.classList.add(ok?"ok":"no");
+    say(en);feedback(ok,st,en,ar);
+  });
+}
+function exportProgress(){
+  // Exclude account credentials, private messages, and unrelated app preferences.
+  const state={};
+  for(const key of ["goal","stars","words","rwords","srs","practice","days","candies","seen","ck","stickers","bonus"])state[key]=S[key];
+  const report=JSON.stringify({at:Date.now(),state});
+  const link=document.createElement("a");
+  link.href=URL.createObjectURL(new Blob([report],{type:"application/json"}));
+  link.download="Sweet-Talk-"+dkey()+".json";
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+}
+
+// Compare two actions at the same place, then say the contrast aloud.
+function placePuzzle(){
+  const pairs=[
+    ["☕","I walk to the coffee shop.","أمشي للمقهى.","Let's meet at the coffee shop.","خلّينا نتلاقى بالمقهى."],
+    ["🚏","I run to the bus stop.","أركض لموقف الباص.","I wait at the bus stop.","أنتظر بموقف الباص."],
+    ["⛽","We drive to the gas station.","نسوق لمحطة البنزين.","We are at the gas station.","إحنا بمحطة البنزين."]
+  ];
+  const steps=[];
+  for(const [icon,en1,ar1,en2,ar2] of shuffle(pairs)){
+    const options=[{en:en1,ar:ar1,gap:"to"},{en:en2,ar:ar2,gap:"at"}];
+    for(const s of shuffle(options)){
+      steps.push({type:"place",s:{...s,opts:["to","at"]},icon,k:steps.length});
+    }
+  }
+  startPractice("places","On the way or there?","بالطريق لو وصلنا؟","📍",steps);
+}
+function renderPlace(st,b,f){
+  R.gap(st,b,f);
+  const banner=document.createElement("div");
+  banner.className="placeTrail";
+  banner.textContent=st.s.gap==="to"?"🚶‍♀️  →  ·  →  "+st.icon:st.icon+" 📍";
+  b.querySelector(".sentence").before(banner);
+  b.addEventListener("click",event=>{
+    if(!event.target.closest(".opt")||b.dataset.explained)return;
+    b.dataset.explained="1";
+    const to=st.s.gap==="to";
+    banner.innerHTML=to?bi("TO · going there","رايحين للمكان"):bi("AT · where it happens","المكان اللي يصير بيه الفعل");
+  });
+}

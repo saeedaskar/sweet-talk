@@ -51,6 +51,23 @@ textarea{width:100%;font:inherit;font-size:17px;border-radius:14px;border:1px so
 .hwa{color:var(--mut);font-size:15px;margin-top:2px}
 .hwm{float:right;font-size:12px;font-weight:700;color:#fff;background:var(--pink);border-radius:99px;padding:2px 9px;margin-top:2px}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.row2{grid-template-columns:1fr}}
+.detailLine,.reportHeader{display:flex;gap:10px;justify-content:space-between;align-items:center;margin:8px 0}
+.detailLine b{flex-shrink:0;text-align:right;font-size:15px}
+.detailLine span,.historyRow,.note{overflow-wrap:anywhere}
+.reportHeader{flex-wrap:wrap;margin-top:20px}
+.periods{display:flex;gap:6px}
+.periods button{border:1px solid var(--line);border-radius:12px;padding:9px 14px;cursor:pointer;font:inherit;color:var(--ink);background:var(--card)}
+.periods [aria-pressed=true]{background:var(--pur);color:white}
+#skills .prog{height:9px}
+#skills .prog i{background:linear-gradient(90deg,#8253e8,#dc62b1)}
+.historyRow,#levelList details{border-top:1px solid var(--line);padding:8px 0}
+.historyRow small,.historyRow div{display:block;color:var(--mut)}
+summary{cursor:pointer;font-weight:bold}
+#findWord{background:var(--bg);color:inherit;padding:10px;width:100%;border:1px solid var(--line);border-radius:12px;font:inherit}
+.scrollDetail{max-height:350px;overflow:auto}
+#openFile{display:inline-block;margin-top:12px;cursor:pointer;text-decoration:underline}
+#file{max-width:100%}
+@media(max-width:500px){.detailLine{flex-wrap:wrap;gap:2px 8px}.strip{gap:3px}.days{gap:3px}}
 </style>
 </head>
 <body>
@@ -58,6 +75,9 @@ textarea{width:100%;font:inherit;font-size:17px;border-radius:14px;border:1px so
  <h1>Mom's English progress</h1>
  <p id="sub">Enter the family code from the Me tab in her Sweet Talk app.</p>
  <form class="codebar" id="cf"><input id="code" maxlength="9" placeholder="ABCD-1234" autocomplete="off" aria-label="Family code"><button class="btn" type="submit">Show progress</button><button class="btn ghost hide" type="button" id="refresh">↻ Refresh</button></form>
+ <details id="openFile"><summary>Open a progress report from her phone</summary>
+ <p>In Sweet Talk, open Me → Save a progress report. Choose the saved file below. It stays in this browser.</p>
+ <input id="file" type="file" accept=".json,application/json"></details>
 </div></header>
 <main><div class="wrap">
  <p class="note" id="status"></p>
@@ -66,14 +86,31 @@ textarea{width:100%;font:inherit;font-size:17px;border-radius:14px;border:1px so
    <div class="card"><div class="big" id="streak">0</div><div class="lab">🔥 day streak</div></div>
    <div class="card"><div class="big" id="todayMin">0</div><div class="lab" id="goalLab">⏱ minutes today</div></div>
    <div class="card"><div class="big" id="levels">0</div><div class="lab">🗺️ levels finished of 60</div></div>
-   <div class="card"><div class="big" id="words">0</div><div class="lab">📖 words learned</div></div>
+   <div class="card"><div class="big" id="words">0</div><div class="lab">📖 words collected</div></div>
   </div>
   <div class="row2">
    <div class="card"><h2>Minutes practiced, last 14 days</h2><div class="strip" id="strip"></div><div class="days" id="days"></div><p class="note" id="week"></p></div>
    <div class="card"><h2>Her journey</h2><div id="journey"></div></div>
   </div>
-  <div class="card" style="margin-top:12px"><h2>Words she finds hardest</h2><p class="note">The app brings these back more often until she knows them. You can practice them together too.</p><div id="hard"></div></div>
+  <section aria-label="Practice details">
+   <div class="reportHeader"><div><h2 id="periodTitle"></h2><div class="note" id="periodNote"></div></div>
+    <div class="periods"><button data-period="7">7 days</button><button data-period="14">14 days</button><button data-period="28">28 days</button></div>
+   </div>
+   <div class="row2">
+    <div class="card"><h2 id="skillTitle">First answers by skill</h2><div id="skills"></div><p class="note">Retries are excluded. Skills are compared after three or more answers.</p></div>
+    <div class="card"><h2>Recall & speaking</h2><div id="recommend"></div><p class="note">Recall uses the first word review on a later day. Speech shows how many target words the device heard. It cannot grade pronunciation.</p></div>
+   </div>
+   <div class="row2">
+    <div class="card"><h2>Practice diary</h2><div class="scrollDetail" id="timeline"></div></div>
+    <div class="card"><h2>Review together</h2><div class="note">Recent missed targets, including speech recognition mismatches.</div><div class="scrollDetail" id="recent"></div></div>
+   </div>
+  </section>
   <div class="row2">
+   <div class="card"><h2>All 60 levels</h2><p class="note">Open a world to see her best stars for each level.</p><div id="levelList"></div></div>
+   <div class="card"><h2>Vocabulary notebook</h2><p class="note" id="wordSummary"></p><input type="search" id="findWord" placeholder="Search in English or Arabic" aria-label="Search collected words"><div id="allWords" class="scrollDetail"></div></div>
+  </div>
+  <div class="card" style="margin-top:12px"><h2>Most missed words & sentences · all time</h2><p class="note">The app brings these back more often until she knows them. You can practice them together too.</p><div id="hard"></div></div>
+  <div class="row2" id="messages">
    <div class="card"><h2>💌 Send her a message</h2><p class="note">It pops up in her app the next time she opens it. Write in English, Arabic, or both.</p>
     <textarea id="mtext" maxlength="500" placeholder="Mama, I'm so proud of you!"></textarea>
     <p><button class="btn" id="send">Send to Mom</button> <span class="note" id="sendMsg"></span></p></div>
@@ -81,6 +118,9 @@ textarea{width:100%;font:inherit;font-size:17px;border-radius:14px;border:1px so
   </div>
  </section>
 </div></main>
+<script src="data/more.js"></script>
+<script src="data/worlds.js"></script>
+<script src="data/report.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -88,34 +128,52 @@ const API=/netlify\.app$/.test(location.hostname)||/^(localhost|127\.0\.0\.1)$/.
 let code="";try{code=localStorage.getItem("st-parent-code")||"";}catch(e){}
 const clean=v=>v.toUpperCase().replace(/[^A-Z0-9]/g,"");
 const dkey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-function streak(days){const act=k=>{const x=days[k];return x&&(x.sec>=60||x.l>0);};let n=0;const d=new Date();if(!act(dkey(d)))d.setDate(d.getDate()-1);while(act(dkey(d))){n++;d.setDate(d.getDate()-1);}return n;}
+function streak(days,date){const act=k=>{const x=days[k];return x&&(x.sec>=60||x.l>0);};let n=0;const d=new Date(date);if(!act(dkey(d)))d.setDate(d.getDate()-1);while(act(dkey(d))){n++;d.setDate(d.getDate()-1);}return n;}
 function ago(t){const m=Math.round((Date.now()-t)/60000);if(m<2)return"just now";if(m<60)return m+" minutes ago";const h=Math.round(m/60);if(h<36)return h+" hours ago";return Math.round(h/24)+" days ago";}
+let token=0;
 async function load(){
+  const request=++token;
+  $("#dash").classList.add("hide");
   if(clean(code).length!==8){$("#status").textContent="The family code has 8 letters and numbers.";return;}
   $("#status").textContent="Loading…";
   try{
     const r=await fetch(API+"/api/sync?code="+clean(code));
+    if(request!==token)return;
     if(r.status===404){$("#status").textContent="No progress saved for this code yet. Ask Mom to open the app once while online.";$("#dash").classList.add("hide");return;}
-    const d=await r.json();const S=d.state||{};const days=S.days||{};
-    try{localStorage.setItem("st-parent-code",clean(code));}catch(e){}
-    $("#dash").classList.remove("hide");$("#refresh").classList.remove("hide");
-    $("#status").textContent="Last update from her phone: "+ago(d.at)+".";
-    const t=days[dkey(new Date())]||{sec:0};
-    $("#streak").textContent=streak(days);
+    if(!r.ok)throw Error();
+    const d=await r.json();if(request!==token)return;
+    display(d,false);
+    loadMsgs(request);
+  }catch(e){
+    if(request!==token)return;
+    $("#status").textContent="Could not reach the progress service. Try the Netlify dashboard or open a saved report.";
+    if(API){const a=document.createElement("a");a.href=API+"/parent.html";a.textContent=" Open Netlify";$("#status").append(a);}
+  }
+}
+function display(d,offline){
+    if(!d.state||!d.at)throw Error();
+    const S=d.state, days=S.days||{};
+    const date=offline?new Date(d.at):new Date();
+    $("#messages").classList.toggle("hide",offline);
+    if(!offline){try{localStorage.setItem("st-parent-code",clean(code));}catch(e){}}
+    $("#dash").classList.remove("hide");$("#refresh").classList.toggle("hide",offline);
+    $("#status").textContent=offline?"Saved report · "+date.toLocaleString():"Last update from her phone: "+ago(d.at)+".";
+    const t=days[dkey(date)]||{sec:0};
+    $("#streak").textContent=streak(days,date);
     $("#todayMin").textContent=Math.floor((t.sec||0)/60);
     $("#goalLab").textContent="⏱ minutes today (goal "+(S.goal||20)+")";
     $("#levels").textContent=Object.keys(S.stars||{}).length;
     $("#words").textContent=Object.keys(S.words||{}).length+Object.keys(S.rwords||{}).length;
-    const ds=[];for(let i=13;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);ds.push(x);}
-    const mins=ds.map(x=>Math.round(((days[dkey(x)]||{}).sec||0)/60));const max=Math.max(S.goal||20,...mins);
+    const ds=[];for(let i=13;i>=0;i--){const x=new Date(date);x.setDate(x.getDate()-i);ds.push(x);}
+    const mins=ds.map(x=>Math.floor(((days[dkey(x)]||{}).sec||0)/60));const max=Math.max(S.goal||20,...mins);
     $("#strip").innerHTML=mins.map((m,i)=>`<div class="bar ${i===13?"today":""}" style="height:${Math.max(3,m/max*100)}%"><span>${m||""}</span></div>`).join("");
     $("#days").innerHTML=ds.map(x=>`<div>${"SMTWTFS"[x.getDay()]}</div>`).join("");
-    const wk=mins.slice(7).reduce((a,b)=>a+b,0),act=mins.slice(7).filter(m=>m>0).length;
-    $("#week").textContent=`This week: ${wk} minutes on ${act} of 7 days.`;
-    const stars=Object.values(S.stars||{}).reduce((a,b)=>a+b,0),lv=Object.keys(S.stars||{}).length;
+    const weekDays=ds.slice(7).map(d=>days[dkey(d)]||{});const wk=Math.round(weekDays.reduce((a,b)=>a+(b.sec||0),0)/60),act=weekDays.filter(d=>d.sec>=60||d.l>0).length;
+    $("#week").textContent=`Last 7 days · ${wk} minutes on ${act} of 7 days.`;
+    const stars=Object.values(S.stars||{}).reduce((a,b)=>a+Number(b),0),lv=Object.keys(S.stars||{}).length;
     const reels=Object.keys(S.seen||{}).length,stick=Object.keys(S.stickers||{}).length;
     $("#journey").innerHTML=`<div class="lab">Levels</div><div class="prog"><i style="width:${lv/60*100}%"></i></div>
-      <p>⭐ ${stars} stars · 🍬 ${S.candies||0} candies</p><p>🎞️ ${reels} reels and videos watched</p><p>🎁 ${stick} of 36 stickers collected</p>
+      <p>⭐ ${stars} stars · 🍬 ${Number(S.candies)||0} candies</p><p>🎞️ ${reels} reels and videos watched</p><p>🎁 ${stick} of 36 stickers collected</p>
       <p>🍬 ${Object.keys(S.bonus||{}).length} bonus games won</p>
       <p>🧩 Sentence Kitchen: ${Object.keys(S.ck||{}).length} of 5 rounds</p>`;
     const hard=Object.values(S.srs||{}).filter(e=>e.m>0).sort((a,b)=>b.m-a.m).slice(0,8);
@@ -123,12 +181,21 @@ async function load(){
     if(!hard.length){hb.innerHTML='<p class="note">No tricky words yet. Words she gets wrong will show here.</p>';}
     hard.forEach(e=>{const en=e.x.w?e.x.w[0]:e.x.s.en, ar=e.x.w?e.x.w[1]:e.x.s.ar;const row=document.createElement("div");row.className="hw";
       const l=document.createElement("b");l.textContent=en;const a=document.createElement("div");a.dir="rtl";a.className="hwa";a.textContent=ar;const m=document.createElement("span");m.className="hwm";m.textContent="missed "+e.m+(e.m>1?" times":" time");row.append(m,l,a);hb.appendChild(row);});
-    loadMsgs();
-  }catch(e){$("#status").textContent="Couldn't load. Check your internet and try again.";}
+    reportDetails(S,date);
 }
-async function loadMsgs(){try{const r=await fetch(API+"/api/msg?code="+clean(code));const d=await r.json();const ms=(d.messages||[]).slice().reverse();
-  const box=$("#mlist");if(!ms.length){box.innerHTML='<p class="note">No messages yet.</p>';return;}
-  box.innerHTML="";ms.forEach(m=>{const row=document.createElement("div");row.className="msg";const p=document.createElement("p");p.dir="auto";p.textContent=m.text;const right=document.createElement("div");right.innerHTML=`<small>${new Date(m.at).toLocaleDateString()}</small><br>`;const del=document.createElement("button");del.textContent="Delete";del.onclick=async()=>{await fetch(`/api/msg?code=${clean(code)}&id=${encodeURIComponent(m.id)}`,{method:"DELETE"});loadMsgs();};right.appendChild(del);row.append(p,right);box.appendChild(row);});}catch(e){}}
+$("#file").onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  const seq=++token;
+  $("#dash").classList.add("hide");
+  try{
+    const d=JSON.parse(await file.text());
+    if(seq===token)display(d,true);
+  }catch{if(seq===token){$("#dash").classList.add("hide");$("#status").textContent="Choose a Sweet Talk progress report.";}}
+  e.target.value="";
+};
+async function loadMsgs(seq=token){try{const r=await fetch(API+"/api/msg?code="+clean(code));const d=await r.json();const ms=(d.messages||[]).slice().reverse();
+  if(seq!==token)return;const box=$("#mlist");if(!ms.length){box.innerHTML='<p class="note">No messages yet.</p>';return;}
+  box.innerHTML="";ms.forEach(m=>{const row=document.createElement("div");row.className="msg";const p=document.createElement("p");p.dir="auto";p.textContent=m.text;const right=document.createElement("div");right.innerHTML=`<small>${new Date(m.at).toLocaleDateString()}</small><br>`;const del=document.createElement("button");del.textContent="Delete";del.onclick=async()=>{await fetch(API+`/api/msg?code=${clean(code)}&id=${encodeURIComponent(m.id)}`,{method:"DELETE"});loadMsgs();};right.appendChild(del);row.append(p,right);box.appendChild(row);});}catch(e){}}
 $("#cf").onsubmit=e=>{e.preventDefault();code=$("#code").value;load();};
 $("#refresh").onclick=load;
 $("#send").onclick=async()=>{const text=$("#mtext").value.trim();if(!text)return;$("#sendMsg").textContent="Sending…";

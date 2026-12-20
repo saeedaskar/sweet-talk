@@ -1,0 +1,16 @@
+﻿.practicePanel,.filmList{display:flex;gap:7px;margin-top:10px}
+.practicePanel button,#dailyWords,.filmList button{flex:1;font:inherit;font-size:16px;font-weight:800;color:white;background:#ffffff23;border:0;border-radius:15px;padding:10px 5px;cursor:pointer;line-height:1.2}
+#dailyWords{width:100%;background:#ffe28b;color:#43204a;margin-top:8px}
+.practicePanel small,#dailyWords small,.filmList small{display:block;font-size:14px;color:inherit}
+.filmBox{display:flex;flex-direction:column;max-width:520px;height:100%;margin:auto;padding:48px 8px 9px;background:#180e29;color:white}
+.filmList button{font-size:14px}
+.filmList button[aria-pressed=true],#filmQuiz{background:#ffda78;color:#36134f}
+.filmStage{min-height:0;position:relative;flex:1;margin-top:8px}
+.filmStage video{width:100%;height:100%;object-fit:contain;border-radius:16px;background:#100b1a}
+.translation{position:absolute;top:6%;left:4%;width:92%;background:#1b0c2de6;color:#fff;text-align:center;padding:6px;border-radius:12px;font-size:20px;pointer-events:none}
+.translation:empty{display:none}
+.filmList.tools button{font-size:15px;flex:auto;min-height:44px}
+@media(max-height:570px){.filmList{margin-top:2px}.filmList button{padding:4px}.filmList small{display:none}}
+
+.placeTrail{font-size:26px;text-align:center;background:#fff2cb;color:#4a2372;padding:12px;border-radius:18px;margin:12px auto 0}
+.practicePanel #placeGame{background:#603f96}
