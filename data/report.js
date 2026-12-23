@@ -9,8 +9,8 @@ function reportDetails(state,asOf=new Date()){
   const words=[...wordSet].sort();
   const due=Object.values(entries).filter(e=>e.d<=now);
   const gameLabels={detective:"English Detective",basket:"Supermarket Challenge",drive:"Driving Adventure",call:"Phone Call",finishLine:"Finish My Sentence",recipe:"Cooking Challenge",chat:"WhatsApp Practice",fix:"Spot the Mistake",rescue:"Memory Rescue",passport:"Travel Adventure"};
-  const labels={...gameLabels,place:"To or at?",pick:"Vocabulary",listen:"Listening",gap:"Missing words",build:"Sentence order",reply:"Conversation choices",quiz:"Reel quizzes",speak:"Speech attempts",delayed:"Later-day recall"};
-  const modes={puzzle:"Puzzle",places:"Location puzzle",level:"Level",dialogue:"Conversation",film:"Film",speak:"Speaking",smart:"Review",kitchen:"Sentence Kitchen",practice:"Word practice"};
+  const labels={...gameLabels,place:"To or at?",pick:"Vocabulary",listen:"Listening",gap:"Missing words",build:"Sentence order",reply:"Conversation choices",quiz:"Reel quizzes",speak:"Speech attempts",phone:"Phone calls: details heard",delayed:"Later-day recall"};
+  const modes={phone:"Phone call",phonekit:"Phone rescue phrases",puzzle:"Puzzle",places:"Location puzzle",level:"Level",dialogue:"Conversation",film:"Film",speak:"Speaking",smart:"Review",kitchen:"Sentence Kitchen",practice:"Word practice"};
   function add(parent,tag,text,cls){
     const node=document.createElement(tag);
     if(cls)node.className=cls;
@@ -36,6 +36,16 @@ function reportDetails(state,asOf=new Date()){
   const stamps=Object.keys(log.stamps||{});
   line(games,"Travel stamps",stamps.length+" / 13");
   if(stamps.length)add(games,"p",stamps.join(" · "));
+
+  const phone=state.phone||{},phoneGame=el("phoneReport");phoneGame.replaceChildren();
+  const called=PHONE_CALLS.filter(c=>phone.calls?.[c.id]);
+  bar(phoneGame,"Practice calls finished",called.length,PHONE_CALLS.length);
+  called.forEach(c=>line(phoneGame,c.title,"⭐".repeat(Math.min(3,Number(phone.calls[c.id])||0))));
+  bar(phoneGame,"Real-life calls",PHONE_REAL.filter(r=>phone.real?.[r[0]]).length,PHONE_REAL.length);
+  PHONE_REAL.filter(r=>phone.real?.[r[0]]).forEach(r=>line(phoneGame,r[2],String(phone.real[r[0]])));
+  const feelings=(phone.feel||[]).map(f=>["😟","😐","🙂","😄"][f?.[1]-1]).filter(Boolean);
+  line(phoneGame,"How calls feel",feelings.length?(feelings.length>9?feelings[0]+" … ":"")+feelings.slice(-8).join(" "):"—");
+  line(phoneGame,"Asked the caller for help",Number(phone.rescues)||0);
 
   const lv=el("levelList");lv.replaceChildren();
   let n=0;
@@ -101,7 +111,7 @@ function reportDetails(state,asOf=new Date()){
     line(summary,"Average words matched",mic?Math.round(matched/mic)+"%":"—");
     line(summary,"Self-reported speaking turns",manual);
     line(summary,"Review days",stats.filter(d=>d.review).length);
-    line(summary,"Conversations tried (all time)",Object.keys(log.roles||{}).length+" of 4");
+    line(summary,"Conversations tried (all time)",Object.keys(log.roles||{}).length+" of 7");
     for(const [date,type,target,arabic] of log.miss||[]){
       if(!dates.includes(date))continue;
       const row=add(recent,"div","","historyRow");

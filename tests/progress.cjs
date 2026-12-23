@@ -13,7 +13,7 @@ function load(file,state,mic=false){
 }
 (async()=>{
  const w=load('index.html',{welcomed:true}),e=x=>w.eval(x),$=x=>w.document.querySelector(x);
- assert.equal(e('LEVELS.length'),80);
+ assert.equal(e('LEVELS.length'),88);
  e('LEVELS.slice(0,20).forEach(l=>{S.stars[l.id]=2;(l.words||[]).forEach(w=>S.words[w[0]]=1);srsAddWords(l.words||[])});render()');
  const old=JSON.parse(e('JSON.stringify(S)'));
  console.log("old",Object.keys(old.words).length);
@@ -45,7 +45,7 @@ function load(file,state,mic=false){
  const p=load('parent.html',state),q=s=>p.document.querySelector(s);
  q('#code').value='TEST-ABCD';q('#cf').onsubmit({preventDefault(){}});
  await new Promise(r=>setTimeout(r,20));console.log(q('#status').textContent,q('#levels').textContent,q('#wordSummary').textContent,q('#skills').textContent);
- assert.equal(q('#levels').textContent,'20');assert.equal(p.document.querySelectorAll('#levelList details').length,20);
+ assert.equal(q('#levels').textContent,'20');assert.equal(p.document.querySelectorAll('#levelList details').length,21);
  q('[data-period="28"]').click();assert.equal(q('[data-period="28"]').getAttribute('aria-pressed'),'true');
  if(state.practice)assert(q('#skills').textContent.includes('Conversation'));
  p.close();
@@ -126,18 +126,18 @@ function load(file,state,mic=false){
      click('#nextBtn');
    }
  }
- assert.equal(read('new Set(LEVELS.map(l=>l.id)).size'),80);
+ assert.equal(read('new Set(LEVELS.map(l=>l.id)).size'),88);
  assert.equal(read('toks("her fiancé.")[1]'),"fiancé");
  assert.equal(read('norm("fiancé")[0]'),"fiance");
- const oldWords=new Set(read("LEVELS.slice(0,60).flatMap(l=>(l.words||[]).map(w=>w[0]))"));
- const additions=read("LEVELS.slice(60).flatMap(l=>l.words.map(w=>w[0]))");
+ const oldWords=new Set(read("LEVELS.slice(0,68).flatMap(l=>(l.words||[]).map(w=>w[0]))"));
+ const additions=read("LEVELS.slice(68).flatMap(l=>l.words.map(w=>w[0]))");
  assert.equal(new Set(additions).size,80);
  assert.deepEqual([...additions].filter(w=>oldWords.has(w)),[]);
- assert.equal(read('LEVELS[59].id'),'market-4');
- assert.equal(read("unlocked(60)"),false);
- read("LEVELS.slice(0,60).forEach(l=>S.stars[l.id]=2);render()");
- assert.equal(read('currentIdx()'),60);
- for(let i=60;i<80;i++){
+ assert.equal(read('LEVELS[67].id'),'market-4');
+ assert.equal(read("unlocked(68)"),false);
+ read("LEVELS.slice(0,68).forEach(l=>S.stars[l.id]=2);render()");
+ assert.equal(read('currentIdx()'),68);
+ for(let i=68;i<88;i++){
    assert(read("unlocked("+i+")"));
    const level=read("LEVELS["+i+"]");
    assert.equal(level.words.length,4);assert.equal(level.sentences.length,3);
@@ -177,8 +177,8 @@ function load(file,state,mic=false){
  dashboard.document.querySelector('#code').value='TEST-ABCD';
  dashboard.document.querySelector('#cf').onsubmit({preventDefault(){}});
  await new Promise(r=>setTimeout(r,20));
- assert.equal(dashboard.document.querySelector('#levels').textContent,'80');
- assert.equal(dashboard.document.querySelector('#totalLevels').textContent,'80');
+ assert.equal(dashboard.document.querySelector('#levels').textContent,'88');
+ assert.equal(dashboard.document.querySelector('#totalLevels').textContent,'88');
  assert(dashboard.document.querySelector('#gameReport').textContent.includes('10 / 10'));
  assert(/Travel stamps3 \/ 13/.test(dashboard.document.querySelector('#gameReport').textContent));
  assert(/English Detective⭐⭐⭐ · level 1 \/ 10/.test(dashboard.document.querySelector('#gameReport').textContent));

@@ -396,6 +396,7 @@ body.reelmode .top{display:none}
 </style>
 <link rel="stylesheet" href="practice.css">
 <link rel="stylesheet" href="puzzles.css">
+<link rel="stylesheet" href="phone.css">
 <link rel="stylesheet" href="comfort.css">
 </head>
 <body>
@@ -433,11 +434,16 @@ body.reelmode .top{display:none}
 <script src="data/more.js"></script>
 <script src="data/worlds.js"></script>
 <script src="data/journeys.js"></script>
+<script src="data/salon.js"></script>
 <script src="data/movies2.js"></script>
 <script src="data/connect.js"></script>
 <script src="data/practice.js"></script>
 <script src="data/comfort.js"></script>
 <script src="audio/dialogue.js"></script>
+<script src="audio/phone.js"></script>
+<script src="data/phone-calls.js"></script>
+<script src="data/phone.js"></script>
+<script src="data/safety.js"></script>
 <script src="data/puzzles/detective.js"></script>
 <script src="data/puzzles/basket.js"></script>
 <script src="data/puzzles/drive.js"></script>
@@ -518,7 +524,7 @@ const DAILY_GOAL=60; // minutes; fixed, no longer a setting
 function defaults(){return {stars:{},words:{},candies:0,days:{},goal:DAILY_GOAL,slow:false,watched:{},sung:{},done:0,welcomed:false,since:dkey(),likes:{},saved:{},seen:{},rwords:{},arTaps:0,reelHint:false,bonus:{},stickers:{},boxes:{},badges:{},family:"",msgs:[],msgSeen:"",srs:{},ck:{}};}
 function dkey(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 let MEM = null;
-function load(){try{const r=localStorage.getItem(KEY);if(r)return Object.assign(defaults(),JSON.parse(r),{goal:DAILY_GOAL});}catch(e){} return MEM?MEM:defaults();}
+function load(){let r=null;try{r=localStorage.getItem(KEY);if(r)return Object.assign(defaults(),JSON.parse(r),{goal:DAILY_GOAL});}catch(e){if(r)try{localStorage.setItem(KEY+"_unreadable",r);}catch(e2){}} return MEM?MEM:defaults();}
 function save(){MEM=S;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}syncSoon();}
 /* ☁️ Cloud save + messages from her son (only on the real website) */
 const API=/netlify\.app$/.test(location.hostname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?"":"https://sweet-talk-inas.netlify.app";
@@ -549,7 +555,7 @@ function isDecember(){const d=new Date();return d.getMonth()===11||(d.getMonth()
 const LEVELS=[];
 WORLDS.forEach((w,wi)=>w.levels.forEach((lv,li)=>LEVELS.push(Object.assign(lv,{w,wi,li,id:w.id+"-"+(li+1),n:LEVELS.length+1}))));
 const ALLWORDS={};LEVELS.forEach(l=>(l.words||[]).forEach(w=>{if(!ALLWORDS[w[0]])ALLWORDS[w[0]]={w,l};}));
-function unlocked(i){if(i===0)return true;const lv=LEVELS[i];if(isDecember()&&lv.w.id==="xmas"&&lv.li===0)return true;return (S.stars[LEVELS[i-1].id]||0)>0||(S.stars[lv.id]||0)>0;}
+function unlocked(i){if(i===0)return true;const lv=LEVELS[i];if(isDecember()&&lv.w.id==="xmas"&&lv.li===0)return true;if(lv.w.open&&lv.li===0)return true;return (S.stars[LEVELS[i-1].id]||0)>0||(S.stars[lv.id]||0)>0;}
 function currentIdx(){for(let i=0;i<LEVELS.length;i++){if(unlocked(i)&&!S.stars[LEVELS[i].id])return i;}return LEVELS.length-1;}
 
 /* =========================================================
@@ -714,7 +720,7 @@ function homeHTML(){
   if(nowM>=10||dx===0){cards+=`<div class="mini xmas"><h4>🎄 Christmas countdown</h4><div class="big">${dx===0?"Merry Christmas, "+NAME+"! 🎅":dx+" days until Christmas!"}</div>${arDiv(dx===0?"عيد ميلاد مجيد يا "+NAME_AR+"!":"باقي "+dx+" يوم على عيد الميلاد")}</div>`;}
   let h=`<section class="hello"><div style="flex:1"><div class="hi">${g[0]}, ${NAME}! 💜</div>${arDiv(g[1]+" يا "+NAME_AR)}<div style="font-size:14px;opacity:.85;margin-top:4px">${pct>=1?"🎉 Daily goal done! أحسنتِ":"Today’s goal: 1 hour · هدف اليوم: ساعة وحدة"}</div></div>
    <div class="ring"><svg width="84" height="84"><circle cx="42" cy="42" r="36" stroke="rgba(255,255,255,.18)" stroke-width="9" fill="none"/><circle cx="42" cy="42" r="36" stroke="${pct>=1?"#3ee0b0":"#ffc83d"}" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}"/></svg><div class="rt">${min}<small>of ${goal} min</small></div></div></section>
-   <div class="nudge">${encouragement()}</div>`+todayCard()+gymHTML()+
+   <div class="nudge">${encouragement()}</div>`+undoBar()+todayCard()+gymHTML()+
    `<div class="scroller">${cards}</div>`+journeyMap();
   h+=`<div style="text-align:center;padding:30px 20px 10px;opacity:.8;font-size:15px">More trips coming soon… ✈️<br>Made with 💜 for ${NAME}</div>`;
   return h;
@@ -742,7 +748,7 @@ function worldHTML(w){
    <div class="path" style="height:${H}px;overflow:hidden">${decos}${snow}<svg viewBox="0 0 300 ${H}" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 14" vector-effect="non-scaling-stroke"/></svg>${nodes}</div></section>`;
 }
 function bindHome(){
-  $("#puzzles").onclick=puzzleMenu;
+  $("#puzzles").onclick=puzzleMenu;bindUndo();$("#phoneTrain").onclick=()=>{sfx.tap();phoneHub();};
   $("#talkNow").onclick=chooseRole;
   $("#placeGame").onclick=placePuzzle;
   if($("#dailyWords"))$("#dailyWords").onclick=startSmart;
@@ -828,12 +834,10 @@ function meHTML(){const lvDone=Object.keys(S.stars).length;
   <div style="text-align:center;margin:20px 0"><button class="btn ghost sm" id="resetBtn">${bi("Start over","البدء من جديد")}</button><p style="opacity:.7;font-size:14px">Made with 💜 by your son</p></div></div>`;}
 function bindMe(){
   $("#exportProgress").onclick=exportProgress;
-  const rb=$("#restoreBtn");if(rb)rb.onclick=()=>modal(`<div class="mbig">🔄</div><h2>${bi("Restore my progress","استرجعي تقدمي")}</h2><p>Type the family code from your old phone.</p>${arDiv("اكتبي رمز العائلة من هاتفكِ القديم.")}<input id="rcode" maxlength="9" autocomplete="off" style="font:inherit;font-size:26px;text-align:center;letter-spacing:3px;width:100%;padding:10px;border-radius:14px;border:2px solid #d6c3f5;margin-top:10px;text-transform:uppercase" placeholder="ABCD-1234"><div class="btns"><button class="btn mint big" id="rgo">${bi("Restore","استرجاع")}</button><button class="btn white" id="rno">${bi("Cancel","إلغاء")}</button></div><p id="rmsg"></p>`,()=>{
-    $("#rno").onclick=closeModal;$("#rgo").onclick=()=>{const c=$("#rcode").value.toUpperCase().replace(/[^A-Z0-9]/g,"");if(c.length!==8){$("#rmsg").textContent="The code has 8 letters and numbers · الرمز ٨ أحرف وأرقام";return;}
-      $("#rmsg").textContent="…";fetch(API+"/api/sync?code="+c).then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.state){$("#rmsg").textContent="Code not found · لم يتم العثور على الرمز";return;}S=Object.assign(defaults(),d.state,{goal:DAILY_GOAL});S.family=c;save();closeModal();toast("✅ Progress restored! · تم الاسترجاع");go("home");}).catch(()=>{$("#rmsg").textContent="No internet · لا يوجد إنترنت";});};});
+  const rb=$("#restoreBtn");if(rb)rb.onclick=()=>restoreModal();
   document.querySelectorAll("#spdSeg button").forEach(b=>b.onclick=()=>{S.slow=b.dataset.s==="1";save();render();});
   $("#copyBtn").onclick=()=>{const t=shareText();const ok=()=>toast("Copied! ✅");try{navigator.clipboard.writeText(t).then(ok).catch(()=>{const ta=$("#shareTxt");ta.select();try{document.execCommand("copy");ok();}catch(e){}});}catch(e){const ta=$("#shareTxt");ta.select();try{document.execCommand("copy");ok();}catch(e2){}}};
-  $("#resetBtn").onclick=()=>modal(`<div class="mbig">🤔</div><h2>Start over?</h2><p>All stars, candies and words will be deleted.</p>${arDiv("سيتم حذف كل النجوم والحلوى والكلمات.")}<div class="btns"><button class="btn pink big" id="rYes">${bi("Yes, start over","نعم، ابدئي من جديد")}</button><button class="btn white" id="rNo">${bi("No, keep my progress","لا، احتفظي بتقدمي")}</button></div>`,()=>{$("#rYes").onclick=()=>{S=defaults();S.welcomed=true;save();closeModal();go("home");};$("#rNo").onclick=closeModal;});
+  $("#resetBtn").onclick=()=>modal(`<div class="mbig">🤔</div><h2>Start over?</h2><p>Your stars, candies and words go back to zero. You can undo it on the home screen.</p>${arDiv("النجوم والحلوى والكلمات ترجع صفر. تگدرين تتراجعين من الصفحة الرئيسية.")}<div class="btns"><button class="btn pink big" id="rYes">${bi("Yes, start over","نعم، ابدئي من جديد")}</button><button class="btn white" id="rNo">${bi("No, keep my progress","لا، احتفظي بتقدمي")}</button></div>`,()=>{$("#rYes").onclick=()=>{closeModal();if(startOver())go("home");};$("#rNo").onclick=closeModal;});
 }
 
 /* ---- modal ---- */
@@ -901,7 +905,7 @@ function startKitchen(i){const r=window.CONNECT_ROUNDS[i];const ss=shuffle(r.s);
   ss.slice(0,5).forEach(s=>steps.push({type:"gap",s,k:k++}));ss.slice(5).forEach(s=>steps.push({type:"build",s,k:k++}));
   L={idx:-1,lv:{title:r.e+" "+r.t,ar:r.ar,tip:r.tip,words:[],sentences:[],w:{emoji:r.e}},steps,i:0,mistakes:0,correct:0,lastTs:Date.now(),review:true,kind:"kitchen",round:r.id};openLesson();}
 function gymHTML(){const R=window.CONNECT_ROUNDS||[];const nextR=R.findIndex(r=>!(S.ck||{})[r.id]);
-  return `<section class="gym"><button id="puzzles"><span>🧩</span>${bi("Puzzle room","غرفة الألغاز")}<strong>${Object.keys(S.practice?.games||{}).length} / ${puzzleBook.length} ›</strong></button><details class="extras"><summary>Practice <span dir="rtl">تمارين إضافية</span></summary><div class="gtiles">
+  return `<section class="gym"><button id="puzzles"><span>🧩</span>${bi("Puzzle room","غرفة الألغاز")}<strong>${Object.keys(S.practice?.games||{}).length} / ${puzzleBook.length} ›</strong></button><button id="phoneTrain"><span>📞</span>${bi("Phone training","تدريب المكالمات")}<strong>${PHONE_CALLS.filter(c=>phoneDone(c.id)).length} / ${PHONE_CALLS.length} ›</strong></button><details class="extras"><summary>Practice <span dir="rtl">تمارين إضافية</span></summary><div class="gtiles">
    <button class="gtile t1" id="gSpeak"><b>🗣️</b>Speak<small>تكلّمي</small></button>
    <button class="gtile t2" id="gKitchen"><b>🧩</b>Sentences<small>${nextR<0?"كل الجولات ⭐":"الجولة "+(nextR+1)+" من "+R.length}</small></button>
    <button class="gtile t3" id="gWords"><b>📖</b>My words<small>كلماتي · ${learnedList().length}</small></button></div>${practicePanel()}</details></section>`;}
@@ -999,9 +1003,10 @@ const R={
 function finish(){
   stopPrompt();finishSession();
   if(L.review){S.candies+=5;const t=today();t.l++;let extra=L.kind==="puzzle"?puzzleResult():"";
+    if(L.kind==="phonekit")phoneLog().kit[L.kit]=1;
     if(L.kind==="kitchen"){const st=L.mistakes===0?3:L.mistakes<=2?2:1;S.ck=S.ck||{};S.ck[L.round]=Math.max(S.ck[L.round]||0,st);extra=`<div class="endstars">${[1,2,3].map(i=>`<span class="${i<=st?"":"off"}">⭐</span>`).join("")}</div>`;}
     save();celebrate(L.mistakes===0?3:L.recovered?2:1);
-    const ttl={puzzle:["Puzzle complete!","أكملتي اللغز!"],film:["You played the scene!","عاشت إيدچ!"],dialogue:["Conversation complete!","كملتي المحادثة!"],places:["You found your way!","عرفتي الطريق!"],speak:["You spoke English! 🗣️","تكلّمتِ الإنجليزية!"],kitchen:["Round complete! 🧩","اكتملت الجولة!"],smart:["Review done! 🧠","انتهت المراجعة!"]}[L.kind]||["Practice done!","أحسنتِ!"];
+    const ttl={puzzle:["Puzzle complete!","أكملتي اللغز!"],film:["You played the scene!","عاشت إيدچ!"],dialogue:["Conversation complete!","كملتي المحادثة!"],places:["You found your way!","عرفتي الطريق!"],phonekit:["You're ready for a call! 📞","صرتي جاهزة للمكالمة!"],speak:["You spoke English! 🗣️","تكلّمتِ الإنجليزية!"],kitchen:["Round complete! 🧩","اكتملت الجولة!"],smart:["Review done! 🧠","انتهت المراجعة!"]}[L.kind]||["Practice done!","أحسنتِ!"];
     $("#lesson").innerHTML=`<div class="lbody" style="justify-content:center;text-align:center"><div style="font-size:90px">${L.lv.w.emoji||"🍭"}</div>${extra}<div class="prompt">${ttl[0]}</div>${arDiv(ttl[1],"arbig")}<div class="rewardNote">${rewardDetail()}</div><p style="font-size:22px">🍬 +${L.correct+5} candies</p></div><div class="lfoot">${L.kind==="puzzle"?puzzleNextButtons():""}${nextBtn("Back to my journey 🗺️","mint")}</div>`;if($("#morePuzzles"))$("#morePuzzles").onclick=()=>{closeLesson();puzzleMenu();};if($("#nextPuzzle")){const {id,n}=L.pz;$("#nextPuzzle").onclick=()=>{closeLesson();playPuzzle(id,n+1);};}$("#nextBtn").onclick=closeLesson;return;}
   const lv=L.lv;const stars=L.mistakes===0?3:L.mistakes<=2?2:1;const prev=S.stars[lv.id]||0;
   let bonus=5;if(stars===3&&prev<3)bonus+=5;S.stars[lv.id]=Math.max(prev,stars);S.candies+=bonus;
@@ -1421,7 +1426,7 @@ function welcome(){
   modal(`<div class="mbig">💜</div><h2>${arDiv("أهلاً يا "+NAME_AR+"!")}</h2><h2>Welcome to Sweet Talk!</h2>
    <p>This app was made just for you, by your son.</p>${arDiv("هذا التطبيق صُمّم خصيصاً لكِ، من ابنكِ.")}
    <div class="howto"><div>🗺️ Travel the map — every circle is a short game.</div><div>💡 Tap <b>Arabic</b> any time you need help.</div><div>🔊 Tap the speaker to hear the words. 🐢 = slow.</div><div>🎬 When the app says it's movie time — enjoy a movie!</div></div>
-   <div class="btns"><button class="btn mint big" id="wGo">Let's go! · يلا نبدأ</button></div>`,()=>{$("#wGo").onclick=()=>{ac();S.welcomed=true;save();closeModal();say("Welcome, Inas!");};});}
+   <div class="btns"><button class="btn mint big" id="wGo">Let's go! · يلا نبدأ</button><button class="btn white" id="wBack">${bi("I used Sweet Talk before","استخدمت التطبيق قبل")}</button></div>`,()=>{$("#wBack").onclick=()=>restoreModal(welcome);$("#wGo").onclick=()=>{ac();S.welcomed=true;save();closeModal();say("Welcome, Inas!");};});}
 if(!S.family){S.family=newCode();save();}
 render();
 if(!S.welcomed)welcome();

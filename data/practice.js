@@ -15,7 +15,23 @@ const scenes = [
   ["📞","An appointment","حجز موعد",[
     ["How can I help?","شلون أساعدچ؟","I'd like to make an appointment.","أريد أحجز موعد.","I'd like the check, please."],
     ["Is Monday okay?","الاثنين يناسبچ؟","Can we do Tuesday instead?","يصير الثلاثاء بداله؟","The blue one, please."],
-    ["Tuesday at ten?","الثلاثاء بالعشرة؟","That works for me.","يناسبني.","A size smaller, please."]]]
+    ["Tuesday at ten?","الثلاثاء بالعشرة؟","That works for me.","يناسبني.","A size smaller, please."]]],
+  ["💇‍♀️","At the salon","بالصالون",[
+    ["Hi, welcome in! Do you have an appointment?","أهلاً وسهلاً! عندچ موعد؟","Yes, at two o'clock, with Maria.","إي، الساعة ثنتين، ويا ماريا.","Yes, it's too short."],
+    ["What are we doing today?","شنو نسوّي اليوم؟","Just a trim, please.","بس قص الأطراف، رجاءً.","I'm from Iraq."],
+    ["How much would you like to take off?","شگد تريدين نقص؟","About one inch, please.","تقريباً إنچ واحد، رجاءً.","About one hour, please."],
+    ["Is the water okay?","الماي زين؟","It's a little too hot.","حار شوية زيادة.","It's a little too long."],
+    ["All done! What do you think?","خلّصنا! شنو رأيچ؟","I love it! Thank you.","يخبّل! شكراً.","I live here, thank you."]]],
+  ["🎨","A new hair color","لون شعر جديد",[
+    ["Have you colored your hair before?","صابغة شعرچ قبل؟","Yes, at home, two months ago.","إي، بالبيت، قبل شهرين.","Yes, in two months."],
+    ["Do you have any allergies?","عندچ أي حساسية؟","I'm not sure. Can we do a small test?","مو متأكدة. ممكن نسوي تجربة صغيرة؟","I'm free at three."],
+    ["What color would you like?","يا لون تريدين؟","Dark brown, to cover the gray.","بنّي غامگ، حتى يغطّي الشيب.","The red car, please."],
+    ["It will take about two hours. Is that okay?","ياخذ تقريباً ساعتين. زين؟","That's fine. How much will it cost?","زين. بيش راح يصير؟","That's two dollars."]]],
+  ["✂️","Please fix it","عدّليه رجاءً",[
+    ["How do you like it?","شلون شفتيه؟","It's nice, but this side is longer.","حلو، بس هالجهة أطول.","It's nice, but I like tea."],
+    ["Oh, I'm sorry! Right here?","أوه، آسفة! هنا؟","Yes, right here. Can you fix it?","إي، هنا. ممكن تعدّلينه؟","Yes, I live near here."],
+    ["Of course. Is this better?","أكيد. هيچ أحسن؟","Much better, thank you.","أحسن بهواي، شكراً.","He is better than me."],
+    ["The total is sixty dollars. Would you like to add a tip?","المجموع ستين دولار. تحبين تضيفين بقشيش؟","Yes, please add ten dollars.","إي، ضيفي عشر دولارات رجاءً.","Yes, the ends are dry."]]]
 ];
 
 function practiceLog(){
@@ -122,7 +138,7 @@ function renderReply(st,b){
 function exportProgress(){
   // Exclude account credentials, private messages, and unrelated app preferences.
   const state={};
-  for(const key of ["goal","stars","words","rwords","srs","practice","days","candies","seen","ck","stickers","bonus"])state[key]=S[key];
+  for(const key of ["goal","stars","words","rwords","srs","practice","days","candies","seen","ck","stickers","bonus","phone"])state[key]=S[key];
   const report=JSON.stringify({at:Date.now(),state});
   const link=document.createElement("a");
   link.href=URL.createObjectURL(new Blob([report],{type:"application/json"}));
